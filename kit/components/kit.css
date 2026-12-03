@@ -1,0 +1,74 @@
+/* kit.css: layout primitives for the reusable screen kit. Colours, fonts and masks come from the theme
+   (kit.js sets the CSS variables); nothing here is project-specific. Frame is 1080 x 1920. */
+
+.k-frame { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg);
+  font-family: var(--f-body); color: var(--on-bg); -webkit-font-smoothing: antialiased; }
+.k-frame * { box-sizing: border-box; }
+.k-layer { position: absolute; will-change: transform, opacity; }
+.k-fill { position: absolute; inset: 0; }
+
+/* painted masks, coloured by background-color */
+.k-paint { position: absolute; background: var(--c, var(--surface)); mask-repeat: no-repeat; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; }
+.k-m-card   { mask-image: var(--m-card);   -webkit-mask-image: var(--m-card); }
+.k-m-stroke { mask-image: var(--m-stroke); -webkit-mask-image: var(--m-stroke); }
+.k-m-swipe  { mask-image: var(--m-swipe);  -webkit-mask-image: var(--m-swipe); }
+.k-m-under  { mask-image: var(--m-underline); -webkit-mask-image: var(--m-underline); }
+.k-m-ring   { mask-image: var(--m-ring);   -webkit-mask-image: var(--m-ring); }
+.k-m-blob   { mask-image: var(--m-blob);   -webkit-mask-image: var(--m-blob); }
+.k-m-dot    { mask-image: var(--m-dot);    -webkit-mask-image: var(--m-dot); }
+
+/* type */
+.k-display { font-family: var(--f-display); font-weight: var(--w-display); line-height: 1.02; letter-spacing: -0.01em; }
+.k-body { font-family: var(--f-body); font-weight: var(--w-body); }
+.k-hand { font-family: var(--f-hand); font-weight: var(--w-hand); }
+.k-word { display: inline-block; position: relative; white-space: pre; }
+.k-word > .k-txt { position: relative; z-index: 1; }
+.k-swipe { position: absolute; left: -14px; right: -14px; top: 0; bottom: -6%; z-index: 0; }  /* covers the whole word: its ink is chosen for the swipe */
+
+/* chip / kicker */
+.k-chip { display: inline-flex; align-items: center; padding: 16px 34px; font-size: 40px; white-space: nowrap;
+  color: var(--chip-ink, var(--on-surface)); }
+.k-chip > .k-paint { inset: 0; }
+.k-chip > span { position: relative; }
+
+/* card */
+.k-card { position: absolute; color: var(--on-surface); }
+.k-card > .k-paint { inset: 0; }
+.k-card .k-card-in { position: relative; padding: 32px 44px; color: var(--stext-on-surface); }
+.k-card h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: var(--w-display); font-size: 58px; line-height: 1.05; }
+.k-card p { margin: 0; font-size: 44px; line-height: 1.22; }
+.k-card .k-meta { font-size: 34px; color: var(--stext-muted); margin-top: 12px; }
+.k-num { position: absolute; left: -30px; top: -30px; width: 96px; height: 96px; display: grid; place-items: center;
+  font-family: var(--f-display); font-weight: var(--w-display); font-size: 56px; color: var(--surface); }
+.k-num > .k-paint { inset: 0; }
+.k-num > span { position: relative; }
+
+/* charts */
+.k-row-label { font-size: 40px; line-height: 1.1; }
+.k-val { font-family: var(--f-display); font-weight: var(--w-display); font-size: 56px; font-variant-numeric: tabular-nums; }
+.k-axis { position: absolute; background: var(--line); opacity: 0.85; }
+.k-ref-label { position: absolute; font-family: var(--f-hand); font-weight: var(--w-hand); font-size: 44px; white-space: nowrap; }
+
+/* caption (burned subtitles) */
+.k-caption { position: absolute; left: 60px; right: 140px; text-align: center; font-family: var(--f-body);
+  font-weight: 900; font-size: 52px; line-height: 1.18; color: var(--cap-ink); }
+.k-caption .k-word { margin: 0 0.12em; }
+.k-caption .k-cap-bg { position: absolute; inset: -18px -26px; }
+
+/* footer */
+.k-source { position: absolute; left: 72px; right: 140px; font-size: 30px; line-height: 1.2; }
+
+/* safe-zone overlay (preview only) */
+.k-safe { position: absolute; inset: 0; pointer-events: none; z-index: 99; }
+.k-safe .z { position: absolute; background: rgba(255, 0, 80, 0.16); }
+.k-safe .l { position: absolute; border-top: 2px dashed rgba(255, 0, 80, 0.8); left: 0; right: 0; }
+.k-safe .t { position: absolute; font: 700 22px/1 monospace; color: #ff0050; background: #fff; padding: 4px 8px; }
+
+/* chip rows: wrap like text */
+.k-chips { display: flex; flex-wrap: wrap; gap: 22px 18px; }
+.k-chips > .k-chip { position: relative; }
+
+/* vertical flow: children never overlap, whatever their text length */
+.k-stack { display: flex; flex-direction: column; }
+.k-stack > * { position: relative; left: auto; top: auto; }

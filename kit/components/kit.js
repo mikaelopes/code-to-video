@@ -1,0 +1,631 @@
+/* kit.js: reusable, deterministic screen components for code-made videos.
+ *
+ * A screen is data: { id, duration, mood, layers: [{ type, ...props }] }. Every component is a pure
+ * function of time: build(props, ctx) -> { el, update(t) }. No Date, no Math.random, no CSS transitions,
+ * so any frame can be rendered by calling window.seek(t), in any order (Playwright, HyperFrames adapter).
+ *
+ * Theme (kit/themes/<id>.json) drives colours, fonts, painted masks, motion feel and "moods":
+ *   moods.low / moods.bright override colours and background; a screen's `mood` is either a name or
+ *   keyframes [[t, 'low'], [t, 'bright']] and is interpolated, so a video can brighten as the story improves.
+ *
+ * Numbers: values are passed as the exact on-screen strings from facts.md ("−0,72", "428"). Counters
+ * animate through intermediate values and always land on the exact string.
+ */
+(function () {
+  'use strict';
+  const K = {};
+  const W = 1080, H = 1920;
+
+  // ---------------------------------------------------------------- math and time
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const prog = (t, at, dur) => clamp((t - at) / Math.max(dur, 1e-6));
+  const ease = {
+    linear: (x) => x,
+    cubic: (x) => 1 - Math.pow(1 - x, 3),
+    inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+    back: (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+  };
+  function hash(n) { let x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  K.util = { clamp, lerp, prog, ease, hash };
+
+  // ---------------------------------------------------------------- colours
+  function hex(c) { const h = c.replace('#', ''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+  function relLum(c) {
+    return hex(c).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
+      .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  }
+  function contrast(a, b) { const A = relLum(a), B = relLum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); }
+  /** keep the hue but push it towards `ink` until it reaches `min`:1 against `bg` */
+  /** keep the hue but push it towards `ink` until it reaches `min`:1 against every colour in `bgs` */
+  function readable(c, bgs, ink, min) {
+    const worst = (x) => Math.min(...bgs.map((b) => contrast(x, b)));
+    for (let k = 0; k <= 10; k++) { const m = mixHex(c, ink, k / 10); if (worst(m) >= min) return m; }
+    return ink;
+  }
+  K.contrast = contrast;
+  function mixHex(a, b, t) {
+    const A = hex(a), B = hex(b);
+    return '#' + A.map((v, i) => Math.round(lerp(v, B[i], t)).toString(16).padStart(2, '0')).join('');
+  }
+
+  // ---------------------------------------------------------------- numbers (pt-BR, exact)
+  function parseNum(s) {
+    const str = String(s).trim();
+    const m = str.replace('−', '-').match(/^([+-]?)(\d+)(?:,(\d+))?/);
+    if (!m) return null;
+    const dec = m[3] ? m[3].length : 0;
+    return { v: parseFloat(m[1] + m[2] + '.' + (m[3] || '0')), dec, sign: m[1], rest: str.slice(m[0].length + (str.startsWith('−') ? 0 : 0)) };
+  }
+  function fmtNum(v, dec, plus) {
+    const neg = v < 0; let s = Math.abs(v).toFixed(dec).replace('.', ',');
+    return (neg ? '−' : plus ? '+' : '') + s;
+  }
+  /** text shown at progress p for an exact target string: counts up, lands exactly on `target` */
+  function countText(target, p, from = 0) {
+    if (p >= 1) return target;
+    const n = parseNum(target);
+    if (!n) return target;
+    const suffix = String(target).replace(/^[+−-]?\d+(?:,\d+)?/, '');
+    return fmtNum(lerp(from, n.v, p), n.dec, n.sign === '+') + suffix;
+  }
+  K.num = { parseNum, countText };
+
+  // ---------------------------------------------------------------- DOM helpers
+  function el(tag, cls, parent, css) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (css) Object.assign(e.style, css);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function box(e, b) { if (!b) return; const [x, y, w, h] = b; Object.assign(e.style, { left: x + 'px', top: y + 'px', width: w != null ? w + 'px' : '', height: h != null ? h + 'px' : '' }); }
+  function paint(parent, mask, colour, css) {
+    const p = el('div', 'k-paint k-m-' + mask, parent, css);
+    if (colour) p.style.setProperty('--c', colour);
+    return p;
+  }
+  const kebab = (k) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+  /** a theme colour as a FILL */
+  const col = (ctx, c) => (c && c.startsWith('#') ? c : `var(--${kebab(c || 'surface')})`);
+  /** a theme colour used as TEXT on the page background: nudged towards the ink until it is readable */
+  const txt = (ctx, c) => (c && c.startsWith('#') ? c : `var(--text-${kebab(c || 'onBg')})`);
+  /** ...as text on a surface (card) */
+  const stxt = (ctx, c) => (c && c.startsWith('#') ? c : `var(--stext-${kebab(c || 'onSurface')})`);
+  /** the ink to write ON a fill of this colour (whichever theme ink has the higher contrast) */
+  const inkOn = (ctx, c) => `var(--ink-${kebab(c || 'surface')})`;
+  /** entrance: p in 0..1 -> opacity + transform */
+  function enter(e, p, kind = 'up', ctx) {
+    const k = ctx.theme.motion.ease === 'back' ? ease.back(p) : ease.cubic(p);
+    const o = clamp(p * 2.2);
+    let tf = '';
+    if (kind === 'up') tf = `translateY(${lerp(60, 0, k)}px)`;
+    else if (kind === 'pop') tf = `scale(${lerp(0.82, 1, k)})`;
+    else if (kind === 'left') tf = `translateX(${lerp(-80, 0, k)}px)`;
+    else if (kind === 'drop') tf = `translateY(${lerp(-50, 0, k)}px) rotate(${lerp(-6, 0, k)}deg)`;
+    e.style.opacity = kind === 'none' ? 1 : o;
+    e.style.transform = tf + (e.dataset.tilt ? ` rotate(${e.dataset.tilt}deg)` : '');
+  }
+  function words(parent, text, cls) {
+    return text.split(/(\s+)/).filter((w) => w.trim()).map((w) => {
+      const s = el('span', 'k-word ' + (cls || ''), parent);
+      el('span', 'k-txt', s).textContent = w;
+      parent.appendChild(document.createTextNode(' '));
+      return s;
+    });
+  }
+  const clean = (w) => w.toLowerCase().replace(/[.,!?;:"“”()]/g, '');
+
+  // ---------------------------------------------------------------- components
+  const C = {};
+  K.components = C;
+
+  /** painted background; crossfades low/bright by the frame's mood weight. props: photo (img url), dim */
+  C.background = (p, ctx) => {
+    const root = el('div', 'k-fill');
+    const low = el('div', 'k-fill', root, { background: `center/cover url(${ctx.asset('bg.jpg')})` });
+    const brightBg = ctx.theme.moods && ctx.theme.moods.bright ? ctx.theme.moods.bright.bg : null;
+    const hi = brightBg ? el('div', 'k-fill', root, { background: `center/cover url(${ctx.asset(brightBg)})`, opacity: 0 }) : null;
+    let photo = null;
+    if (p.photo) {
+      photo = el('div', 'k-fill', root, { background: `center/cover url(${p.photo})` });
+    }
+    return { el: root, update(t) {
+      if (hi) hi.style.opacity = ctx.moodWeight(t);
+      if (photo) {
+        const a = prog(t, p.photoOut ?? 1e9, 0.5);
+        photo.style.opacity = 1 - a;
+        photo.style.transform = `scale(${lerp(1.0, 1.04, clamp(t / ctx.duration))})`;   // slow push-in
+      }
+    } };
+  };
+
+  /** image layer (character art, crops). props: src, box, at, kind, breathe */
+  C.image = (p, ctx) => {
+    const e = el('div', 'k-layer'); box(e, p.box);
+    Object.assign(e.style, { background: `${p.fit || 'center/contain'} no-repeat url(${p.src})` });
+    return { el: e, update(t) {
+      enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx);
+      if (p.breathe) e.style.transform += ` translateY(${Math.sin(t * 2.2) * 3}px)`;
+    } };
+  };
+
+  /** chip / kicker label. props: text, box [x,y], at, color, ink, mask ('card'|'swipe'|'blob') */
+  C.chip = (p, ctx) => {
+    const e = el('div', 'k-layer k-chip k-body'); box(e, p.box);
+    paint(e, p.mask || 'swipe', col(ctx, p.color || 'accent'));
+    el('span', '', e).textContent = p.text;
+    e.style.setProperty('--chip-ink', p.ink ? col(ctx, p.ink) : inkOn(ctx, p.color || 'accent'));
+    if (p.size) e.style.fontSize = p.size + 'px';
+    if (p.tilt) e.dataset.tilt = p.tilt;
+    return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.45), p.kind || 'pop', ctx); } };
+  };
+
+  /** a wrapping row of chips that pop in one by one. props: items [text | {text,color,ink}], box [x,y,w], at, per,
+   *  color, ink, mask, size */
+  C.chips = (p, ctx) => {
+    const e = el('div', 'k-layer k-chips'); box(e, p.box);
+    const cs = p.items.map((it) => {
+      const o = typeof it === 'string' ? { text: it } : it;
+      const c = el('div', 'k-chip k-body', e);
+      paint(c, o.mask || p.mask || 'card', col(ctx, o.color || p.color || 'accent'));
+      el('span', '', c).textContent = o.text;
+      const fill = o.color || p.color || 'accent';
+      c.style.setProperty('--chip-ink', o.ink || p.ink ? col(ctx, o.ink || p.ink) : inkOn(ctx, fill));
+      if (p.size) c.style.fontSize = p.size + 'px';
+      return c;
+    });
+    return { el: e, update(t) { cs.forEach((c, i) => enter(c, prog(t, (p.at || 0) + i * (p.per ?? 0.15), 0.4), 'pop', ctx)); } };
+  };
+
+  /** kinetic title: words pop in one by one; words listed in `mark` get a painted swipe behind them.
+   *  props: text (use \n for lines), box [x,y,w], size, at, per (s per word), mark [], color, align */
+  C.title = (p, ctx) => {
+    const e = el('div', 'k-layer k-display'); box(e, p.box);
+    Object.assign(e.style, { fontSize: (p.size || 92) + 'px', color: txt(ctx, p.color || 'onBg'), textAlign: p.align || 'left' });
+    const marks = (p.mark || []).map(clean);
+    const ws = [];
+    p.text.split('\n').forEach((line, i) => {
+      const L = el('div', '', e);
+      words(L, line).forEach((w) => {
+        if (marks.includes(clean(w.textContent))) {
+          const s = paint(w, 'swipe', col(ctx, p.markColor || 'highlight'));
+          s.classList.add('k-swipe'); w._swipe = s; w.style.color = inkOn(ctx, p.markColor || 'highlight');
+        }
+        ws.push(w);
+      });
+    });
+    const per = p.per ?? 0.12, at = p.at || 0;
+    return { el: e, update(t) {
+      e.style.opacity = 1;
+      ws.forEach((w, i) => {
+        const q = prog(t, at + i * per, 0.35);
+        enter(w, q, p.kind || 'up', ctx);
+        if (w._swipe) {
+          const s = ease.inOut(prog(t, at + ws.length * per + 0.1, 0.45));
+          w._swipe.style.clipPath = `inset(0 ${100 - s * 100}% 0 0)`;
+        }
+      });
+    } };
+  };
+
+  /** plain text block. props: text, box, size, at, color, font ('body'|'display'|'hand'), align */
+  C.text = (p, ctx) => {
+    const e = el('div', 'k-layer k-' + (p.font || 'body')); box(e, p.box);
+    Object.assign(e.style, { fontSize: (p.size || 40) + 'px', lineHeight: 1.22, color: txt(ctx, p.color || 'onBg'), textAlign: p.align || 'left' });
+    e.innerHTML = p.html || '';
+    if (!p.html) e.textContent = p.text;
+    if (p.tilt) e.dataset.tilt = p.tilt;
+    return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.45), p.kind || 'up', ctx); } };
+  };
+
+  /** painted card. props: box [x,y,w,h?], title, body, meta, n (number badge), at, color, ink, kind */
+  C.card = (p, ctx) => {
+    const e = el('div', 'k-layer k-card'); box(e, p.box);
+    paint(e, 'card', col(ctx, p.color || 'surface'));
+    if (p.ink) e.style.color = col(ctx, p.ink);
+    const tilt = p.tilt ?? ctx.theme.shape.cardTilt; if (tilt) e.dataset.tilt = tilt;
+    const inn = el('div', 'k-card-in', e);
+    if (p.n != null) inn.style.paddingLeft = '84px';                 // keep text clear of the number badge
+    if (p.n != null) { const n = el('div', 'k-num', e); paint(n, 'dot', col(ctx, p.nColor || 'accent')); el('span', '', n, { color: inkOn(ctx, p.nColor || 'accent') }).textContent = p.n; }
+    if (p.title) { const h = el('h3', '', inn); h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
+    if (p.body) el('p', '', inn).textContent = p.body;
+    if (p.meta) el('div', 'k-meta', inn).textContent = p.meta;
+    return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx); } };
+  };
+
+  /** vertical stack (flow layout): items are cards (or any component) laid out top to bottom with a gap,
+   *  so longer text pushes the next item down instead of colliding. props: box [x,y,w], gap, at, per, items */
+  C.stack = (p, ctx) => {
+    const e = el('div', 'k-layer k-stack'); box(e, p.box);
+    e.style.gap = (p.gap ?? 56) + 'px';
+    const kids = p.items.map((it, i) => {
+      const c = C[it.type || 'card']({ ...it, box: null, at: it.at ?? (p.at || 0) + i * (p.per ?? 0.3) }, ctx);
+      c.el.dataset.layer = 'k' + ctx.uid(); c.el.dataset.type = it.type || 'card';   // own audit layer
+      e.appendChild(c.el);
+      return c;
+    });
+    return { el: e, update(t) { kids.forEach((k) => k.update(t)); } };
+  };
+
+  /** big number counting to an exact value. props: value ("428"), label, box [x,y,w], size, at, dur, color */
+  C.counter = (p, ctx) => {
+    const e = el('div', 'k-layer'); box(e, p.box);
+    e.style.textAlign = p.align || 'center';
+    const v = el('div', 'k-display', e, { fontSize: (p.size || 260) + 'px', lineHeight: 0.95, color: txt(ctx, p.color || 'accent') });
+    const u = el('div', 'k-body', e, { fontSize: (p.labelSize || 54) + 'px', color: txt(ctx, p.labelColor || 'onBg'), marginTop: '6px' });
+    u.textContent = p.label || '';
+    const under = paint(e, 'underline', col(ctx, p.lineColor || 'onBg'), { left: '28%', width: '44%', height: '24px', position: 'relative', marginTop: '-4px' });
+    return { el: e, update(t) {
+      const at = p.at || 0, dur = p.dur || 1.4;
+      e.style.opacity = clamp(prog(t, at, 0.2) * 2);
+      v.textContent = countText(p.value, ease.cubic(prog(t, at, dur)));
+      enter(u, prog(t, at + dur * 0.6, 0.4), 'up', ctx);
+      under.style.clipPath = `inset(0 ${100 - 100 * ease.inOut(prog(t, at + dur, 0.4))}% 0 0)`;
+    } };
+  };
+
+  /** horizontal bars with exact value labels and an optional reference line.
+   *  props: box [x,y,w], items [{label, value, color?}], max (number), ref {value, label}, at, stagger */
+  C.bars = (p, ctx) => {
+    const e = el('div', 'k-layer'); box(e, p.box);
+    const w = p.box[2], labelW = p.labelW ?? 0, rowH = p.rowH || 150, barH = p.barH || 70;
+    const track = w - labelW - 170;
+    const rows = p.items.map((it, i) => {
+      const r = el('div', '', e, { position: 'absolute', left: 0, top: i * rowH + 'px', width: w + 'px', height: rowH + 'px' });
+      const lab = el('div', 'k-row-label k-body', r, { position: 'absolute', left: 0, top: 0, color: col(ctx, 'on-bg') });
+      lab.textContent = it.label;
+      const v = parseNum(it.value).v;
+      const bw = track * v / p.max;
+      const bar = paint(r, 'stroke', col(ctx, it.color || 'positive'), { left: labelW + 'px', top: '46px', width: bw + 'px', height: barH + 'px' });
+      const val = el('div', 'k-val', r, { position: 'absolute', top: '40px', left: labelW + bw + 18 + 'px', color: col(ctx, 'on-bg') });
+      return { r, bar, val, it, lab };
+    });
+    let ref = null;
+    if (p.ref) {
+      const x = labelW + track * parseNum(p.ref.value).v / p.max;
+      const h = rows.length * rowH;
+      ref = el('div', '', e, { position: 'absolute', left: x + 'px', top: '30px', height: h - 10 + 'px', width: 0, borderLeft: `5px dashed ${col(ctx, 'line')}` });
+      const lab = el('div', 'k-ref-label', ref, { left: '-6px', top: h - 6 + 'px', color: col(ctx, 'on-bg') });
+      lab.textContent = `${p.ref.label}: ${p.ref.value}`;
+    }
+    return { el: e, update(t) {
+      const at = p.at || 0, st = p.stagger ?? 0.35;
+      rows.forEach((o, i) => {
+        const q = ease.cubic(prog(t, at + i * st, 0.9));
+        o.lab.style.opacity = clamp(prog(t, at + i * st - 0.2, 0.3));
+        o.bar.style.clipPath = `inset(0 ${100 - q * 100}% 0 0)`;
+        o.val.textContent = countText(o.it.value, q);
+        o.val.style.opacity = clamp(q * 3);
+      });
+      if (ref) ref.style.opacity = clamp(prog(t, at + rows.length * st + 0.6, 0.4));
+    } };
+  };
+
+  /** diverging bars around zero (e.g. correlations -1..1). props: box [x,y,w], items [{label, value}], at */
+  C.diverging = (p, ctx) => {
+    const e = el('div', 'k-layer'); box(e, p.box);
+    const w = p.box[2], rowH = p.rowH || 190, room = p.labelRoom ?? 190, half = w / 2 - room, cx = w / 2;
+    const n = p.items.length;
+    for (let i = 0; i < n; i++) el('div', 'k-axis', e, { left: cx - 2 + 'px', top: i * rowH + 52 + 'px', width: '5px', height: rowH - 52 + 'px' });
+    const ticks = el('div', 'k-hand', e, { position: 'absolute', top: n * rowH + 6 + 'px', left: 0, width: w + 'px', fontSize: '40px', color: txt(ctx, 'muted') });
+    [['−1', cx - half], ['0', cx], ['+1', cx + half]].forEach(([s, x]) => el('span', '', ticks, { position: 'absolute', left: x + 'px', transform: 'translateX(-50%)' }).textContent = s);
+    const rows = p.items.map((it, i) => {
+      const v = parseNum(it.value).v;
+      const neg = v < 0, len = Math.abs(v) * half;
+      const top = i * rowH;
+      const lab = el('div', 'k-row-label k-body', e, { position: 'absolute', top: top + 'px', width: w + 'px', textAlign: 'center', color: col(ctx, 'on-bg') });
+      lab.textContent = it.label;
+      const bar = paint(e, 'stroke', col(ctx, it.color || (neg ? 'negative' : 'positive')), {
+        top: top + 60 + 'px', height: '76px', width: len + 'px', left: (neg ? cx - len : cx) + 'px' });
+      const val = el('div', 'k-val', e, { position: 'absolute', top: top + 58 + 'px', color: col(ctx, 'on-bg'),
+        left: (neg ? cx - len - 20 : cx + len + 20) + 'px', transform: neg ? 'translateX(-100%)' : '' });
+      return { lab, bar, val, it, neg };
+    });
+    return { el: e, update(t) {
+      const at = p.at || 0, st = p.stagger ?? 0.5;
+      e.style.opacity = clamp(prog(t, at - 0.3, 0.3));
+      rows.forEach((o, i) => {
+        const q = ease.cubic(prog(t, at + i * st, 0.9));
+        o.lab.style.opacity = clamp(prog(t, at + i * st - 0.25, 0.3));
+        o.bar.style.clipPath = o.neg ? `inset(0 0 0 ${100 - q * 100}%)` : `inset(0 ${100 - q * 100}% 0 0)`;
+        o.val.textContent = countText(o.it.value, q);
+        o.val.style.opacity = clamp(q * 3);
+      });
+    } };
+  };
+
+  /** donut / pie: a painted ring revealed by a conic mask. props: box [x,y,size], fraction (number 0..1),
+   *  value (exact string in the middle), label, at, dur, color, track */
+  C.donut = (p, ctx) => {
+    const e = el('div', 'k-layer'); box(e, [p.box[0], p.box[1], p.box[2], p.box[2]]);
+    const trk = paint(e, 'ring', col(ctx, p.track || 'neutral'), { inset: 0, opacity: 0.55 });
+    const arc = paint(e, 'ring', col(ctx, p.color || 'accent'), { inset: 0 });
+    arc.style.maskComposite = 'intersect'; arc.style.webkitMaskComposite = 'source-in';
+    const mid = el('div', '', e, { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center' });
+    const inner = el('div', '', mid);
+    const v = el('div', 'k-display', inner, { fontSize: (p.size || 150) + 'px', lineHeight: 1, color: col(ctx, 'on-bg') });
+    return { el: e, update(t) {
+      const at = p.at || 0, dur = p.dur || 1.5;
+      const q = ease.inOut(prog(t, at, dur));
+      e.style.opacity = clamp(prog(t, at - 0.4, 0.4));
+      const deg = 360 * p.fraction * q;
+      const mask = `${ctx.maskUrl('ring')}, conic-gradient(#000 ${deg}deg, transparent ${deg}deg)`;
+      arc.style.maskImage = mask; arc.style.webkitMaskImage = mask;
+      arc.style.maskSize = '100% 100%, 100% 100%'; arc.style.webkitMaskSize = '100% 100%, 100% 100%';
+      v.textContent = countText(p.value, q);
+    } };
+  };
+
+  /** path / mediation diagram: nodes (painted cards) and arrows that draw in, with coefficient labels.
+   *  props: box [x,y,w,h], nodes {id: {x,y,w,h,text,color?}}, edges [{from,to,label,at,dashed,color, bend}] */
+  C.diagram = (p, ctx) => {
+    const e = el('div', 'k-layer'); box(e, p.box);
+    const [, , w, h] = p.box;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', w); svg.setAttribute('height', h);
+    Object.assign(svg.style, { position: 'absolute', left: 0, top: 0, overflow: 'visible' });
+    // a rough, hand-drawn edge: turbulence displacement, re-seeded per step when the theme "boils"
+    const fid = 'rough-' + ctx.uid();
+    svg.innerHTML = `<defs><filter id="${fid}" filterUnits="userSpaceOnUse" x="-100" y="-100" width="${w + 200}" height="${h + 200}"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="${ctx.theme.shape.rough ?? 2}"/></filter>
+      <marker id="${fid}-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker></defs>`;
+    e.appendChild(svg);
+    const nodes = {};
+    for (const [id, n] of Object.entries(p.nodes)) {
+      const d = el('div', 'k-card', e, { left: n.x + 'px', top: n.y + 'px', width: n.w + 'px', height: n.h + 'px', display: 'grid', placeItems: 'center', textAlign: 'center' });
+      paint(d, 'card', col(ctx, n.color || 'surface'));
+      const s = el('div', 'k-body', d, { position: 'relative', fontSize: (n.size || 38) + 'px', lineHeight: 1.1, padding: '0 18px', color: n.ink ? col(ctx, n.ink) : inkOn(ctx, n.color || 'surface') });
+      s.textContent = n.text;
+      nodes[id] = { ...n, el: d };
+    }
+    const edges = p.edges.map((ed) => {
+      const a = nodes[ed.from], b = nodes[ed.to];
+      const ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2;
+      // clip the segment to the node boxes
+      const cut = (x0, y0, x1, y1, n) => { const dx = x1 - x0, dy = y1 - y0; const s = Math.min(Math.abs((n.w / 2 + 14) / (dx || 1e-6)), Math.abs((n.h / 2 + 14) / (dy || 1e-6))); return [x0 + dx * s, y0 + dy * s]; };
+      const [sx, sy] = cut(ax, ay, bx, by, a), [ex, ey] = cut(bx, by, ax, ay, b);
+      const path = document.createElementNS(svgNS, 'path');
+      const bend = ed.bend || 0, mx = (sx + ex) / 2 - (ey - sy) * bend, my = (sy + ey) / 2 + (ex - sx) * bend;
+      path.setAttribute('d', `M${sx},${sy} Q${mx},${my} ${ex},${ey}`);
+      Object.entries({ fill: 'none', stroke: col(ctx, ed.color || 'line'), 'stroke-width': ed.width || 9, 'stroke-linecap': 'round', 'marker-end': `url(#${fid}-a)`, filter: `url(#${fid})` }).forEach(([k, v]) => path.setAttribute(k, v));
+      svg.appendChild(path);
+      const len = Math.hypot(ex - sx, ey - sy) * 1.15;
+      path.setAttribute('stroke-dasharray', ed.dashed ? '18 16' : `${len} ${len}`);
+      const lab = el('div', 'k-val', e, { position: 'absolute', left: (ed.lx ?? mx) + 'px', top: (ed.ly ?? my) + 'px', transform: 'translate(-50%,-50%)', fontSize: (ed.size || 60) + 'px', color: txt(ctx, ed.labelColor || 'onBg'), whiteSpace: 'pre', textAlign: 'center', lineHeight: 1 });
+      return { ed, path, len, lab };
+    });
+    return { el: e, update(t) {
+      for (const n of Object.values(nodes)) enter(n.el, prog(t, n.at ?? p.at ?? 0, 0.45), 'pop', ctx);
+      edges.forEach((o) => {
+        const q = ease.inOut(prog(t, o.ed.at ?? 0, 0.7));
+        if (o.ed.dashed) o.path.style.opacity = q; else o.path.setAttribute('stroke-dashoffset', o.len * (1 - q));
+        const lq = prog(t, (o.ed.at ?? 0) + 0.5, 0.6);
+        o.lab.style.opacity = clamp(lq * 2);
+        // a label can morph from one exact value to another: "−0,80 → −0,59"
+        if (o.ed.label2 && t >= (o.ed.at2 ?? 1e9)) {
+          const mq = ease.inOut(prog(t, o.ed.at2, 1.0));
+          o.lab.textContent = countText(o.ed.label2, mq, parseNum(o.ed.label).v);
+        } else o.lab.textContent = o.ed.label;
+      });
+    } };
+  };
+
+  /** stamp: a tilted label on a painted blob, dropped in (e.g. "caso ilustrativo"). props: text, box [x,y], at */
+  C.stamp = (p, ctx) => {
+    const e = el('div', 'k-layer k-chip k-hand'); box(e, p.box);
+    paint(e, p.mask || 'card', col(ctx, p.color || 'surface'));
+    const s = el('span', '', e, { color: stxt(ctx, p.ink || 'accent'), fontSize: (p.size || 46) + 'px' });
+    s.textContent = p.text;
+    e.style.border = 'none';
+    e.dataset.tilt = p.tilt ?? -5;
+    return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.4), 'drop', ctx); } };
+  };
+
+  /** speech bubble. props: text, box [x,y,w], at, tail ('left'|'right') */
+  C.bubble = (p, ctx) => {
+    const e = el('div', 'k-layer k-card'); box(e, p.box);
+    paint(e, 'card', col(ctx, p.color || 'surface'));
+    const tail = paint(e, 'dot', col(ctx, p.color || 'surface'), { width: '46px', height: '46px', bottom: '-30px', [p.tail === 'right' ? 'right' : 'left']: '60px' });
+    const s = el('div', 'k-hand', e, { position: 'relative', padding: '26px 40px', fontSize: (p.size || 58) + 'px', lineHeight: 1.05, color: col(ctx, 'on-surface') });
+    s.textContent = p.text;
+    return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.35), 'pop', ctx); } };
+  };
+
+  /** burned caption, 1-2 lines, active word highlighted. props: words [{w, t}] or text + at + wps;
+   *  y (top), keywords [] get the accent colour; style 'plain'|'card' */
+  C.caption = (p, ctx) => {
+    const e = el('div', 'k-caption'); e.style.top = (p.y ?? 1190) + 'px';
+    e.style.setProperty('--cap-ink', txt(ctx, p.ink || 'onBg'));
+    const onCard = p.style === 'card';
+    if (onCard) { const bg = paint(e, 'card', col(ctx, p.bg || 'surface')); bg.classList.add('k-cap-bg'); e.style.setProperty('--cap-ink', stxt(ctx, 'onSurface')); }
+    let list = p.words;
+    if (!list) { const wps = p.wps || 2.6; list = p.text.split(/\s+/).map((w, i) => ({ w, t: (p.at || 0) + i / wps })); }
+    const keys = (p.keywords || []).map(clean);
+    const spans = list.map((o) => { const s = el('span', 'k-word', e); el('span', 'k-txt', s).textContent = o.w; s.dataset.key = keys.includes(clean(o.w)) ? 1 : ''; return s; });
+    return { el: e, update(t) {
+      e.style.opacity = clamp(prog(t, list[0].t - 0.1, 0.15));
+      spans.forEach((s, i) => {
+        const on = t >= list[i].t;
+        s.style.opacity = on ? 1 : 0.35;
+        const cur = on && (i === list.length - 1 || t < list[i + 1].t);
+        s.style.color = s.dataset.key && on ? (onCard ? stxt(ctx, 'accent') : txt(ctx, 'accent')) : '';
+        s.style.transform = cur ? 'translateY(-4px) scale(1.06)' : '';
+      });
+    } };
+  };
+
+  /** source footer. props: text, y, at */
+  C.source = (p, ctx) => {
+    const e = el('div', 'k-source k-body'); e.style.bottom = 1920 - (p.bottom ?? 1412) + 'px';
+    e.style.color = txt(ctx, p.color || 'onBg');
+    e.textContent = p.text;
+    return { el: e, update(t) { e.style.opacity = clamp(prog(t, p.at || 0, 0.4)); } };
+  };
+
+  /** safe zone overlay for 9:16 reels: text in y 360..1420, nothing in the right 120 px */
+  C.safe = () => {
+    const e = el('div', 'k-safe');
+    e.innerHTML = `<div class="z" style="left:0;right:0;top:0;height:360px"></div><div class="z" style="left:0;right:0;top:1420px;bottom:0"></div>
+      <div class="z" style="right:0;top:360px;width:120px;height:1060px"></div>
+      <div class="t" style="left:8px;top:326px">y 360</div><div class="t" style="left:8px;top:1424px">y 1420</div>`;
+    return { el: e, update() {} };
+  };
+
+  // ---------------------------------------------------------------- theme
+  K.loadTheme = async function (id, base = '/kit') {
+    const th = await (await fetch(`${base}/themes/${id}.json`)).json();
+    th.base = base;
+    const css = [];
+    for (const [, f] of Object.entries(th.fonts)) {
+      for (const [wgt, file] of Object.entries(f.files)) css.push(`@font-face{font-family:'${f.family}';font-weight:${wgt};src:url(${base}/fonts/${file}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215;}`);
+    }
+    // Greek fallback (α) from Noto Sans, the only kit font with a Greek subset
+    css.push(`@font-face{font-family:'Kit Greek';font-weight:400;src:url(${base}/fonts/noto-sans-greek-400-normal.woff2) format('woff2');}`);
+    css.push(`@font-face{font-family:'Kit Greek';font-weight:700 900;src:url(${base}/fonts/noto-sans-greek-700-normal.woff2) format('woff2');}`);
+    const st = document.createElement('style'); st.textContent = css.join('\n'); document.head.appendChild(st);
+    // measured light/dark extremes of the painted backgrounds (written by kit/paint/make_ui_assets.py)
+    try { th.bgMeta = await (await fetch(`${base}/assets/${id}/bg.json`)).json(); } catch (e) { th.bgMeta = {}; }
+    return th;
+  };
+
+  // Text targets 4.5:1 on flat colour: the painted grain lowers the real contrast, and the audit
+  // (tools/audit_screens.py) measures that real contrast on the rendered pixels.
+  const MIN_TEXT = 5.2;
+  function applyVars(frame, th, colors, bgRange) {
+    const s = frame.style;
+    const inks = [colors.onSurface, colors.surface, colors.onBg];
+    const bestFor = (bgs) => inks.reduce((a, b) => (Math.min(...bgs.map((x) => contrast(b, x))) > Math.min(...bgs.map((x) => contrast(a, x))) ? b : a));
+    const best = (bg) => bestFor([bg]);
+    const page = [colors.bg, ...(bgRange || [])];          // the real painted page: flat colour + measured extremes
+    for (const [k, v] of Object.entries(colors)) {
+      if (!v.startsWith('#')) continue;
+      const kk = kebab(k);
+      s.setProperty('--' + kk, v);
+      s.setProperty('--ink-' + kk, best(v));
+      s.setProperty('--text-' + kk, readable(v, page, bestFor(page), MIN_TEXT));
+      s.setProperty('--stext-' + kk, readable(v, [colors.surface], best(colors.surface), MIN_TEXT));
+    }
+    s.setProperty('--hl', colors.highlight);
+    // aliases used by components
+    s.setProperty('--on-bg', colors.onBg); s.setProperty('--on-surface', colors.onSurface);
+  }
+
+  // ---------------------------------------------------------------- mount a screen
+  K.mount = function (root, screen, th, opts = {}) {
+    const frame = el('div', 'k-frame', root);
+    const s = frame.style;
+    const F = th.fonts;
+    s.setProperty('--f-display', `'${F.display.family}', 'Kit Greek', serif`); s.setProperty('--w-display', F.display.weight);
+    s.setProperty('--f-body', `'${F.body.family}', 'Kit Greek', sans-serif`); s.setProperty('--w-body', F.body.weight);
+    s.setProperty('--f-hand', `'${F.hand.family}', 'Kit Greek', cursive`); s.setProperty('--w-hand', F.hand.weight);
+    const maskUrl = (n) => `url(${th.base}/assets/${th.style}/masks/${n}.png)`;
+    for (const n of ['card', 'stroke', 'swipe', 'underline', 'ring', 'blob', 'dot']) s.setProperty('--m-' + n, maskUrl(n));
+    s.setProperty('--radius', th.shape.radius + 'px');
+
+    // mood: a name, or keyframes [[t, name], ...]; weight 0 = low, 1 = bright
+    const mood = screen.mood || 'low';
+    const moodWeight = (t) => {
+      if (typeof mood === 'string') return mood === 'bright' ? 1 : 0;
+      let w = mood[0][1] === 'bright' ? 1 : 0;
+      for (let i = 1; i < mood.length; i++) {
+        const [t0, m0] = mood[i - 1], [t1, m1] = mood[i];
+        const a = m0 === 'bright' ? 1 : 0, b = m1 === 'bright' ? 1 : 0;
+        if (t >= t1) w = b; else if (t > t0) { w = lerp(a, b, ease.inOut((t - t0) / (t1 - t0))); break; }
+      }
+      return w;
+    };
+    const low = { ...th.colors, ...((th.moods && th.moods.low && th.moods.low.colors) || {}) };
+    const high = { ...low, ...((th.moods && th.moods.bright && th.moods.bright.colors) || {}) };
+    let uid = 0;
+    const ctx = { theme: th, duration: screen.duration, moodWeight, maskUrl, uid: () => ++uid,
+      asset: (f) => `${th.base}/assets/${th.id}/${f}` };
+    const layers = [];
+    const all = [{ type: 'background', ...(screen.background || {}) }, ...screen.layers];
+    if (opts.safe) all.push({ type: 'safe' });
+    all.forEach((L, i) => {
+      const f = C[L.type];
+      if (!f) throw new Error('unknown component ' + L.type);
+      const c = f(L, ctx);
+      c.el.dataset.layer = i; c.el.dataset.type = L.type;
+      if (L.id) c.el.dataset.id = L.id;
+      frame.appendChild(c.el);
+      layers.push({ c, i, boil: L.type !== 'background' && L.type !== 'safe' });
+    });
+
+    function seek(t) {
+      // stepped motion ("on twos") quantises time; the theme's jitter "boils" each layer per step
+      const fps = th.motion.fps, steps = th.motion.steps || 1;
+      const tq = steps > 1 ? Math.floor(t * fps / steps) * steps / fps : t;
+      const w = moodWeight(tq);
+      const colors = {};
+      for (const k of Object.keys(low)) colors[k] = low[k].startsWith('#') && high[k].startsWith('#') ? mixHex(low[k], high[k], w) : low[k];
+      const rl = th.bgMeta['bg.jpg'], rh = th.bgMeta[(th.moods && th.moods.bright && th.moods.bright.bg) || ''] || rl;
+      applyVars(frame, th, colors, rl ? [mixHex(rl.lo, rh.lo, w), mixHex(rl.hi, rh.hi, w)] : []);
+      const step = Math.floor(t * fps / steps);
+      for (const L of layers) {
+        L.c.update(tq);
+        if (th.motion.jitter && L.boil) {
+          const j = th.motion.jitter;
+          L.c.el.style.translate = `${(hash(step * 7 + L.i) - 0.5) * 2 * j}px ${(hash(step * 13 + L.i * 3) - 0.5) * 2 * j}px`;
+        }
+      }
+    }
+    seek(0);
+    return { frame, seek, duration: screen.duration };
+  };
+
+  // ---------------------------------------------------------------- accessibility audit (geometry part)
+  /** Collects, for the frame as it is now: every visible text run (tight boxes from Range rects, colour,
+   *  font size, layer) and every solid design element (painted masks, cards, images, diagram strokes).
+   *  tools/audit_screens.py adds the pixel part (contrast against what is really behind the text). */
+  K.audit = function (frame) {
+    const fr = frame.getBoundingClientRect();
+    const rel = (r) => ({ x: r.left - fr.left, y: r.top - fr.top, w: r.width, h: r.height });
+    const layerOf = (n) => { const l = n.closest('[data-layer]'); return l ? l.dataset.layer : '-1'; };
+    const typeOf = (n) => { const l = n.closest('[data-layer]'); return l ? l.dataset.type : ''; };
+    const opacity = (n) => { let o = 1; for (let e = n; e && e !== frame.parentNode; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
+    const texts = [], solids = [];
+    const ids = new Map(); const idOf = (n) => { if (!ids.has(n)) ids.set(n, ids.size + 1); return ids.get(n); };
+    const ancestors = (n) => { const a = []; for (let e = n; e && e !== frame; e = e.parentElement) a.push(idOf(e)); return a; };
+    const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
+    let node = 0;
+    for (let tn = walker.nextNode(); tn; tn = walker.nextNode()) {
+      node++;
+      if (!tn.textContent.trim()) continue;
+      const e = tn.parentElement, cs = getComputedStyle(e);
+      if (typeOf(e) === 'safe') continue;
+      const op = opacity(e); if (op < 0.5) continue;
+      const range = document.createRange(); range.selectNodeContents(tn);
+      for (const r of range.getClientRects()) {
+        if (r.width < 2) continue;
+        texts.push({ text: tn.textContent.trim().slice(0, 40), ...rel(r), color: cs.color, size: parseFloat(cs.fontSize),
+          weight: +cs.fontWeight || 400, layer: layerOf(e), type: typeOf(e), opacity: op, node, anc: ancestors(e) });
+      }
+    }
+    // strokes: points sampled along the path (its bounding box would flag everything near a diagonal arrow)
+    frame.querySelectorAll('svg path').forEach((e) => {
+      if (!e.closest('[data-layer]') || opacity(e) < 0.3 || e.closest('defs, marker')) return;
+      const L = layerOf(e), T = typeOf(e), n = e.getTotalLength(), m = e.getScreenCTM();
+      const hw = (+e.getAttribute('stroke-width') || 6) / 2 + 2;
+      for (let k = 0; k <= 60; k++) {
+        const q = e.getPointAtLength(n * k / 60), pt = new DOMPoint(q.x, q.y).matrixTransform(m);
+        solids.push({ x: pt.x - fr.left - hw, y: pt.y - fr.top - hw, w: 2 * hw, h: 2 * hw, layer: L, type: T, kind: 'stroke' });
+      }
+    });
+    frame.querySelectorAll('.k-axis').forEach((e) => {
+      if (opacity(e) < 0.3) return;
+      solids.push({ ...rel(e.getBoundingClientRect()), layer: layerOf(e), type: typeOf(e), kind: 'axis' });
+    });
+    frame.querySelectorAll('.k-paint, .k-layer[style*="url("]').forEach((e) => {
+      const L = layerOf(e), T = typeOf(e);
+      if (L === '0' || L === '-1' || T === 'safe' || opacity(e) < 0.3) return;
+      const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+      // owner: the element this shape belongs to; it may sit under text inside that element only
+      solids.push({ ...rel(r), layer: L, type: T, kind: e.className.replace('k-paint ', ''), owner: idOf(e.parentElement) });
+    });
+    return { texts, solids };
+  };
+
+  window.KIT = K;
+})();

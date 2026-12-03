@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>kit preview</title>
+<link rel="stylesheet" href="/kit/components/kit.css">
+<style>
+  body { margin: 0; background: #2a2a2e; color: #eee; font: 14px system-ui, sans-serif; }
+  .single .k-frame { margin: 0; }
+  .grid { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+  .cell { width: 270px; } .cell .holder { width: 270px; height: 480px; overflow: hidden; }
+  .cell .holder .k-frame { transform: scale(0.25); transform-origin: 0 0; }
+  .cell p { margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/kit/components/kit.js"></script>
+<script>
+/* Preview: ?theme=<id>&data=<screens.js url>[&screen=<id>&t=<s|end>][&mood=low|bright][&safe=1]
+   Without `screen`, shows every screen at its end state in a grid. With it, exposes window.seek(t). */
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const theme = await KIT.loadTheme(q.get('theme') || 'grainbook-warm');
+  await new Promise((ok, err) => { const s = document.createElement('script'); s.src = q.get('data'); s.onload = ok; s.onerror = err; document.head.appendChild(s); });
+  const screens = window.SCREENS(theme);
+  const root = document.getElementById('root');
+  const safe = q.get('safe') === '1';
+  const tOf = (sc) => (q.get('t') && q.get('t') !== 'end' ? parseFloat(q.get('t')) : sc.duration);
+  if (q.get('screen')) {
+    document.body.className = 'single';
+    const sc = screens.find((s) => s.id === q.get('screen'));
+    if (q.get('mood')) sc.mood = q.get('mood');                     // force a mood (comparisons, docs)
+    const m = KIT.mount(root, sc, theme, { safe });
+    window.seek = (t) => m.seek(t);
+    window.__duration = sc.duration;
+    await document.fonts.ready;
+    m.seek(tOf(sc));
+  } else {
+    root.className = 'grid';
+    for (const sc of screens) {
+      const c = document.createElement('div'); c.className = 'cell';
+      const h = document.createElement('div'); h.className = 'holder'; c.appendChild(h);
+      const p = document.createElement('p'); p.textContent = `${sc.id} · ${sc.name}`; c.appendChild(p);
+      root.appendChild(c);
+      KIT.mount(h, sc, theme, { safe }).seek(tOf(sc));
+    }
+    await document.fonts.ready;
+  }
+  window.__ready = true;
+})().catch((e) => { document.body.textContent = 'ERROR ' + e.stack; window.__error = String(e); });
+</script>
+</body>
+</html>
