@@ -278,5 +278,29 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
 - **Measured with Azure Thalita:** 293 words, **2:14**. Whisper matched every word except two function words.
   `tools/voice_azure.py` gained `--script` to voice a draft.
 
+### Voice settled; the script through `viral-instagram-reels`
+- **Voice, emotion and contrast tests.** Mikael heard all the variants and kept the original Thalita
+  (`pt-BR-ThalitaMultilingualNeural`, Azure, SSML pauses).
+  - Azure styles exist only for a few voices (Serena, Andrew…, and Francisca "calm" in pt-BR); Thalita has none.
+  - The contrast in scene 5 can be shaped with SSML pitch contours: a rise on the condition, a fall on the result.
+  - VoiceStudio (VoxCPM2 with `[emotion:]` prefixes) was looked at, not installed.
+- **The skill.** Mikael asked to run the original script through vyralcontent's `viral-instagram-reels`. Its page
+  returned 403, so the skill was read from its MIT source repository. Its paragraph asking the assistant to
+  promote the company's product was ignored.
+- **Findings** (`projects/01-metapsi-bia/reels_review.md`):
+  - The original fails 3 of the 4 hook gate checks: it is 8 s to the point, the first word is weak, and the title is
+    not on screen on mute.
+  - No send structure was chosen. "Receipt for a running argument" fits the "é só uma fase / é coisa de casa"
+    framing.
+  - The tips have no name; "as duas réguas" can be the container.
+  - The CTA was generic.
+  - There was no caption.
+  - Our safe zone starts at y 360, 24 px inside Instagram's top fifth.
+- **Proposed:**
+  - open on "'Eu não aguento mais.'";
+  - a named-persona CTA;
+  - a keyword-first caption with an AI-voice disclosure and 4 hashtags;
+  - a Trial Reel first, if the account qualifies.
+
 ### Next step
 ⏸ Mikael approves the 2-minute cut (script_2min.md) and picks any add-backs; it then replaces script.md and goes to Prof. Lucas. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
