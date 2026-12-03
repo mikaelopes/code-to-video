@@ -423,3 +423,13 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - **The right-hand buttons are wider than assumed.** They start at x ≈ 880 between y ≈ 860 and 1670 (TikTok: x ≈ 900, down to y ≈ 1800).
 - Other limits measured: top UI to y ≈ 230, Instagram's profile and caption from y ≈ 1435.
 - Check image: `docs/img/reels_safe_zone_check.jpg`. Proposed zone: x 120–960 for y 270–820, and x 120–850 for y 820–1410 (waiting for Mikael).
+
+## Stage 6 sound: music bed and effects generated in code
+- Mikael missed a music bed and sound effects to hold the audience's attention.
+- `tools/sound_events.mjs` reads a cut's screens and timing and lists the moments to sound (97 in the full cut): cards landing, chips, titles, the counter, chart fills, scale answers, pen taps and the turn to bright.
+- `tools/sound.py` synthesises everything with numpy, deterministically:
+  - a pad bed by additive synthesis (minor and darker in the low mood; major, brighter and with a plucked arpeggio after the turn), ducking under the voice from the word timings;
+  - one effect at a time, each under the voice;
+  - loudnorm to -14 LUFS, true peak -1.5 dB.
+- Levels: the voice speaks at about -19 dB RMS; the bed sits about 15 dB under it and rises in the pauses.
+- MOTION.md's sound section records this.

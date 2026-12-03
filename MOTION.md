@@ -63,10 +63,16 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
 - **Sound:** voice on top, then a soft music bed and discreet sound effects, all generated in code.
   - Voice: Azure Speech `pt-BR-ThalitaMultilingualNeural` at +8%, with SSML pauses (`tools/voice_azure.py`, ADR 0006).
     Pause lengths live in each project's `voice/pronunciation.json` (`min_gap`).
-  - Bed: a calm pad, very low under the voice, opening up in the bright part.
-  - Effects: very low and short (a soft tick when a card lands, the pen tapping). Never louder than the voice,
-    never more than one at a time.
-  - Exact levels are set in stage 5.
+  - Bed: a calm pad, generated in code (`tools/sound.py`). In the low mood it is darker, with minor chords; from
+    the turn to bright it opens up, with major chords and a soft plucked arpeggio. It sits about 15 dB under the
+    voice and ducks while the voice speaks.
+  - Effects come from the screens themselves (`tools/sound_events.mjs`), one at a time and under the voice:
+    - a paper tap when a card lands, a soft pop for chips, a short whoosh for titles;
+    - ticks while a number counts, then a small bell when it lands;
+    - a rising tone while a chart fills;
+    - a pen tick on a scale answer, and the pencil on the desk;
+    - a chime on the turn to bright.
+  - Final mix: -14 LUFS, true peak -1.5 dB (loudnorm).
 
 - **Opening:** the first screens carry the video's call: the hook, then a **title** (Fraunces 900, 112 px or more)
   with the **theme line** under it (Nunito, about 44 px), on a surface card, all within the first 8 s. The title and
