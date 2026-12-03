@@ -5,7 +5,10 @@ Full-bleed 1080x1920 page (the video's format), painted back to front with the G
 a chalkboard, a window with a tree, a clock, the floor; the desk and chair; Bia, a teenage figure built from
 the library's primitives (not child(), which draws a small child).
 
-python3 grainbook_bia_tired.py out.jpg [--stages DIR]
+python3 grainbook_bia_tired.py out.jpg [--mood low|bright] [--stages DIR]
+
+Moods: 'low' is the look-dev as approved (v6); 'bright' is the same room on a sunny day, for the part of the
+video where things improve (sunny sky, sun in the window, warm light falling on the wall and floor).
 """
 import os, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
@@ -27,6 +30,12 @@ WAINSCOT = 1080            # top of the painted lower wall
 HX, HY, HR = 540, 905, 90  # Bia's head (centre x, y, radius)
 SH_Y = 1040                # shoulder line
 DESK_BACK, DESK_FRONT = 1235, 1335
+
+MOODS = {
+    'low':    dict(sky=['cobalt', 'cobalt_bright', 'sky_pale'], wall='cream_dark', wall_hi='#f3e2c0', sun=False),
+    'bright': dict(sky=['cobalt_bright', 'sky_pale', 'lamp'], wall='cream', wall_hi='#fff4dc', sun=True),
+}
+M = MOODS['low']
 
 
 def tired_eye(g, cx, cy, w, seed=0):
@@ -52,13 +61,15 @@ def scene(g, stage):
     wx0, wy0, wx1, wy1 = 745, 250, 1045, 900          # window opening
     win = g.rect(wx0, wy0, wx1, wy1)
     # ------------------------------------------------------------ window first: sky and tree (the wall cuts around it)
-    g.bands(win, ['cobalt', 'cobalt_bright', 'sky_pale'], [wy0 + 200, wy0 + 420], angle=-5, streak=0.28)
+    g.bands(win, M['sky'], [wy0 + 200, wy0 + 420], angle=-5, streak=0.28)
+    if M['sun']:
+        g.fill(g.ellipse(wx1 - 70, wy0 + 95, 48), 'window', angle=0, streak=0.2)
     g.round_tree(wx0 + 175, wy1 + 60, 560, 380, crown='green', light='moss', trunk='brown', seed=5)
     g.fill(win & g.rect(wx0, wy1 - 70, wx1, wy1), 'moss', angle=0, streak=0.3)
     stage('window')
     # ------------------------------------------------------------ wall: cream above, teal wainscot below
     wall = g.rect(0, 0, W, FLOOR + 10) - win
-    g.fill(wall, 'cream_dark', angle=-4, streak=0.1, dry=0.2, mottle=0.1, hi='#f3e2c0')
+    g.fill(wall, M['wall'], angle=-4, streak=0.1, dry=0.2, mottle=0.1, hi=M['wall_hi'])
     xs, ys = g.wavy(-20, W + 20, WAINSCOT, 3 * k, 700 * k, seed=4)
     g.fill(g.below(xs, ys) & g.rect(0, 0, W, FLOOR + 10), 'teal', angle=-4, streak=0.25, dry=0.25, mottle=0.15)
     g.fill(g.rect(0, WAINSCOT - 10, W, WAINSCOT + 8), 'dusty_dark', angle=0, streak=0.3, dry=0.2, edge=0.8)   # trim line
@@ -103,6 +114,11 @@ def scene(g, stage):
     g.fill(floor, 'apricot', angle=-2, streak=0.3, dry=0.25, mottle=0.12, lo='#e99a62')
     g.scumble(floor, 'orange_light', angle=-2, cover=0.3)
     g.fill(g.rect(0, FLOOR - 6, W, FLOOR + 22), 'dusty_dark', angle=0, dry=0.1, edge=0.6, lo='#24506a')  # skirting board
+    if M['sun']:      # sunlight through the window: the four panes projected on the floor, slanted
+        for (u0, u1) in ((0.0, 0.47), (0.53, 1.0)):
+            for (v0, v1) in ((0.0, 0.42), (0.5, 1.0)):
+                q = lambda u, v: (700 + u * 330 - v * 170, 1590 + v * 260 + u * 10)
+                g.scumble(g.poly([q(u0, v0), q(u1, v0), q(u1, v1), q(u0, v1)]) & floor, 'lamp', angle=-10, cover=0.6)
     stage('floor')
     # ------------------------------------------------------------ chair behind her (wood + metal legs)
     SEAT = 1495
@@ -216,6 +232,8 @@ def scene(g, stage):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'grainbook_bia_tired.jpg'
     stages = sys.argv[sys.argv.index('--stages') + 1] if '--stages' in sys.argv else None
+    global M
+    M = MOODS[sys.argv[sys.argv.index('--mood') + 1] if '--mood' in sys.argv else 'low']
     T0 = time.time()
     g = GrainBook(W, H, seed=15, keep_stages=bool(stages), stages_dir=stages)
     g.finish()
