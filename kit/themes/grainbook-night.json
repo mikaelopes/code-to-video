@@ -74,7 +74,11 @@
   "moods": {
     "low": {
       "colors": {},
-      "bg": "bg.jpg"
+      "bg": "bg.jpg",
+      "photoGrade": {
+        "saturate": 0.7,
+        "brightness": 0.94
+      }
     },
     "bright": {
       "colors": {

@@ -120,22 +120,30 @@
   const C = {};
   K.components = C;
 
-  /** painted background; crossfades low/bright by the frame's mood weight. props: photo (img url), dim */
+  /** painted background; crossfades low/bright by the frame's mood weight.
+   *  props: photo (art url), photoBright (the same art in the bright mood, crossfaded by the mood),
+   *  photoOut (time the art fades out, revealing the painted page). The low mood may grade the art
+   *  (theme.moods.low.photoGrade: {saturate, brightness}). */
   C.background = (p, ctx) => {
     const root = el('div', 'k-fill');
     const low = el('div', 'k-fill', root, { background: `center/cover url(${ctx.asset('bg.jpg')})` });
     const brightBg = ctx.theme.moods && ctx.theme.moods.bright ? ctx.theme.moods.bright.bg : null;
     const hi = brightBg ? el('div', 'k-fill', root, { background: `center/cover url(${ctx.asset(brightBg)})`, opacity: 0 }) : null;
-    let photo = null;
+    let photo = null, photoHi = null;
     if (p.photo) {
-      photo = el('div', 'k-fill', root, { background: `center/cover url(${p.photo})` });
+      photo = el('div', 'k-fill', root);
+      el('div', 'k-fill', photo, { background: `center/cover url(${p.photo})` });
+      if (p.photoBright) photoHi = el('div', 'k-fill', photo, { background: `center/cover url(${p.photoBright})`, opacity: 0 });
     }
+    const grade = (ctx.theme.moods && ctx.theme.moods.low && ctx.theme.moods.low.photoGrade) || { saturate: 1, brightness: 1 };
     return { el: root, update(t) {
-      if (hi) hi.style.opacity = ctx.moodWeight(t);
+      const w = ctx.moodWeight(t);
+      if (hi) hi.style.opacity = w;
       if (photo) {
-        const a = prog(t, p.photoOut ?? 1e9, 0.5);
-        photo.style.opacity = 1 - a;
+        photo.style.opacity = 1 - prog(t, p.photoOut ?? 1e9, 0.6);
         photo.style.transform = `scale(${lerp(1.0, 1.04, clamp(t / ctx.duration))})`;   // slow push-in
+        photo.style.filter = `saturate(${lerp(grade.saturate, 1, w)}) brightness(${lerp(grade.brightness, 1, w)})`;
+        if (photoHi) photoHi.style.opacity = w;
       }
     } };
   };
@@ -550,7 +558,7 @@
       c.el.dataset.layer = i; c.el.dataset.type = L.type;
       if (L.id) c.el.dataset.id = L.id;
       frame.appendChild(c.el);
-      layers.push({ c, i, boil: L.type !== 'background' && L.type !== 'safe' });
+      layers.push({ c, i, out: L.out, boil: L.type !== 'background' && L.type !== 'safe' });
     });
 
     function seek(t) {
@@ -565,6 +573,7 @@
       const step = Math.floor(t * fps / steps);
       for (const L of layers) {
         L.c.update(tq);
+        if (L.out != null) L.c.el.style.opacity = (L.c.el.style.opacity === '' ? 1 : +L.c.el.style.opacity) * (1 - prog(tq, L.out, 0.35));
         if (th.motion.jitter && L.boil) {
           const j = th.motion.jitter;
           L.c.el.style.translate = `${(hash(step * 7 + L.i) - 0.5) * 2 * j}px ${(hash(step * 13 + L.i * 3) - 0.5) * 2 * j}px`;
