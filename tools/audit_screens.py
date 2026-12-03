@@ -8,7 +8,7 @@ Reads what `node tools/snap.mjs ... --audit` writes per screen (<id>.audit.json,
              number badge) or any other text run. Only its own container (card) or highlight (swipe)
              may sit under it. A character's face (the rig's guard zone) takes no text and no shape at all.
   size       text >= 30 px in the 1080 x 1920 frame (about 11 px on a phone held upright).
-  safe       text inside the reel safe zone: y 360..1420, x 40..960.
+  safe       text inside the reel safe zone the kit reports (K.reel.safe: x 110..970, y 250..1420).
 
 python3 tools/audit_screens.py <snap out dir> [--report docs/....md]     exit code 1 if anything fails
 """
@@ -72,7 +72,8 @@ def check(json_path, png_path, full_path):
                 issues.append(('contrast', f"{tag} {worst:.2f}:1 < {need}:1 ({t['size']:.0f}px)"))
         if t['size'] < MIN_SIZE:
             issues.append(('size', f"{tag} {t['size']:.0f}px < {MIN_SIZE}px"))
-        if t['y'] < SAFE['y0'] or t['y'] + t['h'] > SAFE['y1'] or t['x'] < SAFE['x0'] or t['x'] + t['w'] > SAFE['x1']:
+        S = geo.get('safe') or SAFE      # the kit reports its reel safe zone (K.reel.safe); older snaps use the default
+        if t['y'] < S['y0'] or t['y'] + t['h'] > S['y1'] or t['x'] < S['x0'] or t['x'] + t['w'] > S['x1']:
             issues.append(('safe', f"{tag} at x {t['x']:.0f}–{t['x'] + t['w']:.0f}, y {t['y']:.0f}–{t['y'] + t['h']:.0f}"))
         ti = ink(t)
         for s in geo['solids']:

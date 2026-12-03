@@ -36,17 +36,20 @@
     window.__duration = sc.duration;
     await document.fonts.ready;
     await Promise.all([...root.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));   // rig layers
+    m.layout();                                                       // centre the screen once the fonts are in
     m.seek(tOf(sc));
   } else {
     root.className = 'grid';
+    const mounted = [];
     for (const sc of screens) {
       const c = document.createElement('div'); c.className = 'cell';
       const h = document.createElement('div'); h.className = 'holder'; c.appendChild(h);
       const p = document.createElement('p'); p.textContent = `${sc.id} · ${sc.name}`; c.appendChild(p);
       root.appendChild(c);
-      KIT.mount(h, sc, theme, { safe }).seek(tOf(sc));
+      mounted.push([KIT.mount(h, sc, theme, { safe }), sc]);
     }
     await document.fonts.ready;
+    for (const [m, sc] of mounted) { m.layout(); m.seek(tOf(sc)); }
   }
   window.__ready = true;
 })().catch((e) => { document.body.textContent = 'ERROR ' + e.stack; window.__error = String(e); });

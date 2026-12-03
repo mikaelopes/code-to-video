@@ -433,3 +433,12 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - loudnorm to -14 LUFS, true peak -1.5 dB.
 - Levels: the voice speaks at about -19 dB RMS; the bed sits about 15 dB under it and rises in the pauses.
 - MOTION.md's sound section records this.
+
+## Centred layout, subtle captions, 15 s at 1.2x
+
+Mikael's point: the safe zone only matters with the Reel open; in the feed the frame is clean. So the zone now only keeps
+animated content clear of the UI (K.reel in kit.js: x 110–970, y 250–1420) and every screen centres its content in
+y 320–1260 (`center: true`, layers with `fixed` stay put). Captions are text only (`style: 'subtle'`, 42 px with a halo),
+on the line just above the post description (bottom 1405). The paper's source moved to the top. A `_nocap` symlink renders
+the same cut without captions. 1.2x track: `join_parts.py --speed 1.2 --tag 12`. Clip: s01 + s02-scale, cut at 15 s with
+a 0.6 s fade, mixed bed and effects at -14 LUFS. Audit: 0 issues on both shots.

@@ -8,11 +8,13 @@
  */
 // The same screens serve two cuts: scenes_lucas.js (original speed) and scenes_lucas_fast.js (a link to this file,
 // voice sped up): each reads the timing file named after itself, timing_lucas.json or timing_lucas_fast.json.
+// A name ending in _nocap renders the same cut without captions (timing_<cut>.json, no "_nocap").
 const SCENES_SELF = new URL(document.currentScript.src).pathname;
 window.SCREENS = () => {
-  const x = new XMLHttpRequest(); x.open('GET', SCENES_SELF.replace('/scenes_', '/timing_').replace(/\.js$/, '.json'), false); x.send();
+  const CAPTIONS = !/_nocap\.js$/.test(SCENES_SELF);
+  const x = new XMLHttpRequest(); x.open('GET', SCENES_SELF.replace('/scenes_', '/timing_').replace(/(_nocap)?\.js$/, '.json'), false); x.send();
   const T = JSON.parse(x.responseText);
-  const X = 72, WIDE = 864;
+  const X = 120, WIDE = 840;   // the reel's safe column (K.reel.safe); every screen is centred vertically
   const SRC = 'Fonte: Dias-Viana & Noronha (2022), Paidéia';
   const RIG = '/projects/01-metapsi-bia/art/rig';
   const clean = (s) => s.toLowerCase().replace(/[.,!?:;'"]/g, '');
@@ -23,8 +25,9 @@ window.SCREENS = () => {
       if (!hit) throw new Error(`${id}: no word "${word}" #${nth}`);
       return hit.t;
     };
-    const caps = (y = 1190, keywords = []) => s.captions.map((c) => ({ type: 'caption', style: 'card', y, keywords,
-      words: c.words, ...(c.out != null ? { out: c.out } : {}) }));
+    // subtle captions (text only) on the line just above the post's description; none in a _nocap cut
+    const caps = (y, keywords = []) => (CAPTIONS ? s.captions.map((c) => ({ type: 'caption', style: 'subtle', keywords,
+      words: c.words, ...(c.out != null ? { out: c.out } : {}) })) : []);
     return { w, caps, duration: s.duration };
   };
   const bia = (extra = {}) => ({ type: 'rig', src: RIG, push: [1.15, 1.2], origin: [540, 0], expr: [[0, 'tired']], ...extra });
@@ -41,12 +44,12 @@ window.SCREENS = () => {
       { type: 'title', text: 'Ansioso?\nCansado?', box: [X, 770, WIDE], size: 100, color: 'negative', align: 'right',   // I10
         at: w('ansioso') - 0.05, per: w('cansado') - w('ansioso'), out: off },
       bia({ in: off + 0.1, blinks: [off + 2.5, duration - 1.6] }),
-      { type: 'stack', box: [X, 390, WIDE], gap: 20, items: [
+      { type: 'stack', box: [X, 390, WIDE], gap: 20, fixed: true, items: [   // sits on the rig's wall, not centred
         { type: 'card', title: 'Como você se sente na escola?', titleSize: 88, color: 'highlight', tilt: 0,
           at: off + 0.2, per: 0.12, body: theme, bodySize: 42, bodyAt: w('escola') - 0.3 },
         { type: 'card', box: [X, 0, 620], body: 'Estudo brasileiro com 428 adolescentes\nPaidéia (2022)',   // A1
           bodySize: 36, bodyWeight: 700, alpha: 0.94, tilt: 0, at: w('428') - 0.3 } ] },
-      { type: 'stamp', text: 'caso ilustrativo', box: [700, 1080], size: 40, at: w('sintomas') },
+      { type: 'stamp', text: 'caso ilustrativo', box: [700, 1080], size: 40, at: w('sintomas'), fixed: true },
       ...caps(1250, ['428']),
     ] });
   }
@@ -62,7 +65,7 @@ window.SCREENS = () => {
       { type: 'card', box: [X, 880, WIDE], title: 'Paidéia (2022)', color: 'accent2', tilt: 0,
         body: 'Dias-Viana, J. L., & Noronha, A. P. P.', at: w('publicado') - 0.2 },
       ...caps(),
-      { type: 'source', text: 'Paidéia, 32, e3203', at: w('2022') },
+      { type: 'source', top: true, text: 'Paidéia, 32, e3203', at: w('2022') },
     ] });
   }
 
@@ -76,7 +79,7 @@ window.SCREENS = () => {
       { type: 'chip', text: 'entre as 5 melhores do Ceará', box: [X, 1075], color: 'highlight', size: 42,       // A10
         at: w('cinco') - 0.2 },
       ...caps(),
-      { type: 'source', text: SRC, at: 0.4 },
+      { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
   }
 
@@ -89,7 +92,7 @@ window.SCREENS = () => {
         { n: 2, body: 'satisfação com a vida', meta: 'EGSV-A', nColor: 'accent2', at: w('satisfação') - 0.3 },      // I1
         { n: 3, body: 'sintomas de depressão', meta: 'EBADEP-IJ', nColor: 'highlight', at: w('sintomas') - 0.3 } ] },  // I3
       ...caps(),
-      { type: 'source', text: SRC, at: 0.4 },
+      { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
   }
 
@@ -127,7 +130,7 @@ window.SCREENS = () => {
       { type: 'ruler', box: [X, 840, WIDE], title: 'saúde mental', color: 'positive', value: 0.7,                 // I14
         example: '“meus dias têm sido bons”', at: w('outra') - 0.2, exampleAt: w('dias') - 0.3 },
       ...caps(),
-      { type: 'source', text: SRC + ' · modelo teórico usado no estudo', at: 0.4 },
+      { type: 'source', top: true, text: SRC + ' · modelo teórico usado no estudo', at: 0.4 },
     ] });
   }
 
@@ -141,7 +144,7 @@ window.SCREENS = () => {
         { label: 'só a satisfação com a vida', value: '−0,80', at: w('0,80') - 0.7, labelAt: w('Sozinha') - 0.2 },  // R7
         { label: 'contando os sentimentos na escola', value: '−0,59', at: w('cai') - 0.2, labelAt: w('Quando') - 0.2 } ] },  // R8
       ...caps(),
-      { type: 'source', text: SRC + ' · efeito sobre os sintomas, coeficientes padronizados', at: 0.4 },
+      { type: 'source', top: true, text: SRC + ' · efeito sobre os sintomas, coeficientes padronizados', at: 0.4 },
     ] });
   }
 
@@ -156,7 +159,7 @@ window.SCREENS = () => {
       { type: 'text', text: 'família · amizades · lazer', size: 40, align: 'center', color: 'muted',          // E2
         box: [X, 1035, WIDE], at: w('família') - 0.2 },
       ...caps(1190, ['quarto']),
-      { type: 'source', text: SRC + ' · cerca de ¼ do efeito', at: 0.4 },
+      { type: 'source', top: true, text: SRC + ' · cerca de ¼ do efeito', at: 0.4 },
     ] });
   }
 
@@ -173,7 +176,7 @@ window.SCREENS = () => {
         title: 'não são opostos', titleSize: 56, body: 'dá pra se sentir motivado e cansado ao mesmo tempo', bodySize: 40,
         bodyAt: w('motivado', 1) - 0.2, per: 0.12 },
       ...caps(),
-      { type: 'source', text: SRC, at: 0.4 },
+      { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
   }
 
@@ -189,7 +192,7 @@ window.SCREENS = () => {
       { type: 'card', box: [X, 880, WIDE], title: 'associação, não causa', titleSize: 64, color: 'accent2', tilt: 0,
         at: w('associações') - 0.2 },
       ...caps(),
-      { type: 'source', text: SRC, at: 0.4 },
+      { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
   }
 
@@ -203,7 +206,7 @@ window.SCREENS = () => {
         { n: 1, body: 'cansaço é comum na adolescência', at: w('comum') - 0.3 },                         // L6
         { n: 2, body: 'muitos alunos faziam um longo trajeto até a escola', nColor: 'accent2', at: w('trajeto') - 0.6 } ] },  // L6
       ...caps(),
-      { type: 'source', text: SRC, at: 0.4 },
+      { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
   }
 
@@ -232,7 +235,7 @@ window.SCREENS = () => {
         { n: 2, body: 'ajudar o aluno a se sentir capaz e motivado', bodySize: 40, nColor: 'accent2', at: w('ajudando') - 0.2 },  // X3
         { n: 3, body: 'olhar os dois lados: o que vai bem e o que vai mal', bodySize: 40, nColor: 'highlight', at: w('olhando') - 0.2 } ] },  // X1
       ...caps(),
-      { type: 'source', text: SRC, at: 0.4 },
+      { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
   }
 
@@ -251,5 +254,5 @@ window.SCREENS = () => {
       ...caps(1250),
     ] });
   }
-  return S;
+  return S.map((sc) => ({ center: true, ...sc }));
 };

@@ -51,13 +51,17 @@
 .k-ref-label { position: absolute; font-family: var(--f-hand); font-weight: var(--w-hand); font-size: 44px; white-space: nowrap; }
 
 /* caption (burned subtitles) */
-.k-caption { position: absolute; left: 60px; right: 140px; text-align: center; font-family: var(--f-body);
+.k-caption { position: absolute; left: 120px; right: 120px; text-align: center; font-family: var(--f-body);
   font-weight: 900; font-size: 52px; line-height: 1.18; color: var(--cap-ink); }
 .k-caption .k-word { margin: 0 0.17em; }   /* room for the active word's lift (scale 1.04) */
 .k-caption .k-cap-bg { position: absolute; inset: -18px -26px; }
+/* subtle captions: text only, smaller, a thin halo of the page colour so they read over the art too */
+.k-caption.k-cap-subtle { font-size: 42px; font-weight: 800; line-height: 1.2;
+  text-shadow: 0 0 3px var(--cap-halo), 0 0 6px var(--cap-halo), 0 0 10px var(--cap-halo), 0 0 14px var(--cap-halo); }
+.k-caption.k-cap-subtle .k-word { margin: 0 0.13em; }
 
 /* footer */
-.k-source { position: absolute; left: 72px; right: 140px; font-size: 30px; line-height: 1.2; }
+.k-source { position: absolute; left: 120px; right: 120px; font-size: 30px; line-height: 1.2; }
 
 /* safe-zone overlay (preview only) */
 .k-safe { position: absolute; inset: 0; pointer-events: none; z-index: 99; }

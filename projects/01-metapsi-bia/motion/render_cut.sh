@@ -5,12 +5,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 P=projects/01-metapsi-bia; CUT=${CUT:-90s}; OUT=$P/out/$CUT; mkdir -p "$OUT"
+TIMING=$P/motion/timing_${CUT%_nocap}.json   # a _nocap cut shares its timing with the captioned one
 AUDIO=${AUDIO:-$P/audio/v90/lucas_v3.mp3}
-SHOTS=${*:-$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$P/motion/timing_$CUT.json'))['shots']))")}
+SHOTS=${*:-$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$TIMING'))['shots']))")}
 for s in $SHOTS; do
   node tools/render.mjs --data /$P/motion/scenes_$CUT.js --screen "$s" --fps 15 --out "$OUT/$s.mp4"
 done
-ALL=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$P/motion/timing_$CUT.json'))['shots']))")
+ALL=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$TIMING'))['shots']))")
 : > "$OUT/list.txt"; for s in $ALL; do echo "file '$s.mp4'" >> "$OUT/list.txt"; done
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$OUT/list.txt" -i "$AUDIO" \
   -map 0:v -map 1:a -af apad -shortest \

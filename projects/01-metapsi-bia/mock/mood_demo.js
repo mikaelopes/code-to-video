@@ -3,7 +3,7 @@
  * the tapping stops and she gives a subtle smile. 6 s on: the "what the school can do" screen, already bright.
  * On-screen text in pt-BR; no numbers. */
 window.SCREENS = () => {
-  const X = 72, WIDE = 864;
+  const X = 120, WIDE = 840;
   return [
     { id: 'mood-demo', name: 'low → bright', duration: 11.5, mood: [[0, 'low'], [2.6, 'low'], [4.2, 'bright']],
       layers: [

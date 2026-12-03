@@ -15,6 +15,14 @@
   'use strict';
   const K = {};
   const W = 1080, H = 1920;
+  /** Where things can go in a 9:16 Reel, measured on Instagram and TikTok screenshots (docs/journal.md, 2026-12-03).
+   *  safe: text must stay inside it. Instagram crops about 98 px from each side on tall phones; its top bar ends
+   *  near y 230 and the profile and description start near y 1435. The right-hand buttons (x > 880, y 860..1670)
+   *  only cover the opened Reel, not the feed, so they are not a hard limit: just keep animations out of them.
+   *  zone / zoneRig: the vertical band a centred screen is centred in (zoneRig: above the character's face).
+   *  caption: captions sit on this line (bottom edge), just above the description. source: the source line, at the top. */
+  K.reel = { safe: { x0: 110, x1: 970, y0: 250, y1: 1420 }, zone: [320, 1260], zoneRig: [300, 930],
+    caption: { bottom: 1405, left: 120, right: 200 }, source: { top: 262 } };
 
   // ---------------------------------------------------------------- math and time
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -594,9 +602,15 @@
   /** burned caption, 1-2 lines, active word highlighted. props: words [{w, t}] or text + at + wps;
    *  y (top), keywords [] get the accent colour; style 'plain'|'card' */
   C.caption = (p, ctx) => {
-    const e = el('div', 'k-caption'); e.style.top = (p.y ?? 1190) + 'px';
+    const e = el('div', 'k-caption');
+    if (p.bottom != null || p.y == null) e.style.bottom = 1920 - (p.bottom ?? K.reel.caption.bottom) + 'px'; else e.style.top = p.y + 'px';
     e.style.setProperty('--cap-ink', txt(ctx, p.ink || 'onBg'));
     const onCard = p.style === 'card';
+    if (p.style === 'subtle') {   // text only: smaller, inside the safe column, with a thin halo of the page colour
+      e.classList.add('k-cap-subtle');
+      e.style.left = K.reel.caption.left + 'px'; e.style.right = K.reel.caption.right + 'px';
+      e.style.setProperty('--cap-ink', stxt(ctx, 'onSurface')); e.style.setProperty('--cap-halo', col(ctx, 'surface'));
+    }
     if (onCard) { const bg = paint(e, 'card', col(ctx, p.bg || 'surface')); bg.classList.add('k-cap-bg'); e.style.setProperty('--cap-ink', stxt(ctx, 'onSurface')); }
     let list = p.words;
     if (!list) { const wps = p.wps || 2.6; list = p.text.split(/\s+/).map((w, i) => ({ w, t: (p.at || 0) + i / wps })); }
@@ -606,7 +620,7 @@
       e.style.opacity = clamp(prog(t, list[0].t - 0.1, 0.15));
       spans.forEach((s, i) => {
         const on = t >= list[i].t;
-        s.style.opacity = on ? 1 : 0.35;
+        s.style.opacity = on ? 1 : (p.style === 'subtle' ? 0.6 : 0.35);
         const cur = on && (i === list.length - 1 || t < list[i + 1].t);
         s.style.color = s.dataset.key && on ? (onCard ? stxt(ctx, 'accent') : txt(ctx, 'accent')) : '';
         s.style.transform = cur ? 'translateY(-4px) scale(1.04)' : '';
@@ -616,18 +630,20 @@
 
   /** source footer. props: text, y, at */
   C.source = (p, ctx) => {
-    const e = el('div', 'k-source k-body'); e.style.bottom = 1920 - (p.bottom ?? 1412) + 'px';
+    const e = el('div', 'k-source k-body');
+    if (p.top != null) e.style.top = (p.top === true ? K.reel.source.top : p.top) + 'px'; else e.style.bottom = 1920 - (p.bottom ?? 1412) + 'px';
     e.style.color = txt(ctx, p.color || 'onBg');
     e.textContent = p.text;
     return { el: e, update(t) { e.style.opacity = clamp(prog(t, p.at || 0, 0.4)); } };
   };
 
-  /** safe zone overlay for 9:16 reels: text in y 360..1420, nothing in the right 120 px */
+  /** safe zone overlay for 9:16 reels (K.reel.safe), plus the right-hand buttons of an opened Reel (soft limit) */
   C.safe = () => {
-    const e = el('div', 'k-safe');
-    e.innerHTML = `<div class="z" style="left:0;right:0;top:0;height:360px"></div><div class="z" style="left:0;right:0;top:1420px;bottom:0"></div>
-      <div class="z" style="right:0;top:360px;width:120px;height:1060px"></div>
-      <div class="t" style="left:8px;top:326px">y 360</div><div class="t" style="left:8px;top:1424px">y 1420</div>`;
+    const e = el('div', 'k-safe'), S = K.reel.safe;
+    e.innerHTML = `<div class="z" style="left:0;right:0;top:0;height:${S.y0}px"></div><div class="z" style="left:0;right:0;top:${S.y1}px;bottom:0"></div>
+      <div class="z" style="left:0;top:${S.y0}px;width:${S.x0}px;height:${S.y1 - S.y0}px"></div><div class="z" style="left:${S.x1}px;right:0;top:${S.y0}px;height:${S.y1 - S.y0}px"></div>
+      <div class="z" style="left:880px;right:0;top:860px;height:810px;opacity:.45"></div>
+      <div class="t" style="left:8px;top:${S.y0 - 34}px">y ${S.y0}</div><div class="t" style="left:8px;top:${S.y1 + 4}px">y ${S.y1}</div>`;
     return { el: e, update() {} };
   };
 
@@ -733,8 +749,23 @@
         }
       }
     }
+    frame.__safe = K.reel.safe;
+    // centre the screen's content block (everything but background, character, captions and source) in its zone.
+    // Measured with offsetTop/offsetHeight, so entrance transforms do not matter; call after the fonts have loaded.
+    function layout() {
+      if (!screen.center) return;
+      const skip = new Set(['background', 'rig', 'caption', 'source', 'safe', 'image']);
+      const els = all.map((L, i) => (skip.has(L.type) || L.fixed ? null : layers[i].c.el)).filter(Boolean);   // fixed: stays put (e.g. a stamp next to the character)
+      els.forEach((e) => (e.style.marginTop = ''));
+      let y0 = 1e9, y1 = -1e9;
+      for (const e of els) { y0 = Math.min(y0, e.offsetTop); y1 = Math.max(y1, e.offsetTop + e.offsetHeight); }
+      const [z0, z1] = screen.zone || (all.some((L) => L.type === 'rig') ? K.reel.zoneRig : K.reel.zone);
+      let dy = Math.round((z0 + z1 - y0 - y1) / 2);
+      if (y1 - y0 > z1 - z0) dy = z0 - y0;            // taller than the zone: start at its top
+      els.forEach((e) => (e.style.marginTop = dy + 'px'));
+    }
     seek(0);
-    return { frame, seek, duration: screen.duration };
+    return { frame, seek, layout, duration: screen.duration };
   };
 
   // ---------------------------------------------------------------- accessibility audit (geometry part)
@@ -790,7 +821,7 @@
       // owner: the element this shape belongs to; it may sit under text inside that element only
       solids.push({ ...rel(r), layer: L, type: T, kind: e.className.replace('k-paint ', ''), owner: idOf(e.parentElement) });
     });
-    return { texts, solids };
+    return { texts, solids, safe: frame.__safe };
   };
 
   window.KIT = K;

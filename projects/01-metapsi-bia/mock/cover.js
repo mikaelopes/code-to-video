@@ -3,7 +3,7 @@
  * Numbers: 428 (A1). Title chosen by Prof. Lucas: "Como você se sente na escola?" (option A, titles_hooks.md).
  * The card starts at y 390, below Instagram's top fifth (y < 384), where the account name sits. */
 window.SCREENS = () => {
-  const X = 72, WIDE = 864;
+  const X = 120, WIDE = 840;
   const rig = { type: 'rig', src: '/projects/01-metapsi-bia/art/rig', push: [1.3, 1.3], origin: [540, 0], expr: [[0, 'tired']] };
   const theme = 'Sentimentos na escola e sintomas de depressão\u00a0na\u00a0adolescência';   // the title already asks how one feels, so the theme line names the topic; "depressão na adolescência" stays on one line
   const source = 'Estudo brasileiro com 428 adolescentes\nPaidéia (2022)';   // A1

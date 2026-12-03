@@ -6,7 +6,7 @@
 window.SCREENS = (theme) => {
   const ART = '/projects/01-metapsi-bia/art/lookdev/renders/grainbook_v6.jpg';
   const SRC = 'Fonte: Dias-Viana & Noronha (2022), Paidéia';
-  const X = 72, WIDE = 864;          // content column: x 72..936
+  const X = 120, WIDE = 840;          // content column: x 120..960 (K.reel.safe)
   return [
     { id: 's01', name: 'hook', duration: 4.5, layers: [
       { type: 'chip', text: 'pesquisa brasileira', box: [X, 400], at: 0.1, color: 'accent' },
