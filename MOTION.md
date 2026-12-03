@@ -99,8 +99,11 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
   (y 240–1680) and inside the safe zone. The cover passes the same accessibility audit as any screen.
 - Bia comes from the rig, tired, with her eyes open. The camera is pushed in from the top so her face stays
   clear of the card. The "caso ilustrativo" stamp sits next to her.
-- Title: "É só uma fase?" (Fraunces 900, 100 px, one line). Theme line: "Como o aluno se sente na escola e os
-  sintomas de depressão na adolescência" (Nunito 42 px, "depressão na adolescência" kept together on one line).
+- Title: "Como você se sente na escola?" (Fraunces 900, 88 px, two lines), chosen by Prof. Lucas. The title card is
+  painted in `highlight` (yellow, Mikael) so the title stands out from the cream source box; the kit picks the text
+  ink from the card's own colour. Theme line: "Sentimentos na escola e sintomas de depressão na adolescência"
+  (Nunito 42 px, "depressão na adolescência" kept together on one line).
+- The cards start at y 390, below Instagram's top fifth (y < 384), where the account name sits.
 - The source goes in its own lighter box under the title card (94% opaque, Nunito 700, 36 px; at 72% the chalk
   texture showed through and hurt reading):
   "Estudo brasileiro com 428 adolescentes / Paidéia (2022)".

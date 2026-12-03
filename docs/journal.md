@@ -350,5 +350,31 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - "A escola pode prevenir?", solution first;
   - "Sem sintomas é estar bem?", which depends on caution 6.
 
+### Title chosen; script v4; cover in yellow; Bia's body reshaped
+- **Script v4.** Prof. Lucas chose option A, "Como você se sente na escola?". The script was rebuilt around that
+  question (`script_v4.md`, now also `script.md`; v1 lives in git history).
+  - The hook opens on the scale's own feeling words.
+  - The study's details follow.
+  - Bia is an example who "would mark 'sempre'" on the scale.
+  - The words come back in scene 6 to close the loop.
+  - The question is handed back to the viewer at the end.
+  - "É só uma fase" is gone, and the theme line became "Sentimentos na escola e sintomas de depressão na
+    adolescência".
+  - Measured at 3:45; Mikael accepted that length.
+- **Cover.**
+  - The title is at 88 px on two lines, with the cards at y 390 (below Instagram's top fifth) and the camera push at
+    1.3.
+  - The two-line title first pushed the source box onto Bia's face, and the face guard caught it.
+  - Mikael picked the yellow (`highlight`) title card out of teal, yellow and vermilion.
+  - **Kit fix:** card text ignored the card's colour (always the surface ink), so a teal card failed contrast at
+    2.86:1. Card text now takes the contrast ink of its own fill, as chips do. The kit gate still passes (33 screens,
+    5 fixtures).
+- **Bia's body.** Mikael said she read as round, even obese. The T-shirt was wider at the waist (±156 px) than at the
+  shoulders (±112 px).
+  - The torso now narrows from the shoulders (±146 px) to the waist (±112 px).
+  - The thighs and knees on the chair are slimmer.
+  - Shins and feet are unchanged, as Mikael asked.
+  - The rig was rebuilt. Before and after: `art/lookdev/renders/bia_body_before_after.jpg`.
+
 ### Next step
-⏸ Mikael approves script v3 (script_v3.md); it then replaces script.md and goes to Prof. Lucas with the counterpoints. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael and Prof. Lucas review script v4 (3:45). Then: stage 6 production art (icons, rulers, the feeling-word lists, rig inset, sound). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

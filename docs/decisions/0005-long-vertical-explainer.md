@@ -25,7 +25,7 @@ script, even if the video runs longer.
   (GrainBook warm).
 - **Timing comes from the voice.** Stage 5 makes the narration and its word timings. Each screen's `at` values are
   anchored to those words, and the scene lengths in `script.md` are only estimates until then.
-- **Opening and cover.** By about 8 s the screen shows the title "É só uma fase?" and the theme line, the same words as the
+- **Opening and cover.** By about 8 s the screen shows the title "Como você se sente na escola?" and the theme line, the same words as the
   cover (`art/cover/cover.jpg`).
 - **Mood as structure.** Low for the problem (scenes 1–8), bright from "De volta pra Bia" to the end (what helps).
 - **Render.** Every scene renders to its own clip with `tools/render.mjs` (frame-exact, `window.seek`). The clips are

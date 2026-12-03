@@ -1,4 +1,4 @@
-# Build brief: video 01 "É só uma fase?"
+# Build brief: video 01 "Como você se sente na escola?"
 
 Written with the motion-brief-writer skill, adapted to a long video (ADR 0005). It covers stage 7 (animation per
 scene) and stage 8 (render), and it is used after the voice (stage 5) and the production art (stage 6) exist.
@@ -35,7 +35,7 @@ FIXED TEXT AND NUMBERS (do not change, round or re-word)
 - "caso ilustrativo" on Bia's first appearance (scene 2). "sugestão nossa" on point 4 of scene 9.
 - Credit: "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi". Reference: "Dias-Viana, J. L., & Noronha, A. P. P.
   (2022). Paidéia, 32, e3203."
-- Cover and title card: "É só uma fase?" / "Como o aluno se sente na escola e os sintomas de depressão na adolescência".
+- Cover and title card: "Como você se sente na escola?" / "Sentimentos na escola e sintomas de depressão na adolescência". (Before the author's review: "É só uma fase?".)
 
 COLOURS, TYPE, ASSETS
 - Everything from MOTION.md: grainbook-warm hex codes, low mood for scenes 1–8, bright from "De volta pra Bia".
