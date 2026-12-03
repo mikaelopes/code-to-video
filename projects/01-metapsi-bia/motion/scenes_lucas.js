@@ -40,16 +40,16 @@ window.SCREENS = () => {
     const off = w('Um') - 0.4;
     S.push({ id: 's01-hook', name: 'hook + title', duration, layers: [
       { type: 'title', text: 'Motivado?\nCompreendido?', box: [X, 440, WIDE], size: 100, color: 'positive',      // I9
-        at: w('Motivado') - 0.05, per: w('compreendido') - w('Motivado'), out: off },
-      { type: 'text', text: 'ou', font: 'hand', size: 70, align: 'center', box: [X, 665, WIDE], at: w('ou') - 0.05, color: 'muted', out: off },
+        at: w('Motivado') - 0.05, per: w('compreendido') - w('Motivado'), out: off - 0.35 },
+      { type: 'text', text: 'ou', font: 'hand', size: 70, align: 'center', box: [X, 665, WIDE], at: w('ou') - 0.05, color: 'muted', out: off - 0.35 },
       { type: 'title', text: 'Ansioso?\nCansado?', box: [X, 770, WIDE], size: 100, color: 'negative', align: 'right',   // I10
-        at: w('ansioso') - 0.05, per: w('cansado') - w('ansioso'), out: off },
-      bia({ in: off + 0.1, blinks: [off + 2.5, duration - 1.6] }),
+        at: w('ansioso') - 0.05, per: w('cansado') - w('ansioso'), out: off - 0.35 },
+      bia({ in: off, blinks: [off + 2.5, duration - 1.6] }),
       { type: 'stack', box: [X, 390, WIDE], gap: 20, fixed: true, items: [   // sits on the rig's wall, not centred
         { type: 'card', title: 'Como você se sente na escola?', titleSize: 88, color: 'highlight', tilt: 0,
-          at: off + 0.2, per: 0.12, body: theme, bodySize: 42, bodyAt: w('escola') - 0.3 },
+          at: off + 0.2, per: 0.12, body: theme, bodySize: 46, bodyAt: w('escola') - 0.3 },
         { type: 'card', box: [X, 0, 620], body: 'Estudo brasileiro com 428 adolescentes\nPaidéia (2022)',   // A1
-          bodySize: 36, bodyWeight: 700, alpha: 0.94, tilt: 0, at: w('428') - 0.3 } ] },
+          bodySize: 38, bodyWeight: 700, tilt: 0, at: w('428') - 0.3 } ] },
       { type: 'stamp', text: 'caso ilustrativo', box: [700, 1080], size: 40, at: w('sintomas'), fixed: true },
       ...caps(1250, ['428']),
     ] });
@@ -58,15 +58,16 @@ window.SCREENS = () => {
   // 2a. The scale and the paper
   { const { w, caps, duration } = shot('s02-scale');
     S.push({ id: 's02-scale', name: 'the scale and the paper', duration, layers: [
-      { type: 'chips', box: [X, 400, WIDE], size: 42, items: [                                       // I9, I10
+      { type: 'title', text: 'A escala', box: [X, 400, WIDE], size: 96, at: 0.1, mark: ['escala'] },
+      { type: 'chips', box: [X, 548, WIDE], size: 48, gap: 24, items: [                                       // I9, I10
         { text: 'motivado', color: 'positive', at: 0.2 }, { text: 'compreendido', color: 'positive', at: 0.35 },
         { text: 'ansioso', color: 'negative', at: 0.5 }, { text: 'cansado', color: 'negative', at: 0.65 }] },
-      { type: 'card', box: [X, 640, WIDE], title: 'EBESE', body: 'afetos na escola', tilt: 0,               // I6
+      { type: 'card', box: [X, 820, WIDE], title: 'EBESE', body: 'afetos na escola', tilt: 0,               // I6
         meta: '10 + 10 itens · de 1 (nunca) a 5 (sempre)', at: w('escala') - 0.3 },                      // I6, I7
-      { type: 'card', box: [X, 940, WIDE], title: 'Paidéia (2022)', color: 'accent2', tilt: 0,
+      { type: 'card', box: [X, 1100, WIDE], title: 'Paidéia (2022)', color: 'surfaceDark', tilt: 0,
         body: 'Dias-Viana, J. L., & Noronha, A. P. P.', at: w('publicado') - 0.2 },
       ...caps(),
-      { type: 'source', top: true, text: 'Paidéia, 32, e3203', at: w('2022') },
+      { type: 'source', top: true, text: 'Paidéia, 32, e3203', at: 0.4 },
     ] });
   }
 
@@ -74,10 +75,10 @@ window.SCREENS = () => {
   { const { w, caps, duration } = shot('s02-sample');
     S.push({ id: 's02-sample', name: 'counter: who took part', duration, layers: [
       { type: 'chip', text: 'quem participou', box: [X, 400], at: 0.1, color: 'accent2' },
-      { type: 'counter', value: '428', label: 'estudantes', box: [X, 470, WIDE], at: 0.1, dur: 1.3 },        // A1
-      { type: 'card', box: [X, 830, WIDE], title: '12 a 19 anos', titleSize: 56, tilt: 0, at: w('12') - 0.2,   // A2
-        body: 'escola pública estadual · Fortaleza (CE)', bodySize: 42, bodyAt: w('escola') - 0.2 },            // A5
-      { type: 'chip', text: 'entre as 5 melhores do Ceará', box: [X, 1075], color: 'highlight', size: 42,       // A10
+      { type: 'counter', value: '428', label: 'estudantes', box: [X, 490, WIDE], at: 0.1, dur: 1.3 },        // A1
+      { type: 'card', box: [X, 880, WIDE], title: '12 a 19 anos', titleSize: 60, tilt: 0, at: w('12') - 0.2,   // A2
+        body: 'escola pública estadual · Fortaleza (CE)', bodySize: 46, bodyAt: w('escola') - 0.2 },            // A5
+      { type: 'chip', text: 'entre as 5 melhores do Ceará', box: [X, 1130], color: 'highlight', size: 46,       // A10
         at: w('cinco') - 0.2 },
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
@@ -87,11 +88,11 @@ window.SCREENS = () => {
   // 2c. What they answered: the three measures
   { const { w, caps, duration } = shot('s02-measures');
     S.push({ id: 's02-measures', name: 'three measures', duration, layers: [
-      { type: 'chip', text: 'o que eles responderam', box: [X, 400], at: 0.1, color: 'accent2' },
-      { type: 'stack', box: [X + 30, 520, WIDE - 30], gap: 30, items: [
-        { n: 1, body: 'como se sentem na escola', meta: 'EBESE · afetos na escola', at: w('sentimentos') - 0.3 },    // I6
-        { n: 2, body: 'satisfação com a vida', meta: 'EGSV-A', nColor: 'accent2', at: w('satisfação') - 0.3 },      // I1
-        { n: 3, body: 'sintomas de depressão', meta: 'EBADEP-IJ', nColor: 'highlight', at: w('sintomas') - 0.3 } ] },  // I3
+      { type: 'title', text: 'O que responderam', box: [X, 400, WIDE], size: 84, at: 0.1, mark: ['responderam'] },
+      { type: 'stack', box: [X + 30, 540, WIDE - 30], gap: 32, items: [
+        { n: 1, body: 'como se sentem na escola', bodySize: 48, meta: 'EBESE · afetos na escola', nColor: 'accent2', at: w('sentimentos') - 0.3 },    // I6
+        { n: 2, body: 'satisfação com a vida', bodySize: 48, meta: 'EGSV-A', nColor: 'accent2', at: w('satisfação') - 0.3 },      // I1
+        { n: 3, body: 'sintomas de depressão', bodySize: 48, meta: 'EBADEP-IJ', nColor: 'accent2', at: w('sintomas') - 0.3 } ] },  // I3
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
@@ -111,9 +112,9 @@ window.SCREENS = () => {
       { type: 'chip', text: 'os pais', box: [X, 500], color: 'accent2', size: 40, at: w('pais') - 0.2, out: bubbleOut },
       { type: 'bubble', text: 'é coisa da idade', box: [X, 580, 520], at: w('coisa'), tail: 'left', out: bubbleOut },
       { type: 'chip', text: 'na escola', box: [560, 700], color: 'accent2', size: 40, at: w('na', 1) - 0.2, out: bubbleOut },
-      { type: 'bubble', text: 'pode ser algo de casa', box: [380, 780, 540], at: w('algo'), tail: 'right', out: bubbleOut },
+      { type: 'bubble', text: 'pode ser algo de casa', box: [380, 800, 540], at: w('algo'), tail: 'right', out: bubbleOut },
       { type: 'chip', text: 'várias origens', box: [X, 510], color: 'highlight', size: 46, at: w('origens') - 0.5 },   // E1
-      { type: 'chips', box: [X, 620, WIDE], color: 'surface', size: 50, items: [                                   // E1
+      { type: 'chips', box: [X, 620, 640], color: 'surface', size: 50, items: [                                   // E1   (clear of the window)
         { text: 'corpo', at: w('corpo') }, { text: 'jeito de ser', at: w('jeito') },
         { text: 'família', at: w('família') }, { text: 'escola', at: w('escola', 1) }] },
       ...caps(1250),
@@ -128,7 +129,7 @@ window.SCREENS = () => {
       { type: 'title', text: 'Duas réguas', box: [X, 400, WIDE], size: 92, at: w('São') - 0.1, mark: ['réguas'] },
       { type: 'ruler', box: [X, 540, WIDE], title: 'sintomas', color: 'negative', value: 0.62,                   // I14
         example: '“me sinto sem energia”', at: w('Uma', 1) - 0.2, exampleAt: w('sem') - 0.3 },
-      { type: 'ruler', box: [X, 840, WIDE], title: 'saúde mental', color: 'positive', value: 0.7,                 // I14
+      { type: 'ruler', box: [X, 900, WIDE], title: 'saúde mental', color: 'positive', value: 0.7,                 // I14
         example: '“meus dias têm sido bons”', at: w('outra') - 0.2, exampleAt: w('dias') - 0.3 },
       ...caps(),
       { type: 'source', top: true, text: SRC + ' · modelo teórico usado no estudo', at: 0.4 },
@@ -139,9 +140,9 @@ window.SCREENS = () => {
   { const { w, caps, duration } = shot('s05-effect');
     S.push({ id: 's05-effect', name: 'bars: −0,80 → −0,59', duration, layers: [
       { type: 'title', text: 'O resultado', box: [X, 400, WIDE], size: 92, at: 0.1, mark: ['resultado'] },
-      { type: 'text', text: 'mais satisfeito com a vida, menos sintomas', size: 44, box: [X, 530, WIDE],
+      { type: 'text', text: 'mais satisfeito com a vida, menos sintomas', size: 46, box: [X, 540, WIDE],
         at: w('quanto') - 0.2 },
-      { type: 'bars', box: [X, 660, WIDE], max: 1, rowH: 250, barH: 90, items: [
+      { type: 'bars', box: [X, 690, WIDE], max: 1, rowH: 240, barH: 90, items: [
         { label: 'só a satisfação com a vida', value: '−0,80', at: w('0,80') - 0.7, labelAt: w('Sozinha') - 0.2 },  // R7
         { label: 'contando os sentimentos na escola', value: '−0,59', at: w('cai') - 0.2, labelAt: w('Quando') - 0.2 } ] },  // R8
       ...caps(),
@@ -152,13 +153,13 @@ window.SCREENS = () => {
   // 5b. About a quarter goes through the feelings at school; the rest stays with life as a whole
   { const { w, caps, duration } = shot('s05-quarter');
     S.push({ id: 's05-quarter', name: 'ring: cerca de ¼', duration, layers: [
-      { type: 'donut', box: [200, 420, 480], fraction: 0.25, value: '¼', size: 190, color: 'highlight',    // R14
+      { type: 'donut', box: [X, 420, 580], fraction: 0.25, value: '¼', size: 220, color: 'highlight', track: 'accent2', trackAlpha: 1,    // R14
         at: w('quarto') - 0.7, dur: 1.0 },
-      { type: 'text', text: 'sentimentos\nna escola', font: 'hand', size: 46, box: [700, 440, 250], at: w('sentimentos') - 0.2 },
+      { type: 'text', text: 'sentimentos\nna escola', font: 'hand', size: 46, box: [720, 420, 250], at: w('sentimentos') - 0.2 },
       { type: 'text', text: 'o resto: a vida como um todo', font: 'hand', size: 54, align: 'center',         // E2
-        box: [X, 950, WIDE], at: w('outros') - 0.1 },
-      { type: 'text', text: 'família · amizades · lazer', size: 40, align: 'center', color: 'muted',          // E2
-        box: [X, 1035, WIDE], at: w('família') - 0.2 },
+        box: [X, 1060, WIDE], at: w('outros') - 0.1, color: 'accent2' },
+      { type: 'text', text: 'família · amizades · lazer', size: 46, align: 'center', color: 'muted',          // E2
+        box: [X, 1150, WIDE], at: w('família') - 0.2 },
       ...caps(1190, ['quarto']),
       { type: 'source', top: true, text: SRC + ' · cerca de ¼ do efeito', at: 0.4 },
     ] });
@@ -167,14 +168,14 @@ window.SCREENS = () => {
   // 6. Back to the words of the hook: which feelings weighed on which side; not opposites
   { const { w, caps, duration } = shot('s06-words');
     S.push({ id: 's06-words', name: 'the words again', duration, layers: [
-      { type: 'title', text: 'sintomas', box: [X, 400, WIDE], size: 80, at: w('sintomas') - 0.2, mark: ['sintomas'] },
-      { type: 'chips', box: [X, 515, WIDE], color: 'negative', size: 56, items: [                                // R9, I10
+      { type: 'title', text: 'sintomas', box: [X, 400, WIDE], size: 96, at: w('sintomas') - 0.2, mark: ['sintomas'] },
+      { type: 'chips', box: [X, 530, WIDE], color: 'negative', size: 56, items: [                                // R9, I10
         { text: 'ansioso', at: w('ansioso') }, { text: 'cansado', at: w('cansado') }] },
-      { type: 'title', text: 'saúde mental', box: [X, 650, WIDE], size: 80, at: w('saúde') - 0.2, mark: ['mental'] },
-      { type: 'chips', box: [X, 765, WIDE], color: 'positive', size: 56, items: [                                // R12, I9
+      { type: 'title', text: 'saúde mental', box: [X, 700, WIDE], size: 96, at: w('saúde') - 0.2, mark: ['mental'] },
+      { type: 'chips', box: [X, 830, WIDE], color: 'positive', size: 56, items: [                                // R12, I9
         { text: 'motivado', at: w('motivado') }, { text: 'compreendido', at: w('compreendido') }] },
-      { type: 'card', box: [X, 920, WIDE], tilt: 0, color: 'highlight', at: w('opostas') - 0.3,                   // X1
-        title: 'não são opostos', titleSize: 56, body: 'dá pra se sentir motivado e cansado ao mesmo tempo', bodySize: 40,
+      { type: 'card', box: [X, 1010, WIDE], tilt: 0, color: 'surfaceDark', at: w('opostas') - 0.3,                   // X1
+        title: 'não são opostos', titleSize: 56, body: 'dá pra se sentir motivado e cansado ao mesmo tempo', bodySize: 44,
         bodyAt: w('motivado', 1) - 0.2, per: 0.12 },
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
@@ -185,12 +186,12 @@ window.SCREENS = () => {
   { const { w, caps, duration } = shot('s07-cautions');
     S.push({ id: 's07-cautions', name: 'cautions', duration, layers: [
       { type: 'title', text: 'Os cuidados', box: [X, 400, WIDE], size: 92, at: 0.1, mark: ['cuidados'] },
-      { type: 'chips', box: [X, 560, WIDE], color: 'surface', size: 48, gap: 30, items: [
-        { text: 'uma escola', at: w('única') - 0.2 },                                        // A10
-        { text: 'um momento', at: w('momento') - 0.2 },                                      // A8
-        { text: 'autorrelato', at: w('questionários') - 0.1 },                               // L3
-        { text: 'mede sintomas, não diagnóstico', at: w('diagnóstico') - 0.5 } ] },           // L9
-      { type: 'card', box: [X, 1000, WIDE], title: 'associação, não causa', titleSize: 64, color: 'accent2', tilt: 0,
+      { type: 'stack', box: [X + 30, 560, WIDE - 30], gap: 24, items: [
+        { n: 1, body: 'uma escola', bodySize: 46, nColor: 'accent2', at: w('única') - 0.2 },                     // A10
+        { n: 2, body: 'um momento', bodySize: 46, nColor: 'accent2', at: w('momento') - 0.2 },                   // A8
+        { n: 3, body: 'autorrelato', bodySize: 46, nColor: 'accent2', at: w('questionários') - 0.1 },            // L3
+        { n: 4, body: 'mede sintomas, não diagnóstico', bodySize: 46, nColor: 'accent2', at: w('diagnóstico') - 0.5 } ] },   // L9
+      { type: 'card', box: [X, 1180, WIDE], title: 'associação, não causa', titleSize: 64, color: 'surfaceDark', tilt: 0,
         at: w('associações') - 0.2 },
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
@@ -203,9 +204,9 @@ window.SCREENS = () => {
       { type: 'title', text: 'E o cansaço?', box: [X, 400, WIDE], size: 92, at: 0.1, mark: ['cansaço?'] },
       { type: 'text', text: 'outras explicações, segundo os autores', font: 'hand', size: 52, box: [X + 8, 530, WIDE],
         at: w('explicações') - 0.4, color: 'muted' },
-      { type: 'stack', box: [X + 30, 640, WIDE - 30], gap: 30, items: [
-        { n: 1, body: 'cansaço é comum na adolescência', at: w('comum') - 0.3 },                         // L6
-        { n: 2, body: 'muitos alunos faziam um longo trajeto até a escola', nColor: 'accent2', at: w('trajeto') - 0.6 } ] },  // L6
+      { type: 'stack', box: [X + 30, 660, WIDE - 30], gap: 48, items: [
+        { n: 1, body: 'cansaço é comum na adolescência', bodySize: 48, nColor: 'accent2', at: w('comum') - 0.3 },     // L6
+        { n: 2, body: 'muitos alunos faziam um longo trajeto até a escola', bodySize: 48, nColor: 'accent2', at: w('trajeto') - 0.6 } ] },  // L6
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
@@ -226,14 +227,14 @@ window.SCREENS = () => {
 
   // 9. What the study suggests (bright)
   { const { w, caps, duration } = shot('s09-suggests');
-    S.push({ id: 's09-suggests', name: 'what the study suggests', duration, mood: 'bright', layers: [
+    S.push({ id: 's09-suggests', name: 'what the study suggests', duration, layers: [
       { type: 'title', text: 'O estudo sugere', box: [X, 400, WIDE], size: 88, at: 0.1, mark: ['sugere'] },
       { type: 'text', text: 'a escola como lugar de prevenção', font: 'hand', size: 50, box: [X + 8, 545, WIDE],   // X7
         at: w('prevenir') - 0.4 },
-      { type: 'stack', box: [X + 30, 640, WIDE - 30], gap: 22, items: [
-        { n: 1, body: 'fortalecer os vínculos entre colegas e com professores', bodySize: 40, at: w('fortalecendo') - 0.2 },   // X4
-        { n: 2, body: 'ajudar o aluno a se sentir capaz e motivado', bodySize: 40, nColor: 'accent2', at: w('ajudando') - 0.2 },  // X3
-        { n: 3, body: 'olhar os dois lados: o que vai bem e o que vai mal', bodySize: 40, nColor: 'highlight', at: w('olhando') - 0.2 } ] },  // X1
+      { type: 'stack', box: [X + 30, 660, WIDE - 30], gap: 32, items: [
+        { n: 1, body: 'fortalecer os vínculos entre colegas e com professores', bodySize: 46, nColor: 'accent2', at: w('fortalecendo') - 0.2 },   // X4
+        { n: 2, body: 'ajudar o aluno a se sentir capaz e motivado', bodySize: 46, nColor: 'accent2', at: w('ajudando') - 0.2 },  // X3
+        { n: 3, body: 'olhar os dois lados: o que vai bem e o que vai mal', bodySize: 46, nColor: 'accent2', at: w('olhando') - 0.2 } ] },  // X1
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
     ] });
@@ -241,16 +242,16 @@ window.SCREENS = () => {
 
   // 10. Close: school, family and the young person; the question again; CVV; credit
   { const { w, caps, duration } = shot('s10-close');
-    S.push({ id: 's10-close', name: 'close: CVV + credit', duration, mood: 'bright', layers: [
+    S.push({ id: 's10-close', name: 'close: CVV + credit', duration, layers: [
       bia({ expr: [[0, 'smile']], blinks: [1.6, 7.2, w('e', 1) + 1.2, duration - 1.2] }),
       { type: 'chips', box: [X, 430, WIDE], color: 'surface', size: 54, out: w('faça') - 0.4, items: [
         { text: 'escola', at: w('Escola') }, { text: 'família', at: w('família') }, { text: 'o próprio jovem', at: w('jovem') - 0.2 }] },
       { type: 'card', box: [X, 430, WIDE], title: 'Como você se sente na escola?', titleSize: 88, color: 'highlight',
         tilt: 0, at: w('como') - 0.3, per: (w('escola', 1) - w('como')) / 5, out: w('e', 1) - 0.35 },
-      { type: 'card', box: [X, 430, WIDE], title: 'Precisa conversar?', titleSize: 80, tilt: 0,
-        body: 'CVV · ligue 188 · gratuito, 24 h', at: w('e', 1) },                                             // H1
-      { type: 'card', box: [X, 760, WIDE], body: 'Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi',
-        meta: 'narração: voz do autor gerada por IA', bodySize: 36, alpha: 0.94, tilt: 0, at: w('188') + 0.6 },
+      { type: 'card', box: [X, 430, WIDE], title: 'Precisa conversar?', titleSize: 72, tilt: 0, color: 'surfaceDark',
+        body: 'CVV · ligue 188', bodySize: 60, bodyWeight: 900, meta: 'gratuito, 24 h', at: w('e', 1) },                 // H1
+      { type: 'card', box: [X, 780, WIDE], body: 'Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi',
+        meta: 'narração: voz do autor gerada por IA', bodySize: 40, tilt: 0, at: w('188') + 0.6 },
       ...caps(1250),
     ] });
   }

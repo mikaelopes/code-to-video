@@ -45,7 +45,7 @@
 .k-num > span { position: relative; }
 
 /* charts */
-.k-row-label { font-size: 40px; line-height: 1.1; }
+.k-row-label { font-size: 44px; line-height: 1.1; }
 .k-val { font-family: var(--f-display); font-weight: var(--w-display); font-size: 56px; font-variant-numeric: tabular-nums; }
 .k-axis { position: absolute; background: var(--line); opacity: 0.85; }
 .k-ref-label { position: absolute; font-family: var(--f-hand); font-weight: var(--w-hand); font-size: 44px; white-space: nowrap; }

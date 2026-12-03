@@ -56,7 +56,7 @@ def align(sw, ww):
     return times
 
 
-GLUE = {'de', 'da', 'do', 'a', 'o', 'as', 'os', 'na', 'no', 'num', 'com', 'e', 'em', 'que', 'pra', 'pros', 'como',
+GLUE = {'é', 'de', 'da', 'do', 'a', 'o', 'as', 'os', 'na', 'no', 'num', 'com', 'e', 'em', 'que', 'pra', 'pros', 'como',
         'se', 'um', 'uma', 'ou', 'pela', 'pelo', 'sobre', 'tinha', 'mas', 'menos'}
 
 

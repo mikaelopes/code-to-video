@@ -283,8 +283,8 @@
       const L = el('div', '', e);
       words(L, line).forEach((w) => {
         if (marks.includes(clean(w.textContent))) {
-          const s = paint(w, 'swipe', col(ctx, p.markColor || 'highlight'));
-          s.classList.add('k-swipe'); w._swipe = s; w.style.color = inkOn(ctx, p.markColor || 'highlight');
+          const s = paint(w, 'swipe', col(ctx, p.markColor || 'swipe'));
+          s.classList.add('k-swipe'); w._swipe = s; w.style.color = inkOn(ctx, p.markColor || 'swipe');
         }
         ws.push(w);
       });
@@ -330,12 +330,13 @@
     if (p.title) { const h = el('h3', '', inn); if (p.per != null) { p.title.split('\n').forEach((line, i) => { if (i) el('br', '', h); tws = (tws || []).concat(words(h, line)); }); } else h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
     if (p.body) { const q = el('p', '', inn); q.textContent = p.body; if (p.bodySize) q.style.fontSize = p.bodySize + 'px'; if (p.bodyWeight) q.style.fontWeight = p.bodyWeight; }
     let bq = null;
-    if (p.meta) el('div', 'k-meta', inn).textContent = p.meta;
+    if (p.meta) { const m = el('div', 'k-meta', inn); m.textContent = p.meta;
+      if (p.ink || (p.color && p.color !== 'surface')) m.style.color = 'inherit'; }   // on a coloured card the meta takes the card's ink
     if (tws && p.body) bq = inn.querySelector('p');
     return { el: e, update(t) {
       enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx);
       if (tws) {
-        const t0 = (p.at || 0) + 0.25;
+        const t0 = (p.at || 0) + 0.1;   // the first word lands with the card: no empty card on screen
         tws.forEach((w, i) => enter(w, prog(t, t0 + i * p.per, 0.35), 'up', ctx));
         if (bq) enter(bq, prog(t, p.bodyAt ?? t0 + tws.length * p.per + 0.1, 0.45), 'up', ctx);
       }
@@ -448,7 +449,7 @@
    *  value (exact string in the middle), label, at, dur, color, track */
   C.donut = (p, ctx) => {
     const e = el('div', 'k-layer'); box(e, [p.box[0], p.box[1], p.box[2], p.box[2]]);
-    const trk = paint(e, 'ring', col(ctx, p.track || 'neutral'), { inset: 0, opacity: 0.55 });
+    const trk = paint(e, 'ring', col(ctx, p.track || 'neutral'), { inset: 0, opacity: p.trackAlpha ?? 0.55 });   // trackAlpha 1: the rest is a part too, not an empty track
     const arc = paint(e, 'ring', col(ctx, p.color || 'accent'), { inset: 0 });
     arc.style.maskComposite = 'intersect'; arc.style.webkitMaskComposite = 'source-in';
     const mid = el('div', '', e, { position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', textAlign: 'center' });

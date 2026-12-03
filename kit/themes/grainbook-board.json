@@ -17,7 +17,8 @@
     "negative": "#f7552f",
     "neutral": "#6a9140",
     "line": "#fbf0d6",
-    "shadow": "#0f3a30"
+    "shadow": "#0f3a30",
+    "swipe": "#eaaa38"
   },
   "fonts": {
     "display": {

@@ -442,3 +442,17 @@ y 320–1260 (`center: true`, layers with `fixed` stay put). Captions are text o
 on the line just above the post description (bottom 1405). The paper's source moved to the top. A `_nocap` symlink renders
 the same cut without captions. 1.2x track: `join_parts.py --speed 1.2 --tag 12`. Clip: s01 + s02-scale, cut at 15 s with
 a 0.6 s fade, mixed bed and effects at -14 LUFS. Audit: 0 issues on both shots.
+
+## Bright everywhere, stronger palette, one type and spacing system
+
+Mikael: screens 2 and 10 were cramped, the video read pale and pastel; use warm·bright for the whole video and run a
+UX/UI and a colour critic against the character art. Two review agents found: cream cards on a pale yellow page at
+1.26–1.64:1, no darks except the ink, chip fills failing 4.5:1, a type scale that changed per screen, 20–30 px gaps
+everywhere and an empty lower third. Applied: bright palette drawn from the art's paints (orange page in three bands,
+no white glow, darker vermilion/green/blue, a new surfaceDark statement card), titles on every data screen (96 px),
+body 46–48, gaps 24/32/48/80, numbered list for the cautions, solid green "rest" in the ¼ ring, CVV number in bold.
+Audit: 14 shots × 3 moments, 0 issues; kit gate 33 screens, 0 issues. Kept from the review only what fits Mikael's
+calls: captions stay plain text (no plate), as he asked.
+
+Follow-up (Mikael): the yellow swipe on the salmon page clashed and the page felt too saturated. The bands moved 20%
+toward cream (#f4bc84 / #f4aa72 / #e8955c) and title swipes got their own token, `swipe`, cream in bright.
