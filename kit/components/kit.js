@@ -158,6 +158,77 @@
     } };
   };
 
+  /** animated character rig exported by a project's make_rig.py (rig.json + layers, full-frame 1080 x 1920).
+   *  props: src (url of the folder holding rig.json and its layers), rig (optional: rig.json already parsed),
+   *    expr   [[t, 'tired'], [t, 'smile']]   expression keyframes, 0.3 s crossfade
+   *    blinks [t, ...]                        0.14 s blinks; the closed face of the current expression is used
+   *    taps   [[from, to], ...]               windows of bored pen tapping (groups of three, then a pause)
+   *    push   [from, to] scale                slow push-in over the screen, centred on the face
+   *  The base art crossfades low -> bright by the frame's mood; the low grade of the theme applies as for photos. */
+  C.rig = (p, ctx) => {
+    let R = p.rig;
+    if (!R) {   // screens are built synchronously, so the rig description is read synchronously (local server)
+      const x = new XMLHttpRequest(); x.open('GET', `${p.src}/rig.json`, false); x.send();
+      R = JSON.parse(x.responseText);
+    }
+    const u = (f) => `${p.src}/${f}`;
+    const root = el('div', 'k-fill'), cam = el('div', 'k-fill', root);
+    const img = (f, parent, css) => { const e = el('img', '', parent, { position: 'absolute', ...css }); e.src = u(f); return e; };
+    img(R.base_low, cam, { left: 0, top: 0, width: '100%', height: '100%' });
+    const hi = img(R.base_bright, cam, { left: 0, top: 0, width: '100%', height: '100%', opacity: 0 });
+    const [fx, fy, fw, fh] = R.face.box;
+    const faces = {};
+    for (const [k, f] of Object.entries(R.face.src)) faces[k] = img(f, cam, { left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px', opacity: 0 });
+    const [px, py, pw, ph] = R.pen.box, [gx, gy] = R.pen.pivot;
+    const pen = img(R.pen.src, cam, { left: px + 'px', top: py + 'px', width: pw + 'px', height: ph + 'px',
+      transformOrigin: `${gx - px}px ${gy - py}px` });
+    cam.style.transformOrigin = `${fx + fw / 2}px ${fy + fh / 2}px`;
+    const grade = (ctx.theme.moods && ctx.theme.moods.low && ctx.theme.moods.low.photoGrade) || { saturate: 1, brightness: 1 };
+
+    // tap times: groups of three strikes 0.42 s apart, 1.1 s pause, inside each window
+    const strikes = [];
+    for (const [a, b] of p.taps || []) {
+      for (let g = a + 0.25; g < b; g += 3 * 0.42 + 1.1) for (let i = 0; i < 3; i++) if (g + i * 0.42 < b) strikes.push(g + i * 0.42);
+    }
+    const LIFT = 22;      // degrees; positive rotation lifts the tip off the desk
+    const penAngle = (t) => {
+      let a = 0;
+      for (const s of strikes) {
+        const d = t - s;
+        if (d > -0.24 && d < 0) a = Math.max(a, LIFT * ease.cubic(clamp((d + 0.24) / 0.18)) * (d > -0.06 ? (-d / 0.06) ** 2 : 1));
+        else if (d >= 0 && d < 0.14) a = Math.max(a, LIFT * 0.16 * Math.sin(Math.PI * d / 0.14));   // small bounce off the desk
+      }
+      return a;
+    };
+    const exprAt = (t) => {   // weights of the open expressions at t
+      const ks = p.expr || [[0, 'tired']];
+      let w = { [ks[0][1]]: 1 };
+      for (let i = 1; i < ks.length; i++) {
+        const k = prog(t, ks[i][0], 0.3);
+        if (k <= 0) break;
+        const prev = w; w = {};
+        for (const [n, v] of Object.entries(prev)) w[n] = v * (1 - k);
+        w[ks[i][1]] = (w[ks[i][1]] || 0) + k;
+      }
+      return w;
+    };
+    return { el: root, update(t) {
+      const m = ctx.moodWeight(t);
+      hi.style.opacity = m;
+      cam.style.filter = `saturate(${lerp(grade.saturate, 1, m)}) brightness(${lerp(grade.brightness, 1, m)})`;
+      const [s0, s1] = p.push || [1, 1.04];
+      cam.style.transform = `scale(${lerp(s0, s1, clamp(t / ctx.duration))})`;
+      const blink = (p.blinks || []).some((b) => t >= b && t < b + 0.14);
+      const w = exprAt(t);
+      for (const k of Object.keys(faces)) faces[k].style.opacity = 0;
+      for (const [n, v] of Object.entries(w)) {
+        const f = faces[blink && faces['blink-' + n] ? 'blink-' + n : n];
+        if (f) f.style.opacity = +f.style.opacity + v;
+      }
+      pen.style.transform = `rotate(${penAngle(t).toFixed(2)}deg)`;
+    } };
+  };
+
   /** chip / kicker label. props: text, box [x,y], at, color, ink, mask ('card'|'swipe'|'blob') */
   C.chip = (p, ctx) => {
     const e = el('div', 'k-layer k-chip k-body'); box(e, p.box);

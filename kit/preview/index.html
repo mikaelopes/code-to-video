@@ -35,6 +35,7 @@
     window.seek = (t) => m.seek(t);
     window.__duration = sc.duration;
     await document.fonts.ready;
+    await Promise.all([...root.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));   // rig layers
     m.seek(tOf(sc));
   } else {
     root.className = 'grid';

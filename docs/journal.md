@@ -88,6 +88,30 @@ collision control ([ADR 0004](decisions/0004-accessibility-gate.md)).
   for backdrops. Switching rules off was not the fix.
 - Fix the component, not the screen. Contrast-aware ink, flow layout and badge padding fixed dozens of screens at once.
 
+### Animated Bia (rig)
+Mikael's decisions: warm palette, mood change approved after the demo, "um psicólogo, aplicação coletiva".
+He also asked for a subtle smile when the mood turns bright, and for Bia to move: tapping the pen, a bit bored.
+
+- `art/rig/make_rig.py` reuses the look-dev scene and exports layers:
+  - base art per mood, without the pencil;
+  - the inner face per expression (tired, smile, and a closed-eye version of each), as feathered crops;
+  - the pen with two fingertips, as its own layer with a pivot at the grip.
+- Skin is painted before the facial features, so the face crops drop onto either base with no seam.
+- Kit component `rig` (`kit/components/kit.js`):
+  - crossfades the bases by mood;
+  - expression keyframes with a 0.3 s crossfade;
+  - 0.14 s blinks;
+  - pen tapping in groups of three (lift, quick strike, small bounce), then a pause;
+  - a slow push-in on the face.
+
+**Before/after:**
+- The caption card sat on the desk and hid the tapping, so it moved up to the wall.
+- A 13° lift moved the pen tip only ~10 px, invisible at phone size. 22° reads.
+- Mikael: "her elbows are not existing". The upper arms were painted before the desk, so the desk top covered them,
+  and the forearms began with a flat cut. Now each upper arm comes over the desk edge and bends at a rounded elbow,
+  with a shade line on the outer side and a soft contact shadow.
+- Lesson: check the body joints at the size the art will be seen, not only the face.
+
 ### Next step
 ⏸ Mikael picks the palette (warm, night or board) and whether to use the mood change. Then stage 3: brand-intake →
 `brand.md` + `MOTION.md` from the chosen theme.
