@@ -24,6 +24,8 @@ One entry per session: date, goal, what worked, what broke (with the error and t
   2. With `--proxy http://127.0.0.1:41971`: `403 Forbidden (agent proxy: no rule or network setting allows this host)`. The environment's network policy does not allow `speech.platform.bing.com`.
   3. Even if the host were allowed, edge-tts talks to the service over **WebSocket**, and this environment's proxy does not support WebSocket upgrades.
   - **Lesson:** "free online" TTS depends on the network. In CI or a locked-down container it is the most fragile link of the pipeline. Voice only comes in at step 5; options are generating narration locally and committing only the word-timing `.json`, or opening the environment's network.
+  - **Fix (same session):** Mikael allowed the host in the environment's network settings. With the proxy passed explicitly (`--proxy` on the CLI, `proxy=` in `edge_tts.Communicate`), synthesis works, WebSocket included, so my point 3 above was wrong for this proxy. Without the explicit proxy it still fails with the DNS error, because aiohttp ignores `HTTPS_PROXY`.
+  - **Word timings:** edge-tts 7 defaults to *sentence* boundaries (the `.srt` has one cue per sentence). Per-word timings need `boundary="WordBoundary"` in the Python API. Test: "Sessenta" at 2.234 s, "cento" at 3.252 s. Offsets come in 100-ns ticks (divide by 1e7).
 - **License:** HyperFrames is Apache-2.0, not MIT as first noted. Fixed in `docs/credits.md`.
 
 ### Paper details found while reading
