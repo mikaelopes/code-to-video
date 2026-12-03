@@ -137,6 +137,24 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
   - sound is voice plus a soft bed plus discreet effects, all very low.
 - `MOTION.md` has no open ASK ME left. The final cover is `art/cover/cover.jpg`.
 
+### Stage 4: script review, brief, ADR 0005
+- `projects/01-metapsi-bia/script.md`: Mikael's 10 scenes with narration, a shot list (component per shot) and a fact
+  ID for every on-screen number. Every change from his original is listed with its reason.
+- Fact fixes:
+  - 14,9 → 14,88 (never round);
+  - "> 0,80 = excelente" (not in the paper) → "referência usual: 0,70" (a convention);
+  - "bom ajuste" → "ajuste adequado" (the paper's word);
+  - "quase um quarto" → "cerca de um quarto";
+  - the two rulers are said as theory (in this sample r = −0,63);
+  - point 4 of scene 9 is "sugestão nossa".
+- New facts:
+  - S1, the three parts of well-being (p. 2–3);
+  - D1, the two-dimensions theory;
+  - I11–I13, the scales' Portuguese names;
+  - H1, CVV 188, sourced from the CVV and to verify before release.
+- `brief.md` uses the motion-brief-writer format (summary + build prompt). ADR 0005 records how the short-form skills
+  stretch to a ~3:20 video.
+- Estimated length: 499 words of narration, about 3:22 with the title card and pauses.
+
 ### Next step
-⏸ Mikael picks the palette (warm, night or board) and whether to use the mood change. Then stage 3: brand-intake →
-`brand.md` + `MOTION.md` from the chosen theme.
+⏸ Mikael answers the five decisions at the end of script.md. Then stage 5: voice and word timings.

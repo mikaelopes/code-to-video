@@ -20,6 +20,13 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 
 > **Decided (Mikael, 2026-12-03):** the paper says "a single researcher, who is a psychologist", with no gender; the first brief said "psicóloga". On screen: "um psicólogo, aplicação coletiva" (generic masculine, as in the paper's neutral "a psychologist").
 
+## Concepts
+
+| ID | Fact | On screen (pt-BR) | Paper says | Page |
+|---|---|---|---|---|
+| S1 | Subjective well-being has three parts: life satisfaction, positive affects, negative affects | bem-estar: satisfação com a vida · afetos + · afetos − | "subjective well-being (SWB) – composed of life satisfaction factors, positive affects and negative affects" | 2–3 |
+| D1 | Theoretical models treat symptoms and mental health as two independent dimensions (theory, not a finding of this sample: see decision 6) | sintomas · saúde mental (duas réguas) | "models that integrate two independent dimensions: one is more related to psychopathological symptoms and the other is related to the positive characteristics of mental functioning" | 2, 8 |
+
 ## Instruments
 
 | ID | Fact | On screen (pt-BR) | Paper says | Page |
@@ -34,6 +41,9 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | I8 | EBESE α = 0.87 (positive), α = 0.88 (negative) | α = 0,87 · α = 0,88 | "PAS factors (α = 0.87) and NAS factors (α = 0.88)" | 4 |
 | I9 | Positive items: capable, motivated, understood | capaz · motivado · compreendido | Fig. 2 note: "Cp = capable; Mtv = motivated; Und = understood" | 5 |
 | I10 | Negative items: tense, anxious, fatigued | tenso · ansioso · cansado | Fig. 2 note: "Ts = tense; Anx = anxious; Ftg = fatigued" | 5 |
+| I11 | EGSV-A full name in Portuguese | Escala Global de Satisfação com a Vida (EGSV-A) | Portuguese abstract: "Escala Global de Satisfação com a Vida" | 1 |
+| I12 | EBADEP-IJ full name in Portuguese | Escala Baptista de Depressão (EBADEP-IJ) | Portuguese abstract: "Escala Baptista de Depressão" | 1 |
+| I13 | EBESE full name in Portuguese | Escala de Bem-Estar Subjetivo Escolar (EBESE) | Portuguese abstract: "Escala de Bem-Estar Subjetivo Escolar" | 1 |
 
 ## Measurement quality
 
@@ -102,6 +112,12 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | X5 | Most programmes focus on the individual and ignore the school context | 8 |
 | X6 | "Use the scales before and after": **our inference**, not an explicit recommendation of the paper. On screen it goes as a measurement tip, not a finding. | — |
 
+## Help line (not from the paper)
+
+| ID | Fact | On screen (pt-BR) | Source | Check |
+|---|---|---|---|---|
+| H1 | CVV (Centro de Valorização da Vida): call 188, free, 24 hours | CVV · ligue 188 · gratuito, 24 h | cvv.org.br | **verify on cvv.org.br before release** |
+
 ## Decisions and cautions
 
 1. **Sign of −0.59.** The text on p. 5 reads "LS (B, non-standardized = ₋0.24; Beta = 0.59)", without the minus sign on Beta. Figure 1 (p. 5), Figure 2 (p. 5) and Table 2 (p. 7) show −0.59, and the unstandardised B (−0.24) is negative. **Decision:** use −0.80 → −0.59; the text is a typo.
@@ -109,4 +125,4 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 3. **15.55%, not 15.5%.** The paper gives two decimals; we keep both.
 4. **Table 2, Model 2.** Rows repeat "Depression Symptoms" because of a layout error; by the model title and Fig. 3, the values are for mental health.
 5. **"Quase um quarto"** (script) ≈ "around ¼" (paper). On screen: "cerca de ¼".
-6. **Two rulers.** The paper argues symptoms and mental health are independent dimensions (pp. 2, 8), but *in this sample* they correlate at r = −0.63 (Table 1, p. 4). "Dá pra ter poucos sintomas e pouca saúde mental ao mesmo tempo" is a theoretical claim, not a finding of this study. **To review in the script (step 4).**
+6. **Two rulers.** The paper argues symptoms and mental health are independent dimensions (pp. 2, 8), but *in this sample* they correlate at r = −0.63 (Table 1, p. 4). "Dá pra ter poucos sintomas e pouca saúde mental ao mesmo tempo" is a theoretical claim, not a finding of this study. **Script (stage 4):** the narration says "pros modelos que esse estudo usa" and "na teoria"; −0.63 is not shown.
