@@ -328,5 +328,15 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - A CTA that blames no one.
 - **Measured:** 3:27 with Azure Thalita, under the 3:30 ceiling. Whisper flagged "prova" heard as "provo".
 
+### ElevenLabs test (Eleven v3, emotion tags)
+- **Key.** Mikael created an API key; it is a network secret for `api.elevenlabs.io` (header `xi-api-key`). The key
+  lacks `user_read`, so the credit balance is not visible. That is not needed.
+- **Free plan.** The API refuses the voice library (HTTP 402, "paid_plan_required"), so the 30 native Brazilian
+  library voices could not be tested. The four tests used the account's premade multilingual voices (Sarah,
+  Matilda, Alice, River) with `eleven_v3`, `language_code: pt`, and emotion tags in English (`[tired, softly]`,
+  `[calm, warm]`, `[emphasizing the contrast]`). Tags written in Portuguese are not the documented form.
+- **Whisper.** No tag was read aloud. Alice's "não" was heard as "na".
+- About 1,200 characters were used. Azure Thalita made the same lines as the reference.
+
 ### Next step
 ⏸ Mikael approves script v3 (script_v3.md); it then replaces script.md and goes to Prof. Lucas with the counterpoints. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
