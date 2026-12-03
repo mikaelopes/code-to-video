@@ -147,12 +147,15 @@ def scene(g, stage):
     g.hair(HX, HY, HR, 'bob', 'brown', turn=0.0, layer='back', length=1.95, strands=False)
     g.fill(g.tube([(HX, HY + 60), (HX, SH_Y + 10)], 64 * k), 'skin', angle=90, dry=0, edge=0.5, lo='#eeb594')
     g.shadow(g.ellipse(HX, HY + 108, 44, 22), 'skin_shade', depth=0.7)
-    torso = g.poly([(HX - 40, SH_Y - 12), (HX - 112, SH_Y + 14), (HX - 148, SH_Y + 70), (HX - 156, DESK_BACK + 40),
-                    (HX + 156, DESK_BACK + 40), (HX + 148, SH_Y + 70), (HX + 112, SH_Y + 14), (HX + 40, SH_Y - 12)],
+    # a teen's torso: shoulders the widest part, the T-shirt narrowing to the waist (Mikael: the old shape widened
+    # downward and read as round)
+    torso = g.poly([(HX - 40, SH_Y - 12), (HX - 118, SH_Y + 12), (HX - 146, SH_Y + 66), (HX - 124, SH_Y + 150),
+                    (HX - 112, DESK_BACK + 40), (HX + 112, DESK_BACK + 40), (HX + 124, SH_Y + 150),
+                    (HX + 146, SH_Y + 66), (HX + 118, SH_Y + 12), (HX + 40, SH_Y - 12)],
                    smooth=True)
     g.fill(torso, CORAL, angle=88, streak=0.32, dry=0.2, dry_px=14 * k, mottle=0.12)
     # light from the window (right): flat shadow on the left side
-    g.shadow(torso & g.blob(HX - 170, SH_Y + 130, 95, 200, rough=0.12), 'shadow', depth=0.45)
+    g.shadow(torso & g.blob(HX - 150, SH_Y + 130, 80, 200, rough=0.12), 'shadow', depth=0.45)
     g.fill(g.poly([(HX - 42, SH_Y - 12), (HX, SH_Y + 26), (HX + 42, SH_Y - 12)], smooth=True), 'skin',
            dry=0, edge=0.5)                                                       # neckline
     g.crayon([(HX - 46, SH_Y - 10), (HX, SH_Y + 30), (HX + 46, SH_Y - 10)], 4 * k, CORAL_SH, taper=(0.2, 0.2),
@@ -175,16 +178,16 @@ def scene(g, stage):
     g.fill(g.rect(HX - 212, SEAT - 14, HX + 212, SEAT + 2), 'wood_dark', angle=0, dry=0.08, edge=0.6)
     # bent legs: short foreshortened thighs coming toward the viewer, knees in front of the seat edge,
     # shins converging to crossed ankles (a slumped, tired pose; the asymmetry sells "seated")
-    knees = {-1: (HX - 70, SEAT - 34), 1: (HX + 70, SEAT - 30)}
+    knees = {-1: (HX - 56, SEAT - 34), 1: (HX + 56, SEAT - 30)}   # slimmer thighs on the chair (Mikael); shins and feet unchanged
     ankles = {-1: (HX + 30, 1772), 1: (HX - 26, 1796)}       # crossed: the left foot ends on the right and vice versa
     for s in (1, -1):                                        # the back leg first
         kx, ky = knees[s]
-        g.fill(g.blob(kx - s * 6, ky - 36, 64, 58, rough=0.04), JEANS, angle=90, streak=0.3, dry=0.1)  # thigh
+        g.fill(g.blob(kx - s * 4, ky - 36, 46, 52, rough=0.04), JEANS, angle=90, streak=0.3, dry=0.1)  # thigh
         g.limb([(kx, ky + 6), (kx + (ankles[s][0] - kx) * 0.45, 1640), ankles[s]], 60 * k, 46 * k,
                JEANS if s == -1 else '#2a4c93')
-        g.fill(g.ellipse(kx, ky - 4, 60, 38), JEANS, angle=0, streak=0.3, dry=0.05, edge=0.8)    # top of the knee
-        g.scumble(g.ellipse(kx - 8, ky - 16, 30, 14), '#7196d8', angle=0, cover=0.45)            # light on the kneecap
-        g.shadow(g.blob(kx + 2, ky + 40, 46, 14, rough=0.06), JEANS_SH, depth=0.2, edge=2.0)    # soft shadow
+        g.fill(g.ellipse(kx, ky - 4, 44, 30), JEANS, angle=0, streak=0.3, dry=0.05, edge=0.8)    # top of the knee
+        g.scumble(g.ellipse(kx - 6, ky - 14, 22, 11), '#7196d8', angle=0, cover=0.45)            # light on the kneecap
+        g.shadow(g.blob(kx + 2, ky + 36, 34, 11, rough=0.06), JEANS_SH, depth=0.2, edge=2.0)    # soft shadow
         ax, ay = ankles[s]
         fx = ax - s * 26                                     # the feet pass each other
         g.fill(g.blob(fx, ay + 20, 56, 26, rough=0.05), 'white', angle=0, dry=0, edge=0.6)
