@@ -131,6 +131,12 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
   - Card titles now keep their line breaks.
   - The "caso ilustrativo" stamp was 3 px past the safe zone; the audit caught it.
 
+- Decisions (Mikael):
+  - cover title "É só fase?", with the theme line "Como o aluno se sente na escola…" (he changed "o que o aluno sente");
+  - motion on twos: `motion.steps: 2` in the warm theme, and the kit gate still passes;
+  - sound is voice plus a soft bed plus discreet effects, all very low.
+- `MOTION.md` has no open ASK ME left. The final cover is `art/cover/cover.jpg`.
+
 ### Next step
 ⏸ Mikael picks the palette (warm, night or board) and whether to use the mood change. Then stage 3: brand-intake →
 `brand.md` + `MOTION.md` from the chosen theme.

@@ -55,7 +55,7 @@
   },
   "motion": {
     "fps": 30,
-    "steps": 1,
+    "steps": 2,
     "ease": "back",
     "jitter": 0
   },

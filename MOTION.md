@@ -58,9 +58,14 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
 - **Character:** expression changes crossfade over 0.3 s, blinks last 0.14 s, the bored pen tapping comes in
   groups of three with a pause, and there is a slow 1.00 → 1.05 push-in on her face.
 - **Pace:** the promise lands in the first 3–5 s. One idea per screen.
-- **Stepped motion ("on twos"):** ASK ME. The theme runs on ones now; the decision goes in ADR 0005.
-- **Sound:** voice is edge-tts `pt-BR-AntonioNeural` at +8%. The music bed and sound effects (generated in code)
-  are ASK ME.
+- **Stepped motion: on twos.** The animation updates every 2 frames, so 15 drawings per second in a 30 fps file.
+  The kit does this for every layer through `motion.steps: 2` in the theme.
+- **Sound:** voice on top, then a soft music bed and discreet sound effects, all generated in code.
+  - Voice: edge-tts `pt-BR-AntonioNeural` at +8%.
+  - Bed: a calm pad, very low under the voice, opening up in the bright part.
+  - Effects: very low and short (a soft tick when a card lands, the pen tapping). Never louder than the voice,
+    never more than one at a time.
+  - Exact levels are set in stage 5.
 
 - **Opening:** the first screens carry the video's call: the hook, then a **title** (Fraunces 900, 112 px or more)
   with the **theme line** under it (Nunito, about 44 px), on a surface card, all within the first 8 s. The title and
@@ -68,7 +73,7 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
 
 ## 4. How things move
 
-- 30 fps. Every frame is a pure function of time (`window.seek(t)`): no clock, no randomness, no CSS transitions.
+- 30 fps, animated on twos. Every frame is a pure function of time (`window.seek(t)`): no clock, no randomness, no CSS transitions.
 - Easing:
   - entrances use "back", a small overshoot that settles once;
   - counts and fills use cubic ease-out;
@@ -93,7 +98,7 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
   (y 240–1680) and inside the safe zone. The cover passes the same accessibility audit as any screen.
 - Bia comes from the rig, tired, with her eyes open. The camera is pushed in from the top so her face stays
   clear of the card. The "caso ilustrativo" stamp sits next to her.
-- Title: ASK ME (cover-a "É só fase?" or cover-b "Boa aluna. E exausta.").
+- Title: "É só fase?". Theme line: "Como o aluno se sente na escola e os sintomas de depressão na adolescência".
 
 ## 6. Never
 
