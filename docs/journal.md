@@ -191,5 +191,32 @@ These scenes do not depend on the author's review.
 - Numbers are read in full ("0,72" takes 2.3 s, "65%" takes 1.2 s). Pronunciation still needs a human ear:
   preview.mp3 went to Mikael.
 
+### Stage 5 (part 2): pauses and pronunciation, edge-tts vs Kokoro
+Mikael asked for better pauses and pronunciation, and to try Kokoro, using phonetic input where the engine takes it.
+- **What each engine accepts.** edge-tts sends plain text only: the service no longer takes custom SSML, so there is
+  no `<phoneme>` or `<break>`. Kokoro (open weights, Apache-2.0, 82M, runs on CPU through `kokoro-onnx`) takes a
+  phoneme string directly, with three pt-BR voices (`pf_dora`, `pm_alex`, `pm_santa`).
+- **One file for both.** `projects/01-metapsi-bia/voice/pronunciation.json`:
+  - `say` spells numbers the way a person reads them (all engines);
+  - `ipa` gives phonemes per word (Kokoro only);
+  - `fix` holds regex repairs on espeak-ng's phonemes;
+  - `pause` sets the silences.
+- **Pauses by design.** `tools/voice_ab.py` makes one synthesis per phrase and joins the phrases with set silences:
+  0.16 s after a comma, 0.32 s after a colon, 0.42 s after a sentence, 0.5 s after a question, and 0.72 s before a
+  turn ("E se…", "Mas…", "Agora…"). edge-tts phrased came out 1.4 s shorter on scene 2 than one long request: the
+  engine's own pauses were longer and evenly spread.
+- **A finding.** Kokoro's non-English voices were trained on misaki's phonemes, which merge affricates and
+  diphthongs into one symbol (tʃ→ʧ, dʒ→ʤ, eɪ→A, aɪ→I). `kokoro-onnx`'s own tokenizer skips that merge, so it feeds
+  "d" + "ʒ" as two symbols the model rarely saw. The tool now phonemizes the way training did.
+- **espeak-ng errors fixed by hand:**
+  - a schwa after a tap r ("parə-te", "coorə-denação", "vírə-gula"), now repaired by a rule;
+  - "quinze" said with a glide;
+  - "estiver" stressed wrong;
+  - a stressed article "a" when a phrase is phonemized in pieces.
+- Four variants per scene went to Mikael for scenes 2 and 7: edge whole, edge phrased, Kokoro `pm_alex`, and Kokoro
+  `pm_santa`.
+- Not done: an automatic transcription check (Whisper) to score pronunciation. Installing it was refused in this
+  session, so the ear decides.
+
 ### Next step
-⏸ Mikael listens to the preview (pace, pronunciation). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael picks a voice from the A/B (scenes 2 and 7). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

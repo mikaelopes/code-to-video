@@ -1,0 +1,43 @@
+{
+ "_doc": "Read by tools/voice_ab.py. 'say' rewrites the text for every engine (numbers read the way a person says them). 'ipa' replaces a word's phonemes for Kokoro only (edge-tts takes plain text, no SSML), written in Kokoro's training alphabet: espeak-ng pt-br with misaki's merges (tʃ=ʧ, dʒ=ʤ, aɪ=I, eɪ=A, oʊ=O, ɔɪ=Y, aʊ=W). 'fix' are regex repairs on the phonemes. 'pause' is the silence, in seconds, put between phrases.",
+ "say": {
+  "15 anos": "quinze anos",
+  "428": "quatrocentos e vinte e oito",
+  "0,72": "zero vírgula setenta e dois",
+  "0,80": "zero vírgula oitenta",
+  "0,59": "zero vírgula cinquenta e nove",
+  "65%": "sessenta e cinco por cento"
+ },
+ "ipa": {
+  "quinze": "kˈĩzy",
+  "coordenação": "kˌoɔɾdenasˈɐ̃ʊ̃",
+  "parte": "pˈaɾʧy",
+  "estiver": "ˌesʧivˈɛɾ",
+  "vírgula": "vˈiɾɡulæ",
+  "Paidéia": "pIdˈɛjæ"
+ },
+ "fix": [
+  [
+   "ɾə",
+   "ɾ"
+  ],
+  [
+   "(^|\\s)ˈ([aeiouɛɔʊæ])(?=[\\s,.?!:]|$)",
+   "\\1\\2"
+  ]
+ ],
+ "pause": {
+  "comma": 0.16,
+  "colon": 0.32,
+  "sentence": 0.42,
+  "question": 0.5,
+  "turn": 0.72,
+  "turn_words": [
+   "E se",
+   "Mas",
+   "Agora",
+   "Então",
+   "De volta"
+  ]
+ }
+}

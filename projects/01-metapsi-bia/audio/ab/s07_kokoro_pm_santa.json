@@ -1,0 +1,56 @@
+{
+ "scene": 7,
+ "variant": "kokoro_pm_santa",
+ "duration": 19.155,
+ "phrases": [
+  {
+   "phrase": "Os números são fortes.",
+   "t": 0.0,
+   "d": 1.521,
+   "phonemes": "ʊz nˈũmeɾʊs sɐ̃ʊ̃ fˈɔɾʧys."
+  },
+  {
+   "phrase": "Quanto mais satisfeito com a vida,",
+   "t": 1.941,
+   "d": 2.036,
+   "phonemes": "kwˈɐ̃ŋtʊ mˈIs sˌaʧisfˈAtʊ koŋ a vˈidæ,"
+  },
+  {
+   "phrase": "menos sintomas:",
+   "t": 4.137,
+   "d": 1.085,
+   "phonemes": "mˈenʊs sˌiŋtˈomæs:"
+  },
+  {
+   "phrase": "correlação de menos zero vírgula setenta e dois.",
+   "t": 5.542,
+   "d": 2.918,
+   "phonemes": "kˌoxelasˈɐ̃ʊ̃ ʤy mˈenʊz zˈɛɾʊ vˈiɾɡulæ sˌetˈAŋtæ i dˈoɪs."
+  },
+  {
+   "phrase": "Quanto mais emoções negativas na escola,",
+   "t": 8.88,
+   "d": 2.484,
+   "phonemes": "kwˈɐ̃ŋtʊ mˈIz ˌemosˈõjz nˌeɡaʧˈivæz na ˌeskˈɔlæ,"
+  },
+  {
+   "phrase": "mais sintomas.",
+   "t": 11.524,
+   "d": 1.034,
+   "phonemes": "mˈIs sˌiŋtˈomæs."
+  },
+  {
+   "phrase": "E juntas,",
+   "t": 12.978,
+   "d": 0.78,
+   "phonemes": "i ʒˈũŋtæs,"
+  },
+  {
+   "phrase": "essas variáveis explicam sessenta e cinco por cento da variação dos sintomas depressivos.",
+   "t": 13.918,
+   "d": 5.237,
+   "phonemes": "ˈɛsæz vˌaɾiˈavAz ˌesplˈikɐ̃ʊ̃ sˌesˈAŋtæ i sˈiŋkʊ por sˈAŋtʊ da vˌaɾiasˈɐ̃ʊ̃ dʊs sˌiŋtˈomæz dˌepresˈivʊs."
+  }
+ ],
+ "words": []
+}
