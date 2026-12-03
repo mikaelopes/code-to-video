@@ -261,5 +261,22 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - The other nine scenes are a proposal in `projects/01-metapsi-bia/narration_review.md`, with before, after and
     why. No fact or number changes. The lines under Prof. Lucas's review are marked.
 
+### Stage 4 revisited: a 2-minute cut
+- Mikael: about 4 minutes is too long. The aim is about 2 minutes, with a ceiling of 3:30. The script was checked
+  against two short-form script methods:
+  - pm-claude-skills `short-form-script`: hook, retention, payoff;
+  - WATCH (`short-form-video-script`): first 3 s, open loop, sound-off track, cash the promise, loop and one CTA.
+- Both target 15–60 s, so we kept their rules, not their length. The scoring table and the cut are in
+  `projects/01-metapsi-bia/script_2min.md`.
+- **What changed:**
+  - The quarter finding moved from scene 3 (where it spent the loop early) to the payoff.
+  - The method scenes (5, 6) became on-screen chips only. This also removes two author-review items.
+  - Only −0,80 → −0,59 is spoken; −0,72 and 65% go on screen.
+  - One CTA instead of two.
+  - The close loops back to the title.
+  - WATCH asks for AI-voice disclosure: added as an open decision.
+- **Measured with Azure Thalita:** 293 words, **2:14**. Whisper matched every word except two function words.
+  `tools/voice_azure.py` gained `--script` to voice a draft.
+
 ### Next step
-⏸ Mikael approves narration_review.md; then all ten scenes are voiced with Azure Thalita. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael approves the 2-minute cut (script_2min.md) and picks any add-backs; it then replaces script.md and goes to Prof. Lucas. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

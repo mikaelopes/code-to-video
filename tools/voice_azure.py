@@ -57,9 +57,10 @@ def main():
     ap.add_argument('project'); ap.add_argument('--scenes', required=True)
     ap.add_argument('--voice', default=VOICE); ap.add_argument('--rate', default='+8%')
     ap.add_argument('--out')
+    ap.add_argument('--script', default='script.md', help='script file inside the project')
     a = ap.parse_args()
     lex = load_lex(a.project)
-    texts = narration(os.path.join(a.project, 'script.md'))
+    texts = narration(os.path.join(a.project, a.script))
     out = a.out or os.path.join(a.project, 'audio'); os.makedirs(out, exist_ok=True)
     tag = a.voice.replace('pt-BR-', '').replace(':', '_')
     for n in [int(x) for x in a.scenes.split(',')]:
