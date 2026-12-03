@@ -476,3 +476,11 @@ colour change (the page as three recolourable band masks + paper texture from `k
 a real repaint). Presets = the mood board models; WCAG table live; "Copiar resultado" gives JSON that
 `tools/apply_palette.py` writes into the theme and repaints. Publishing it as an artifact was refused by the session's
 permission check, so `tools/bundle_live.py` builds one self-contained HTML (kit, fonts, masks inlined).
+
+## Back to the original tone
+
+Mikael sent a frame of the 15 s clip (cream page) as the tone he wants. Theme moods restored from 78c23c4 (low cream,
+bright orange as before), the low → bright arc back (turn on Bia's smile in s08, bright in s09–s10); the repainted page
+is byte-identical to then. Kept from later work: still captions, the type and spacing system, numbered cautions, the
+CVV card, surfaceDark statement cards. The figure check flags the cream cards on the cream page (1.04–1.15:1), as the
+original had; kept on purpose, reported to Mikael.

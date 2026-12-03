@@ -336,6 +336,11 @@
    "kind": "tap"
   },
   {
+   "t": 119.56,
+   "kind": "turn",
+   "dur": 1.6
+  },
+  {
    "t": 121.44,
    "kind": "pop"
   },
@@ -396,74 +401,76 @@
   {
    "start": 0,
    "end": 10,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 10,
    "end": 16.0667,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 16.0667,
    "end": 22.4667,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 22.4667,
    "end": 27.3333,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 27.3333,
    "end": 49.6,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 49.6,
    "end": 62.8,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 62.8,
    "end": 76.4667,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 76.4667,
    "end": 85.7333,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 85.7333,
    "end": 98.8667,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 98.8667,
    "end": 110,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 110,
    "end": 118,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "low"
   },
   {
    "start": 118,
    "end": 126.5333,
-   "from": "bright",
-   "to": "bright"
+   "from": "low",
+   "to": "bright",
+   "at": 119.56,
+   "dur": 1.6
   },
   {
    "start": 126.5333,

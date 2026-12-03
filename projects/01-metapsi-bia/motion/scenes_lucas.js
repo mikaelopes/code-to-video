@@ -215,7 +215,8 @@ window.SCREENS = () => {
   // 8. Back to Bia: the turn to bright, her smile, the question beyond grades
   { const { w, caps, duration } = shot('s08-bia');
     const turn = w('pergunta');
-    S.push({ id: 's08-bia', name: 'Bia: the question', duration, layers: [
+    S.push({ id: 's08-bia', name: 'Bia: the question', duration,
+      mood: [[0, 'low'], [turn, 'low'], [turn + 1.6, 'bright']], layers: [
       bia({ expr: [[0, 'tired'], [w('como', 1), 'smile']], blinks: [1.0, w('como', 1) + 1.2], taps: [[0, turn]] }),
       { type: 'chip', text: 'como estão as notas?', box: [X, 430], color: 'surface', size: 52, at: w('como') - 0.2,
         out: w('É') - 0.3 },
@@ -227,7 +228,7 @@ window.SCREENS = () => {
 
   // 9. What the study suggests (bright)
   { const { w, caps, duration } = shot('s09-suggests');
-    S.push({ id: 's09-suggests', name: 'what the study suggests', duration, layers: [
+    S.push({ id: 's09-suggests', name: 'what the study suggests', duration, mood: 'bright', layers: [
       { type: 'title', text: 'O estudo sugere', box: [X, 400, WIDE], size: 88, at: 0.1, mark: ['sugere'] },
       { type: 'text', text: 'a escola como lugar de prevenção', font: 'hand', size: 50, box: [X + 8, 545, WIDE],   // X7
         at: w('prevenir') - 0.4 },
@@ -242,7 +243,7 @@ window.SCREENS = () => {
 
   // 10. Close: school, family and the young person; the question again; CVV; credit
   { const { w, caps, duration } = shot('s10-close');
-    S.push({ id: 's10-close', name: 'close: CVV + credit', duration, layers: [
+    S.push({ id: 's10-close', name: 'close: CVV + credit', duration, mood: 'bright', layers: [
       bia({ expr: [[0, 'smile']], blinks: [1.6, 7.2, w('e', 1) + 1.2, duration - 1.2] }),
       { type: 'chips', box: [X, 430, WIDE], color: 'surface', size: 54, out: w('faça') - 0.4, items: [
         { text: 'escola', at: w('Escola') }, { text: 'família', at: w('família') }, { text: 'o próprio jovem', at: w('jovem') - 0.2 }] },
@@ -255,6 +256,7 @@ window.SCREENS = () => {
       ...caps(1250),
     ] });
   }
-  // the whole video runs in the bright mood (Mikael, after the first full cut: the low mood read as pale and pastel)
-  return S.map((sc) => ({ center: true, mood: 'bright', ...sc }));
+  // low (cream paper) for the problem, the turn to bright on Bia's smile (s08), bright to the end: Mikael went back
+  // to this tone after trying bright everywhere, a stronger palette and a kraft page
+  return S.map((sc) => ({ center: true, ...sc }));
 };

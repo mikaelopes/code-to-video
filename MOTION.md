@@ -14,30 +14,26 @@ text inks are recomputed each frame, so contrast holds during the change.
 
 | token | low | bright | what it is for |
 |---|---|---|---|
-| bg | #f1e2c6 | #daae8c | page (painted bands: #debc9a / #daae8c / #cc9a78 at y 480 and 1300, no glow; kraft, not salmon) |
-| swipe | = highlight | #fff6e0 | the painted swipe behind a marked title word (cream on the orange page) |
-| surface | #fbf0d6 | #fff6e0 | cards and chips for reading text |
+| bg | #f1e2c6 | #f9ae74 | page (painted paper bands under it) |
+| surface | #fbf0d6 | same | cards, chips, caption plates |
 | surfaceDark | #1f4f63 | same | the one statement card per screen (cream text): conclusions, CVV, the paper |
+| swipe | = highlight | same | the painted swipe behind a marked title word |
 | onBg / onSurface | #241812 | same | main text |
-| muted | #6e3f24 | #6b3a20 | meta lines, axis notes, sources |
-| accent | #ec3415 | #d8331a | the one word that matters, negative values, "caso ilustrativo" |
-| accent2 | #0f6c8a | #2f6a3c | number badges, the "rest" of a whole (blackboard green) |
-| highlight | #eaaa38 | #f6c445 | swipe behind a marked word, "¼" |
-| positive | #0763bd | #1767c4 | positive correlations and affects |
-| negative | #ec3415 | #d8331a | negative correlations and affects |
-| neutral | #c9b48f | #b89d78 | inactive parts of charts |
+| muted | #6e3f24 | same | meta lines, axis notes, sources |
+| accent | #ec3415 | same | the one word that matters, negative values, "caso ilustrativo" |
+| accent2 | #0f6c8a | #457a3a | number badges, the "rest" of a whole |
+| highlight | #eaaa38 | #f8cb50 | swipe behind a marked word, "¼" chip |
+| positive | #0763bd | #0d82ec | positive correlations and affects |
+| negative | #ec3415 | same | negative correlations and affects |
+| neutral | #c9b48f | same | inactive parts of charts |
 | line | #241812 | same | arrows, axes |
-| shadow | #d2a56c | #b4693a | painted card shadow |
+| shadow | #d2a56c | same | painted card shadow |
 
-Video 01 runs in the bright mood from start to end (Mikael: the low mood read as pale and pastel). The bright
-values come from the classroom art's own paints (floor orange, blackboard green, teal dado, sun yellow, sky blue);
-a UX and a colour review set them (`docs/journal.md`).
-
-Usage: cream cards for reading, one surfaceDark card for the statement of a screen; one saturated accent family per
-screen (the paired positive/negative chips are the exception); badges in accent2; no red next to Bia.
-
-Spacing and type (1080 x 1920): scene title Fraunces 96 (84 when long) at y 400; body and chips 46–48; meta 34;
-caption 42; source 30. Gaps: 24 inside a group, 32 between stacked cards, 48 header to content, 80 between groups.
+Video 01: low (cream paper) for the problem, the turn to bright on Bia's smile (s08), bright to the end. Mikael tried
+bright everywhere, a stronger art-based palette and a kraft page, and came back to this tone (`docs/journal.md`).
+The layout, type and spacing from that review stay: scene title 96 (84 when long) at y 400; body and chips 46–48;
+meta 34; caption 42; source 30; gaps 24 inside a group, 32 between stacked cards, 48 header to content, 80 between groups.
+Known: in the low mood the cream cards sit at 1.04–1.15:1 on the cream page (the audit's figure check flags it).
 
 - Text never takes a fixed colour: the kit picks the ink with the best contrast on what is really behind it.
 - The art (Bia, classroom) is painted with its own paints in the art script. In the low mood it is graded to

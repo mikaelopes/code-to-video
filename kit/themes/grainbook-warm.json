@@ -85,30 +85,23 @@
     },
     "bright": {
       "colors": {
-        "bg": "#daae8c",
-        "surface": "#fff6e0",
-        "muted": "#6b3a20",
-        "accent": "#d8331a",
-        "negative": "#d8331a",
-        "accent2": "#2f6a3c",
-        "highlight": "#f6c445",
-        "positive": "#1767c4",
-        "neutral": "#b89d78",
-        "shadow": "#b4693a",
-        "swipe": "#fff6e0"
+        "bg": "#f9ae74",
+        "accent2": "#457a3a",
+        "highlight": "#f8cb50",
+        "positive": "#0d82ec"
       },
       "paint": {
         "paper": "paper",
         "bands": [
-          "#debc9a",
-          "#daae8c",
-          "#cc9a78"
+          "lamp",
+          "apricot",
+          "orange_light"
         ],
         "band_ys": [
-          480,
-          1300
+          700,
+          1500
         ],
-        "glow": null
+        "glow": "white"
       },
       "bg": "bg-bright.jpg"
     }
