@@ -51,3 +51,32 @@ The title changes the angle, so it changes the video. The column "What changes" 
 
 The theme line can stay as it is: "Como o aluno se sente na escola e os sintomas de depressão na adolescência". Under
 A, it repeats the title's idea; under B, it adds the topic.
+
+## Round 2: Prof. Lucas's direction
+Prof. Lucas suggested the parent's point of view, "como meu filho tá na escola", and the idea that being at school
+is not only about grades: depression and the feelings at school.
+
+**Two accuracy notes:**
+- **"Satisfação com a escola" was not measured.** EBESE has a school-satisfaction subscale, but the study used only the
+  affects-at-school subscale (p. 4). The satisfaction it measured is *with life* (I1). The video says "sentimentos na
+  escola".
+- **Grades were not measured either.** "Não é só nota" is a framing, not a finding. It is supported by:
+  - the school having strong indicators (A10);
+  - the paper citing low school performance as one risk factor among several (p. 2).
+
+| # | Title | Line under the title | Spoken hook | What changes |
+|---|---|---|---|---|
+| G | **Seu filho vai bem na escola?** | Não é só nota. | "Ele vai bem nas notas. Mas como ele se sente na escola? Um estudo com 428 adolescentes mostrou que isso tem a ver com sintomas de depressão." | The audience becomes parents first. Bia stays as the example ("boa aluna"). The CTA goes to other parents and the school, together |
+| H | **Ir bem na escola não é só nota** | Sentimentos na escola e sintomas de depressão | "Nota boa não quer dizer que está tudo bem. A Bia tira boas notas, nunca falta… e toda manhã pensa: 'eu não aguento mais'." | Close to v3: the case hook is kept and the "fase" label dropped |
+| I | **Como meu filho está na escola?** | Além das notas | "Boletim bom, frequência em dia. Mas e o que ele sente lá dentro?" | First person, from the parent; the strongest identification for parents, a little weaker for teachers |
+
+**Recommendation: G.**
+- "Vai bem na escola" has two meanings: in grades, and in how the child feels. The video moves from the first to the
+  second.
+- It keeps "Como o aluno se sente na escola", the paper's variable, inside the hook.
+- It accuses no one: the question is asked to the parent about their own child.
+
+**Cover:** "Seu filho vai bem na escola?" with the line "Não é só nota.", the theme line and the source box.
+
+**Close:** "Escola, família e o próprio jovem fazem parte da mesma história. Compartilhe com outros pais e com quem
+convive com adolescentes."
