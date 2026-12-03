@@ -61,18 +61,25 @@ GLUE = {'de', 'da', 'do', 'a', 'o', 'as', 'os', 'na', 'no', 'num', 'com', 'e', '
 
 
 def chunks(words, n):
-    """caption lines: break after . ? ! :, or after a comma once the line is long enough, or at n words; never end
-    a line on a small word that belongs to the next one ("de", "com", "na")"""
-    out, cur = [], []
-    for w in words:
-        cur.append(w)
-        end = re.search(r'[.?!:]$', w['w']) and len(cur) >= 2
-        comma = w['w'].endswith(',') and len(cur) >= n - 3
+    """caption lines: break after . ? ! : (or a comma once the line is long enough); at n words, stretch up to two
+    words if a phrase ends there; never end a line on a small word that belongs to the next one ("de", "com", "na")
+    or on a number"""
+    stop = lambda w: re.search(r'[.?!:]$', w)
+    out, cur, i = [], [], 0
+    while i < len(words):
+        cur.append(words[i]); w = words[i]['w']
+        end = stop(w) and len(cur) >= 2
+        comma = w.endswith(',') and len(cur) >= n - 3
+        if not (end or comma) and len(cur) >= n:
+            ahead = next((k for k in range(1, 3) if i + k < len(words) and (stop(words[i + k]['w']) or words[i + k]['w'].endswith(','))), None)
+            if ahead and len(cur) + ahead <= n + 2:
+                cur += words[i + 1:i + 1 + ahead]; i += ahead; end = True
         if end or comma or len(cur) >= n:
             carry = []
             while not end and not comma and len(cur) > 2 and (norm(cur[-1]['w']) in GLUE or cur[-1]['w'][0].isdigit()):
                 carry.insert(0, cur.pop())
             out.append(cur); cur = carry
+        i += 1
     if cur:
         if out and len(cur) == 1: out[-1] += cur
         else: out.append(cur)
@@ -93,7 +100,8 @@ def main():
     shots = json.load(open(P / a.shots))
     starts = []
     for sh in shots:
-        hits = [i for i, w in enumerate(sw) if w == sh['from']]      # exact, case and punctuation included
+        ph = sh['from'].split()      # a word or a phrase, exact (case and punctuation included)
+        hits = [i for i in range(len(sw)) if sw[i:i + len(ph)] == ph]
         starts.append(hits[sh.get('nth', 0)])
     voice_end = ww[-1][2]
     out = []

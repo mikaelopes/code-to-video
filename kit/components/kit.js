@@ -547,6 +547,29 @@
     } };
   };
 
+  /** ruler: one dimension as a painted scale on a card (e.g. "two rulers": symptoms and mental health), with an
+   *  example item under it. No numbers: the fill only shows that the ruler measures something.
+   *  props: box [x,y,w], title, example, color, value (0..1 fill), at, exampleAt */
+  C.ruler = (p, ctx) => {
+    const e = el('div', 'k-layer k-card'); box(e, p.box);
+    paint(e, 'card', col(ctx, p.bg || 'surface'));
+    const inn = el('div', 'k-card-in', e, { paddingBottom: '30px' });
+    const h = el('h3', '', inn, { fontSize: (p.titleSize || 54) + 'px' }); h.textContent = p.title;
+    const tr = el('div', '', inn, { position: 'relative', height: '58px', margin: '14px 0 12px' });
+    paint(tr, 'stroke', col(ctx, 'neutral'), { left: 0, right: 0, top: '10px', height: '38px', opacity: 0.8 });
+    const fill = paint(tr, 'stroke', col(ctx, p.color || 'accent'), { left: 0, top: '10px', height: '38px', width: (p.value ?? 0.7) * 100 + '%' });
+    const ticks = el('div', '', tr, { position: 'absolute', inset: 0 });
+    for (let i = 0; i <= 10; i++) el('div', '', ticks, { position: 'absolute', left: i * 10 + '%', top: i % 5 ? '44px' : '40px', width: '4px', height: i % 5 ? '12px' : '18px', marginLeft: '-2px', background: col(ctx, 'line'), opacity: 0.55 });
+    const ex = el('div', 'k-hand', inn, { fontSize: (p.exampleSize || 50) + 'px', lineHeight: 1.1, color: stxt(ctx, 'onSurface') });
+    ex.textContent = p.example || '';
+    return { el: e, update(t) {
+      const at = p.at || 0;
+      enter(e, prog(t, at, 0.5), 'up', ctx);
+      fill.style.clipPath = `inset(0 ${100 - 100 * ease.cubic(prog(t, at + 0.35, 1.0))}% 0 0)`;
+      enter(ex, prog(t, p.exampleAt ?? at + 0.6, 0.45), 'up', ctx);
+    } };
+  };
+
   /** stamp: a tilted label on a painted blob, dropped in (e.g. "caso ilustrativo"). props: text, box [x,y], at */
   C.stamp = (p, ctx) => {
     const e = el('div', 'k-layer k-chip k-hand'); box(e, p.box);

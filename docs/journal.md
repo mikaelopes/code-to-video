@@ -395,3 +395,23 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
 - Audit: 0 issues on the held frames and the key frames in between. Kit gate: 33 screens, 0 issues.
 - Fixes found by the audit and the contact sheet: the hook's chips wrapped into each other (now two blocks of big type), shot 2's chips ran into the caption (now one card), "várias origens" in handwriting over the chalkboard was at 1.79:1 (now a chip), and the caption's active word glued "de depressão" together.
 - The preview renders at 15 fps (on twos) and is doubled to 30, with the voice under it (`motion/render_90s.sh`, about 5 min). There is no sound bed yet.
+
+## Full cut in the author's voice (parts 01F–10F), original and sped up
+- Mikael generated script v4 scene by scene in Prof. Lucas's cloned voice (ElevenLabs), files `audio/lucas_parts/01F–10F.mp3` (not in git). Whisper checked each part against v4. The real text changes are in scenes 1, 3 and 6, recorded in `script_lucas.md`:
+  - scene 1: "Motivado e compreendido ou ansioso e cansado?";
+  - scene 3: "de 15 anos";
+  - scene 6: "tenso e cansado" and "motivado e compreendido".
+- The parts are joined 0.6 s apart into `full.wav` (3:07 of voice) with one word-timing file. `script_lucas.md` holds the spoken text.
+- `motion/scenes_lucas.js`: 14 shots, captions on every shot (accessibility, Mikael), all entrances on the voice's words. New kit component `ruler` for the two rulers (D1, I14). The rest reuses the 90 s screens, adjusted to the longer text:
+  - the scale and the paper;
+  - two speech bubbles labelled "os pais" and "na escola";
+  - "não são opostos";
+  - the cautions plus "E o cansaço?";
+  - the suggestions in the bright mood.
+- Sped-up version: the voice runs at 1.15× (`atempo`, pitch kept) and the word times are divided by 1.15. `scenes_lucas_fast.js` is a link to the same screens, which read the timing file named after themselves, so the animation follows the faster voice.
+- Tools:
+  - `timing.py` takes a phrase as a shot's first words;
+  - caption lines stretch up to two words to end on punctuation;
+  - `render_cut.sh` renders any cut (`CUT=`, `AUDIO=`).
+- Audit: 0 issues on all 14 held frames in both cuts and on the key frames in between. The audit caught two bugs: in s04, "uma" first matched "uma ideia" instead of "Uma mede sintomas"; in s09, the title wrapped under the handwriting.
+- To check: in scene 6, the recall "Lembra das palavras do começo?" names "tenso", but the new hook says "ansioso e cansado".

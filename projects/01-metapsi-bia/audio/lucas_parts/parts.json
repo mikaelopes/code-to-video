@@ -1,0 +1,52 @@
+[
+ {
+  "file": "audio/lucas_parts/01F.mp3",
+  "start": 0,
+  "duration": 11.546
+ },
+ {
+  "file": "audio/lucas_parts/02F.mp3",
+  "start": 12.146,
+  "duration": 20.271
+ },
+ {
+  "file": "audio/lucas_parts/03F.mp3",
+  "start": 33.017,
+  "duration": 26.044
+ },
+ {
+  "file": "audio/lucas_parts/04F.mp3",
+  "start": 59.661,
+  "duration": 15.308
+ },
+ {
+  "file": "audio/lucas_parts/05F.mp3",
+  "start": 75.569,
+  "duration": 26.906
+ },
+ {
+  "file": "audio/lucas_parts/06F.mp3",
+  "start": 103.075,
+  "duration": 15.308
+ },
+ {
+  "file": "audio/lucas_parts/07F.mp3",
+  "start": 118.983,
+  "duration": 22.361
+ },
+ {
+  "file": "audio/lucas_parts/08F.mp3",
+  "start": 141.944,
+  "duration": 9.639
+ },
+ {
+  "file": "audio/lucas_parts/09F.mp3",
+  "start": 152.183,
+  "duration": 14.759
+ },
+ {
+  "file": "audio/lucas_parts/10F.mp3",
+  "start": 167.542,
+  "duration": 18.677
+ }
+]
