@@ -256,6 +256,7 @@
    *  color, ink, mask, size */
   C.chips = (p, ctx) => {
     const e = el('div', 'k-layer k-chips'); box(e, p.box);
+    if (p.gap != null) e.style.rowGap = p.gap + 'px';   // space between wrapped rows (default 22)
     const cs = p.items.map((it) => {
       const o = typeof it === 'string' ? { text: it } : it;
       const c = el('div', 'k-chip k-body', e);

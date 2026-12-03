@@ -61,9 +61,9 @@ window.SCREENS = () => {
       { type: 'chips', box: [X, 400, WIDE], size: 42, items: [                                       // I9, I10
         { text: 'motivado', color: 'positive', at: 0.2 }, { text: 'compreendido', color: 'positive', at: 0.35 },
         { text: 'ansioso', color: 'negative', at: 0.5 }, { text: 'cansado', color: 'negative', at: 0.65 }] },
-      { type: 'card', box: [X, 600, WIDE], title: 'EBESE', body: 'afetos na escola', tilt: 0,               // I6
+      { type: 'card', box: [X, 640, WIDE], title: 'EBESE', body: 'afetos na escola', tilt: 0,               // I6
         meta: '10 + 10 itens · de 1 (nunca) a 5 (sempre)', at: w('escala') - 0.3 },                      // I6, I7
-      { type: 'card', box: [X, 880, WIDE], title: 'Paidéia (2022)', color: 'accent2', tilt: 0,
+      { type: 'card', box: [X, 940, WIDE], title: 'Paidéia (2022)', color: 'accent2', tilt: 0,
         body: 'Dias-Viana, J. L., & Noronha, A. P. P.', at: w('publicado') - 0.2 },
       ...caps(),
       { type: 'source', top: true, text: 'Paidéia, 32, e3203', at: w('2022') },
@@ -185,12 +185,12 @@ window.SCREENS = () => {
   { const { w, caps, duration } = shot('s07-cautions');
     S.push({ id: 's07-cautions', name: 'cautions', duration, layers: [
       { type: 'title', text: 'Os cuidados', box: [X, 400, WIDE], size: 92, at: 0.1, mark: ['cuidados'] },
-      { type: 'chips', box: [X, 550, WIDE], color: 'surface', size: 48, items: [
+      { type: 'chips', box: [X, 560, WIDE], color: 'surface', size: 48, gap: 30, items: [
         { text: 'uma escola', at: w('única') - 0.2 },                                        // A10
         { text: 'um momento', at: w('momento') - 0.2 },                                      // A8
         { text: 'autorrelato', at: w('questionários') - 0.1 },                               // L3
         { text: 'mede sintomas, não diagnóstico', at: w('diagnóstico') - 0.5 } ] },           // L9
-      { type: 'card', box: [X, 880, WIDE], title: 'associação, não causa', titleSize: 64, color: 'accent2', tilt: 0,
+      { type: 'card', box: [X, 1000, WIDE], title: 'associação, não causa', titleSize: 64, color: 'accent2', tilt: 0,
         at: w('associações') - 0.2 },
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
@@ -214,8 +214,7 @@ window.SCREENS = () => {
   // 8. Back to Bia: the turn to bright, her smile, the question beyond grades
   { const { w, caps, duration } = shot('s08-bia');
     const turn = w('pergunta');
-    S.push({ id: 's08-bia', name: 'Bia: the question', duration,
-      mood: [[0, 'low'], [turn, 'low'], [turn + 1.6, 'bright']], layers: [
+    S.push({ id: 's08-bia', name: 'Bia: the question', duration, layers: [
       bia({ expr: [[0, 'tired'], [w('como', 1), 'smile']], blinks: [1.0, w('como', 1) + 1.2], taps: [[0, turn]] }),
       { type: 'chip', text: 'como estão as notas?', box: [X, 430], color: 'surface', size: 52, at: w('como') - 0.2,
         out: w('É') - 0.3 },
@@ -255,5 +254,6 @@ window.SCREENS = () => {
       ...caps(1250),
     ] });
   }
-  return S.map((sc) => ({ center: true, ...sc }));
+  // the whole video runs in the bright mood (Mikael, after the first full cut: the low mood read as pale and pastel)
+  return S.map((sc) => ({ center: true, mood: 'bright', ...sc }));
 };
