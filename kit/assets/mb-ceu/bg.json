@@ -1,0 +1,10 @@
+{
+  "bg.jpg": {
+    "lo": "#cbc0a5",
+    "hi": "#fffee8"
+  },
+  "bg-bright.jpg": {
+    "lo": "#4394dd",
+    "hi": "#d6f0ff"
+  }
+}

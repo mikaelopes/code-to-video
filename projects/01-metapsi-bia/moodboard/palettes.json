@@ -1,0 +1,660 @@
+{
+ "art": {
+  "floor": "#e19c67",
+  "sky": "#0f81e8",
+  "board": "#2d6347",
+  "shirt": "#ea684f",
+  "dado": "#1e6a82",
+  "sun": "#f3cd53"
+ },
+ "models": [
+  {
+   "id": "kraft",
+   "name": "Kraft (atual)",
+   "why": "A versão de agora, para comparar.",
+   "colors": {
+    "bg": "#daae8c",
+    "surface": "#fff6e0",
+    "onBg": "#241812",
+    "onSurface": "#241812",
+    "muted": "#6b3a20",
+    "accent": "#d8331a",
+    "accent2": "#2f6a3c",
+    "highlight": "#f6c445",
+    "positive": "#1767c4",
+    "negative": "#d8331a",
+    "neutral": "#b89d78",
+    "line": "#241812",
+    "shadow": "#b4693a",
+    "surfaceDark": "#1f4f63",
+    "swipe": "#fff6e0"
+   },
+   "bands": [
+    "#debc9a",
+    "#daae8c",
+    "#cc9a78"
+   ],
+   "checks": []
+  },
+  {
+   "id": "terracota",
+   "name": "Terracota do piso",
+   "base": "#e19c67",
+   "base_paint": "floor",
+   "partner": "#1e6a82",
+   "partner_paint": "dado",
+   "why": "O laranja do piso, claro e menos saturado: calor de sala de aula sem virar marrom; o azul-petróleo do rodapé dá o contraponto frio nos cartões de destaque.",
+   "scale": {
+    "50": "#fbf7f3",
+    "100": "#f8efe7",
+    "200": "#f1dbcb",
+    "300": "#e6ba99",
+    "400": "#dc9660",
+    "500": "#cc7028",
+    "600": "#aa5d22",
+    "700": "#8d4d1c",
+    "800": "#733f17",
+    "900": "#552f11",
+    "950": "#2b1708"
+   },
+   "partner_scale": {
+    "50": "#f4f9fb",
+    "100": "#e8f4f7",
+    "200": "#cce7ef",
+    "300": "#9bd2e3",
+    "400": "#65bcd8",
+    "500": "#2ea2c7",
+    "600": "#2687a6",
+    "700": "#206f89",
+    "800": "#1a5b70",
+    "900": "#134453",
+    "950": "#0a2229"
+   },
+   "colors": {
+    "accent": "#d8331a",
+    "negative": "#d8331a",
+    "positive": "#1767c4",
+    "highlight": "#f6c445",
+    "bg": "#e6ba99",
+    "surface": "#fbf7f3",
+    "surfaceDark": "#134453",
+    "muted": "#733f17",
+    "neutral": "#e6ba99",
+    "shadow": "#e6ba99",
+    "accent2": "#206f89",
+    "swipe": "#f6c445",
+    "onBg": "#241812",
+    "onSurface": "#241812",
+    "line": "#241812"
+   },
+   "bands": [
+    "#f1dbcb",
+    "#e6ba99",
+    "#dc9660"
+   ],
+   "checks": [
+    {
+     "pair": "texto no fundo (topo)",
+     "fg": "#241812",
+     "bg": "#f1dbcb",
+     "ratio": 12.96,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (meio)",
+     "fg": "#241812",
+     "bg": "#e6ba99",
+     "ratio": 9.76,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (base, legenda)",
+     "fg": "#241812",
+     "bg": "#dc9660",
+     "ratio": 7.06,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no cartão",
+     "fg": "#241812",
+     "bg": "#fbf7f3",
+     "ratio": 16.22,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "meta no cartão",
+     "fg": "#733f17",
+     "bg": "#fbf7f3",
+     "ratio": 8.03,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no cartão escuro",
+     "fg": "#fffaf0",
+     "bg": "#134453",
+     "ratio": 10.2,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no badge",
+     "fg": "#fffaf0",
+     "bg": "#206f89",
+     "ratio": 5.46,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no vermelho",
+     "fg": "#fffaf0",
+     "bg": "#d8331a",
+     "ratio": 4.58,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no azul",
+     "fg": "#fffaf0",
+     "bg": "#1767c4",
+     "ratio": 5.35,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no amarelo",
+     "fg": "#241812",
+     "bg": "#f6c445",
+     "ratio": 10.62,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "cartão sobre o fundo (forma)",
+     "fg": "#fbf7f3",
+     "bg": "#e6ba99",
+     "ratio": 1.66,
+     "need": 1.3,
+     "ok": true
+    },
+    {
+     "pair": "cartão escuro sobre o fundo (forma)",
+     "fg": "#134453",
+     "bg": "#e6ba99",
+     "ratio": 5.99,
+     "need": 3.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "ceu",
+   "name": "Céu da janela",
+   "base": "#0f81e8",
+   "base_paint": "sky",
+   "partner": "#2d6347",
+   "partner_paint": "board",
+   "why": "O céu que a Bia vê pela janela: azul claro acalma e passa confiança (um tema de saúde mental); o verde do quadro marca os números. O vermelho e o amarelo saltam mais sobre o frio.",
+   "scale": {
+    "50": "#f2f8fd",
+    "100": "#e5f0fa",
+    "200": "#c5dff7",
+    "300": "#8dc2f2",
+    "400": "#4da2ef",
+    "500": "#0f80e6",
+    "600": "#0c6bc0",
+    "700": "#0a589e",
+    "800": "#084881",
+    "900": "#063560",
+    "950": "#031b30"
+   },
+   "partner_scale": {
+    "50": "#f5faf7",
+    "100": "#ebf4f0",
+    "200": "#d3e8dd",
+    "300": "#aad5be",
+    "400": "#7cc19d",
+    "500": "#4da879",
+    "600": "#408c65",
+    "700": "#357453",
+    "800": "#2b5f44",
+    "900": "#204632",
+    "950": "#102319"
+   },
+   "colors": {
+    "accent": "#d8331a",
+    "negative": "#d8331a",
+    "positive": "#1767c4",
+    "highlight": "#f6c445",
+    "bg": "#8dc2f2",
+    "surface": "#f2f8fd",
+    "surfaceDark": "#204632",
+    "muted": "#084881",
+    "neutral": "#8dc2f2",
+    "shadow": "#8dc2f2",
+    "accent2": "#357453",
+    "swipe": "#f6c445",
+    "onBg": "#241812",
+    "onSurface": "#241812",
+    "line": "#241812"
+   },
+   "bands": [
+    "#c5dff7",
+    "#8dc2f2",
+    "#4da2ef"
+   ],
+   "checks": [
+    {
+     "pair": "texto no fundo (topo)",
+     "fg": "#241812",
+     "bg": "#c5dff7",
+     "ratio": 12.58,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (meio)",
+     "fg": "#241812",
+     "bg": "#8dc2f2",
+     "ratio": 9.17,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (base, legenda)",
+     "fg": "#241812",
+     "bg": "#4da2ef",
+     "ratio": 6.37,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no cartão",
+     "fg": "#241812",
+     "bg": "#f2f8fd",
+     "ratio": 16.16,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "meta no cartão",
+     "fg": "#084881",
+     "bg": "#f2f8fd",
+     "ratio": 8.7,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no cartão escuro",
+     "fg": "#fffaf0",
+     "bg": "#204632",
+     "ratio": 10.18,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no badge",
+     "fg": "#fffaf0",
+     "bg": "#357453",
+     "ratio": 5.35,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no vermelho",
+     "fg": "#fffaf0",
+     "bg": "#d8331a",
+     "ratio": 4.58,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no azul",
+     "fg": "#fffaf0",
+     "bg": "#1767c4",
+     "ratio": 5.35,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no amarelo",
+     "fg": "#241812",
+     "bg": "#f6c445",
+     "ratio": 10.62,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "cartão sobre o fundo (forma)",
+     "fg": "#f2f8fd",
+     "bg": "#8dc2f2",
+     "ratio": 1.76,
+     "need": 1.3,
+     "ok": true
+    },
+    {
+     "pair": "cartão escuro sobre o fundo (forma)",
+     "fg": "#204632",
+     "bg": "#8dc2f2",
+     "ratio": 5.61,
+     "need": 3.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "quadro",
+   "name": "Quadro e giz",
+   "base": "#2d6347",
+   "base_paint": "board",
+   "partner": "#1e6a82",
+   "partner_paint": "dado",
+   "why": "O verde do quadro clareado como papel de caderno: escola e crescimento; o azul-petróleo do rodapé fica nos números. Mais neutro e \"acadêmico\".",
+   "scale": {
+    "50": "#f5faf7",
+    "100": "#ebf4f0",
+    "200": "#d3e8dd",
+    "300": "#aad5be",
+    "400": "#7cc19d",
+    "500": "#4da879",
+    "600": "#408c65",
+    "700": "#357453",
+    "800": "#2b5f44",
+    "900": "#204632",
+    "950": "#102319"
+   },
+   "partner_scale": {
+    "50": "#f4f9fb",
+    "100": "#e8f4f7",
+    "200": "#cce7ef",
+    "300": "#9bd2e3",
+    "400": "#65bcd8",
+    "500": "#2ea2c7",
+    "600": "#2687a6",
+    "700": "#206f89",
+    "800": "#1a5b70",
+    "900": "#134453",
+    "950": "#0a2229"
+   },
+   "colors": {
+    "accent": "#d8331a",
+    "negative": "#d8331a",
+    "positive": "#1767c4",
+    "highlight": "#f6c445",
+    "bg": "#aad5be",
+    "surface": "#f5faf7",
+    "surfaceDark": "#134453",
+    "muted": "#2b5f44",
+    "neutral": "#aad5be",
+    "shadow": "#aad5be",
+    "accent2": "#206f89",
+    "swipe": "#f6c445",
+    "onBg": "#241812",
+    "onSurface": "#241812",
+    "line": "#241812"
+   },
+   "bands": [
+    "#d3e8dd",
+    "#aad5be",
+    "#7cc19d"
+   ],
+   "checks": [
+    {
+     "pair": "texto no fundo (topo)",
+     "fg": "#241812",
+     "bg": "#d3e8dd",
+     "ratio": 13.47,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (meio)",
+     "fg": "#241812",
+     "bg": "#aad5be",
+     "ratio": 10.68,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (base, legenda)",
+     "fg": "#241812",
+     "bg": "#7cc19d",
+     "ratio": 8.21,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no cartão",
+     "fg": "#241812",
+     "bg": "#f5faf7",
+     "ratio": 16.39,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "meta no cartão",
+     "fg": "#2b5f44",
+     "bg": "#f5faf7",
+     "ratio": 7.05,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no cartão escuro",
+     "fg": "#fffaf0",
+     "bg": "#134453",
+     "ratio": 10.2,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no badge",
+     "fg": "#fffaf0",
+     "bg": "#206f89",
+     "ratio": 5.46,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no vermelho",
+     "fg": "#fffaf0",
+     "bg": "#d8331a",
+     "ratio": 4.58,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no azul",
+     "fg": "#fffaf0",
+     "bg": "#1767c4",
+     "ratio": 5.35,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no amarelo",
+     "fg": "#241812",
+     "bg": "#f6c445",
+     "ratio": 10.62,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "cartão sobre o fundo (forma)",
+     "fg": "#f5faf7",
+     "bg": "#aad5be",
+     "ratio": 1.53,
+     "need": 1.3,
+     "ok": true
+    },
+    {
+     "pair": "cartão escuro sobre o fundo (forma)",
+     "fg": "#134453",
+     "bg": "#aad5be",
+     "ratio": 6.55,
+     "need": 3.0,
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "coral",
+   "name": "Camisa coral",
+   "base": "#ea684f",
+   "base_paint": "shirt",
+   "partner": "#1e6a82",
+   "partner_paint": "dado",
+   "why": "O coral da camisa da Bia, bem claro: o mais caloroso e próximo da personagem, um pêssego sem o amarelo; cartões de destaque em azul-petróleo.",
+   "scale": {
+    "50": "#fcf4f3",
+    "100": "#f9e9e6",
+    "200": "#f4cfc8",
+    "300": "#eca192",
+    "400": "#e76d56",
+    "500": "#db391a",
+    "600": "#b63016",
+    "700": "#962712",
+    "800": "#7b200f",
+    "900": "#5b180b",
+    "950": "#2e0c05"
+   },
+   "partner_scale": {
+    "50": "#f4f9fb",
+    "100": "#e8f4f7",
+    "200": "#cce7ef",
+    "300": "#9bd2e3",
+    "400": "#65bcd8",
+    "500": "#2ea2c7",
+    "600": "#2687a6",
+    "700": "#206f89",
+    "800": "#1a5b70",
+    "900": "#134453",
+    "950": "#0a2229"
+   },
+   "colors": {
+    "accent": "#d8331a",
+    "negative": "#d8331a",
+    "positive": "#1767c4",
+    "highlight": "#f6c445",
+    "bg": "#eca192",
+    "surface": "#fcf4f3",
+    "surfaceDark": "#134453",
+    "muted": "#7b200f",
+    "neutral": "#eca192",
+    "shadow": "#eca192",
+    "accent2": "#206f89",
+    "swipe": "#f6c445",
+    "onBg": "#241812",
+    "onSurface": "#241812",
+    "line": "#241812"
+   },
+   "bands": [
+    "#f4cfc8",
+    "#eca192",
+    "#e76d56"
+   ],
+   "checks": [
+    {
+     "pair": "texto no fundo (topo)",
+     "fg": "#241812",
+     "bg": "#f4cfc8",
+     "ratio": 12.03,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (meio)",
+     "fg": "#241812",
+     "bg": "#eca192",
+     "ratio": 8.3,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no fundo (base, legenda)",
+     "fg": "#241812",
+     "bg": "#e76d56",
+     "ratio": 5.53,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no cartão",
+     "fg": "#241812",
+     "bg": "#fcf4f3",
+     "ratio": 15.95,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "meta no cartão",
+     "fg": "#7b200f",
+     "bg": "#fcf4f3",
+     "ratio": 9.42,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no cartão escuro",
+     "fg": "#fffaf0",
+     "bg": "#134453",
+     "ratio": 10.2,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "creme no badge",
+     "fg": "#fffaf0",
+     "bg": "#206f89",
+     "ratio": 5.46,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no vermelho",
+     "fg": "#fffaf0",
+     "bg": "#d8331a",
+     "ratio": 4.58,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "branco no azul",
+     "fg": "#fffaf0",
+     "bg": "#1767c4",
+     "ratio": 5.35,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "texto no amarelo",
+     "fg": "#241812",
+     "bg": "#f6c445",
+     "ratio": 10.62,
+     "need": 4.5,
+     "ok": true
+    },
+    {
+     "pair": "cartão sobre o fundo (forma)",
+     "fg": "#fcf4f3",
+     "bg": "#eca192",
+     "ratio": 1.92,
+     "need": 1.3,
+     "ok": true
+    },
+    {
+     "pair": "cartão escuro sobre o fundo (forma)",
+     "fg": "#134453",
+     "bg": "#eca192",
+     "ratio": 5.09,
+     "need": 3.0,
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

@@ -461,3 +461,12 @@ Second follow-up: still too saturated. The bands kept their lightness and lost 4
 #debc9a / #daae8c / #cc9a78, a kraft paper. New audit check `figure`: a painted card or chip must stand off its
 surroundings (it caught the green chips on the green blackboard, the cream stamp on the cream wall and a yellow chip
 on the salmon page); strict on the video's screens, a warning on the kit's low-mood mocks.
+
+## Colour mood board
+
+Mikael: the kraft page read too brown. Built `tools/palette.py` (11-shade scales from one art paint each, roles from
+fixed shades, WCAG checks: the color-palette and color-palette-generator skills) and `tools/moodboard.py` (one HTML
+board: the art's paints, each model on three real kit screens, the colours really on each screen, editable swatches
+following the color-picker pattern, live contrast table and CSS). Four models (terracota, céu, quadro, coral) plus
+the kraft as reference; candidate themes are `kit/themes/mb-*.json`. Shades 100/200 for the page lost the cards
+(1.22–1.28:1), so pages use 200/300/400. All renders: audit 0 issues; kit gate 77 screens, 0 issues.
