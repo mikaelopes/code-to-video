@@ -338,5 +338,17 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
 - **Whisper.** No tag was read aloud. Alice's "não" was heard as "na".
 - About 1,200 characters were used. Azure Thalita made the same lines as the reference.
 
+### Title under review; native ElevenLabs voices
+- **Native voices.** Mikael added Fernanda and Roberta (native Brazilian, library) to his ElevenLabs voices. The API
+  still refuses them on the free plan (402): library voices work only in the web app, or through the API on a paid
+  plan.
+- **Title.** Prof. Lucas did not like "É só uma fase?". `projects/01-metapsi-bia/titles_hooks.md` has six title and
+  hook pairs, each from the paper's facts, scored on the hook checks of the three skills.
+- **Recommended:** "Como você se sente na escola?", the paper's own variable asked to the viewer. It changes v3 the
+  least.
+- **Alternatives:**
+  - "A escola pode prevenir?", solution first;
+  - "Sem sintomas é estar bem?", which depends on caution 6.
+
 ### Next step
 ⏸ Mikael approves script v3 (script_v3.md); it then replaces script.md and goes to Prof. Lucas with the counterpoints. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
