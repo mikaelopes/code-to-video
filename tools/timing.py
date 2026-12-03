@@ -105,7 +105,7 @@ def main():
         words = [{'w': sw[i], 't': round(times[i][0] - t0, 2), 'e': round(times[i][1] - t0, 2)} for i in range(i0, i1)]
         caps = [{'words': [{'w': x['w'], 't': x['t']} for x in c], 'end': c[-1]['e']} for c in chunks(words, sh.get('cap', a.cap_words))]
         for j in range(len(caps) - 1):         # a chunk stays until the next one starts
-            caps[j]['out'] = round(caps[j + 1]['words'][0]['t'] - 0.25, 2)
+            caps[j]['out'] = round(caps[j + 1]['words'][0]['t'] - 0.47, 2)   # gone (0.35 s fade) before the next line comes in
         out.append({'id': sh['id'], 'start': t0, 'end': t1, 'duration': round(t1 - t0, 4), 'words': words, 'captions': caps})
     json.dump({'voice': a.words, 'voice_end': voice_end, 'shots': out}, open(P / a.out, 'w'), ensure_ascii=False, indent=1)
     for s in out:
