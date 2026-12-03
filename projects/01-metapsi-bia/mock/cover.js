@@ -9,7 +9,7 @@ window.SCREENS = () => {
   const stamp = { type: 'stamp', text: 'caso ilustrativo', box: [690, 1110], size: 40, at: 0 };
   const card = (title) => ({ type: 'card', box: [X, 380, WIDE], title, titleSize: 100, body: theme, bodySize: 42, at: 0, tilt: 0 });
   // the source sits in its own, more see-through box under the title card (Mikael)
-  const src = { type: 'card', box: [X, 0, 620], body: source, bodySize: 36, alpha: 0.72, at: 0, tilt: 0, id: 'cover-source' };
+  const src = { type: 'card', box: [X, 0, 620], body: source, bodySize: 36, bodyWeight: 700, alpha: 0.94, at: 0, tilt: 0, id: 'cover-source' };
   return [
     { id: 'cover', name: 'cover: É só uma fase?', duration: 1, layers: [rig,
       { type: 'stack', box: [X, 380, WIDE], gap: 20, at: 0, items: [card('É só uma fase?'), src] }, stamp] },

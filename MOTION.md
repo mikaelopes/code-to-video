@@ -100,7 +100,8 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
   clear of the card. The "caso ilustrativo" stamp sits next to her.
 - Title: "É só uma fase?" (Fraunces 900, 100 px, one line). Theme line: "Como o aluno se sente na escola e os
   sintomas de depressão na adolescência" (Nunito 42 px, "depressão na adolescência" kept together on one line).
-- The source goes in its own lighter box under the title card (72% opaque, Nunito 36 px):
+- The source goes in its own lighter box under the title card (94% opaque, Nunito 700, 36 px; at 72% the chalk
+  texture showed through and hurt reading):
   "Estudo brasileiro com 428 adolescentes / Paidéia (2022)".
 - No text and no shape on a character's face. The rig marks the face as a guard zone, and the audit fails any screen
   that covers it.

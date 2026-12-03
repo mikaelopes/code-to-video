@@ -171,5 +171,13 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
   - the audit fails any text or shape over it;
   - `bad-face` is a known-bad fixture, so the check itself stays tested.
 
+- Mikael: the see-through box was hard to read over the chalkboard's texture, though the audit passed it.
+  - Tried a frosted-glass blur: it does nothing in the kit, because layers use `will-change`, which isolates an
+    element from what is behind it.
+  - Tried a "busy background" score (spread of lightness behind the glyphs): it did not separate this box from
+    screens that read well, so it did not go into the audit.
+  - Fix: the box at 94% and the text in bold.
+  - Lesson: a passing contrast ratio is not the same as easy reading over texture.
+
 ### Next step
 ⏸ Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

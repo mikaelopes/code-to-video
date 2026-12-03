@@ -305,14 +305,16 @@
   /** painted card. props: box [x,y,w,h?], title, body, meta, n (number badge), at, color, ink, kind */
   C.card = (p, ctx) => {
     const e = el('div', 'k-layer k-card'); box(e, p.box);
-    paint(e, 'card', col(ctx, p.color || 'surface'), p.alpha != null ? { opacity: p.alpha } : null);   // alpha: see-through card (the audit checks the real pixels)
+    // alpha: a lighter, see-through card. Keep it >= 0.9 over a busy background: the texture shows through and
+    // hurts reading even when the contrast ratio passes (backdrop blur does not work here: layers use will-change)
+    paint(e, 'card', col(ctx, p.color || 'surface'), p.alpha != null ? { opacity: p.alpha } : null);
     if (p.ink) e.style.color = col(ctx, p.ink);
     const tilt = p.tilt ?? ctx.theme.shape.cardTilt; if (tilt) e.dataset.tilt = tilt;
     const inn = el('div', 'k-card-in', e);
     if (p.n != null) inn.style.paddingLeft = '84px';                 // keep text clear of the number badge
     if (p.n != null) { const n = el('div', 'k-num', e); paint(n, 'dot', col(ctx, p.nColor || 'accent')); el('span', '', n, { color: inkOn(ctx, p.nColor || 'accent') }).textContent = p.n; }
     if (p.title) { const h = el('h3', '', inn); h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
-    if (p.body) { const q = el('p', '', inn); q.textContent = p.body; if (p.bodySize) q.style.fontSize = p.bodySize + 'px'; }
+    if (p.body) { const q = el('p', '', inn); q.textContent = p.body; if (p.bodySize) q.style.fontSize = p.bodySize + 'px'; if (p.bodyWeight) q.style.fontWeight = p.bodyWeight; }
     if (p.meta) el('div', 'k-meta', inn).textContent = p.meta;
     return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx); } };
   };
