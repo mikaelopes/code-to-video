@@ -382,3 +382,16 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
 ## 90-second cut voiced with the author's cloned voice
 - `script_90s.md`: v4 cut to 190 words with the short-form skills. The two rulers are cut; the suggestions move to a closing card and the caption.
 - ElevenLabs voice "Lucas" (cloned) works through the API on the current plan with `eleven_v3`. 1:30.4 in one call; Whisper finds no content-word errors.
+
+## Stage 7 (90-second cut): screens timed to the author's voice
+- The animation skills were run on `script_90s.md`: vox-explainer (shot list and editor's check), animated-chart (exact values), reel-export (safe zone, encode) and motion-brief-writer. Review: `projects/01-metapsi-bia/motion/review_90s.md`.
+- 9 shots in `motion/scenes_90s.js`. Every entrance is anchored to a word of the Lucas narration through `motion/timing_90s.json` (`tools/timing.py`: script words matched to the Whisper words; cuts on the 1/15 s grid; caption lines that never end on "de" or a number).
+- Kit:
+  - a new `scale` component (answers 1 to 5);
+  - card titles word by word;
+  - signed bars;
+  - per-item times on chips;
+  - `in` on any layer, plus a fix for `in`/`out` on layers that never set their own opacity (the rig stayed hidden).
+- Audit: 0 issues on the held frames and the key frames in between. Kit gate: 33 screens, 0 issues.
+- Fixes found by the audit and the contact sheet: the hook's chips wrapped into each other (now two blocks of big type), shot 2's chips ran into the caption (now one card), "várias origens" in handwriting over the chalkboard was at 1.79:1 (now a chip), and the caption's active word glued "de depressão" together.
+- The preview renders at 15 fps (on twos) and is doubled to 30, with the voice under it (`motion/render_90s.sh`, about 5 min). There is no sound bed yet.

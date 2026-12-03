@@ -244,7 +244,7 @@
     return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.45), p.kind || 'pop', ctx); } };
   };
 
-  /** a wrapping row of chips that pop in one by one. props: items [text | {text,color,ink}], box [x,y,w], at, per,
+  /** a wrapping row of chips that pop in one by one. props: items [text | {text,color,ink,at}], box [x,y,w], at, per,
    *  color, ink, mask, size */
   C.chips = (p, ctx) => {
     const e = el('div', 'k-layer k-chips'); box(e, p.box);
@@ -258,7 +258,9 @@
       if (p.size) c.style.fontSize = p.size + 'px';
       return c;
     });
-    return { el: e, update(t) { cs.forEach((c, i) => enter(c, prog(t, (p.at || 0) + i * (p.per ?? 0.15), 0.4), 'pop', ctx)); } };
+    // an item may carry its own time (o.at), to land on the word the voice says
+    const ats = p.items.map((it, i) => (typeof it === 'object' && it.at != null ? it.at : (p.at || 0) + i * (p.per ?? 0.15)));
+    return { el: e, update(t) { cs.forEach((c, i) => enter(c, prog(t, ats[i], 0.4), 'pop', ctx)); } };
   };
 
   /** kinetic title: words pop in one by one; words listed in `mark` get a painted swipe behind them.
@@ -315,10 +317,20 @@
     if (p.ink || (p.color && p.color !== 'surface')) inn.style.color = p.ink ? col(ctx, p.ink) : inkOn(ctx, p.color);
     if (p.n != null) inn.style.paddingLeft = '84px';                 // keep text clear of the number badge
     if (p.n != null) { const n = el('div', 'k-num', e); paint(n, 'dot', col(ctx, p.nColor || 'accent')); el('span', '', n, { color: inkOn(ctx, p.nColor || 'accent') }).textContent = p.n; }
-    if (p.title) { const h = el('h3', '', inn); h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
+    let tws = null;   // per: the title comes in word by word (an opening title card), like C.title
+    if (p.title) { const h = el('h3', '', inn); if (p.per != null) { p.title.split('\n').forEach((line, i) => { if (i) el('br', '', h); tws = (tws || []).concat(words(h, line)); }); } else h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
     if (p.body) { const q = el('p', '', inn); q.textContent = p.body; if (p.bodySize) q.style.fontSize = p.bodySize + 'px'; if (p.bodyWeight) q.style.fontWeight = p.bodyWeight; }
+    let bq = null;
     if (p.meta) el('div', 'k-meta', inn).textContent = p.meta;
-    return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx); } };
+    if (tws && p.body) bq = inn.querySelector('p');
+    return { el: e, update(t) {
+      enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx);
+      if (tws) {
+        const t0 = (p.at || 0) + 0.25;
+        tws.forEach((w, i) => enter(w, prog(t, t0 + i * p.per, 0.35), 'up', ctx));
+        if (bq) enter(bq, prog(t, p.bodyAt ?? t0 + tws.length * p.per + 0.1, 0.45), 'up', ctx);
+      }
+    } };
   };
 
   /** vertical stack (flow layout): items are cards (or any component) laid out top to bottom with a gap,
@@ -362,9 +374,9 @@
       const r = el('div', '', e, { position: 'absolute', left: 0, top: i * rowH + 'px', width: w + 'px', height: rowH + 'px' });
       const lab = el('div', 'k-row-label k-body', r, { position: 'absolute', left: 0, top: 0, color: col(ctx, 'on-bg') });
       lab.textContent = it.label;
-      const v = parseNum(it.value).v;
+      const v = Math.abs(parseNum(it.value).v);   // length = size of the value; the label keeps its sign
       const bw = track * v / p.max;
-      const bar = paint(r, 'stroke', col(ctx, it.color || 'positive'), { left: labelW + 'px', top: '46px', width: bw + 'px', height: barH + 'px' });
+      const bar = paint(r, 'stroke', col(ctx, it.color || (parseNum(it.value).v < 0 ? 'negative' : 'positive')), { left: labelW + 'px', top: '46px', width: bw + 'px', height: barH + 'px' });
       const val = el('div', 'k-val', r, { position: 'absolute', top: '40px', left: labelW + bw + 18 + 'px', color: col(ctx, 'on-bg') });
       return { r, bar, val, it, lab };
     });
@@ -379,8 +391,9 @@
     return { el: e, update(t) {
       const at = p.at || 0, st = p.stagger ?? 0.35;
       rows.forEach((o, i) => {
-        const q = ease.cubic(prog(t, at + i * st, 0.9));
-        o.lab.style.opacity = clamp(prog(t, at + i * st - 0.2, 0.3));
+        const a = o.it.at ?? at + i * st;        // a row can have its own time (anchored to the voice)
+        const q = ease.cubic(prog(t, a, 0.9));
+        o.lab.style.opacity = clamp(prog(t, (o.it.labelAt ?? a - 0.2), 0.3));
         o.bar.style.clipPath = `inset(0 ${100 - q * 100}% 0 0)`;
         o.val.textContent = countText(o.it.value, q);
         o.val.style.opacity = clamp(q * 3);
@@ -498,6 +511,42 @@
     } };
   };
 
+  /** answer scale (Likert) on a painted card: rows of items, columns 1..n; one answer per row is marked when the
+   *  voice gets there. props: box [x,y,w], title, items [{text, mark (column 1..n), at}], n (5), ends ['nunca',
+   *  'sempre'], at, color (marked dot), size */
+  C.scale = (p, ctx) => {
+    const e = el('div', 'k-layer k-card'); box(e, p.box);
+    paint(e, 'card', col(ctx, p.bg || 'surface'));
+    const n = p.n || 5, w = p.box[2], padX = 44, labW = p.labelW ?? 290, cellW = (w - 2 * padX - labW) / n;
+    const inn = el('div', 'k-card-in', e, { padding: `30px ${padX}px 34px` });
+    if (p.title) { const h = el('div', 'k-body', inn, { fontSize: (p.titleSize || 40) + 'px', marginBottom: '10px', color: stxt(ctx, 'muted') }); h.textContent = p.title; }
+    const head = el('div', '', inn, { position: 'relative', height: '96px' });
+    for (let c = 0; c < n; c++) {
+      const x = labW + c * cellW;
+      const num = el('div', 'k-display', head, { position: 'absolute', left: x + 'px', width: cellW + 'px', top: 0, textAlign: 'center', fontSize: '48px', color: stxt(ctx, 'onSurface') });
+      num.textContent = c + 1;
+      const end = c === 0 ? p.ends?.[0] : c === n - 1 ? p.ends?.[1] : null;
+      if (end) el('div', 'k-body', head, { position: 'absolute', left: x - 30 + 'px', width: cellW + 60 + 'px', top: '56px', textAlign: 'center', fontSize: '30px', color: stxt(ctx, 'muted') }).textContent = end;
+    }
+    const size = p.size || 46, rowH = p.rowH || 86, dot = 50;
+    const rows = p.items.map((it) => {
+      const r = el('div', '', inn, { position: 'relative', height: rowH + 'px' });
+      const lab = el('div', 'k-body', r, { position: 'absolute', left: 0, top: (rowH - size * 1.2) / 2 + 'px', fontSize: size + 'px', color: stxt(ctx, 'onSurface') });
+      lab.textContent = it.text;
+      const dots = [];
+      for (let c = 0; c < n; c++) dots.push(paint(r, 'dot', col(ctx, 'neutral'), { left: labW + c * cellW + (cellW - dot) / 2 + 'px', top: (rowH - dot) / 2 + 'px', width: dot + 'px', height: dot + 'px' }));
+      const m = it.mark ? paint(r, 'dot', col(ctx, p.color || 'accent'), { left: labW + (it.mark - 1) * cellW + (cellW - 66) / 2 + 'px', top: (rowH - 66) / 2 + 'px', width: '66px', height: '66px' }) : null;
+      return { r, m, it };
+    });
+    return { el: e, update(t) {
+      enter(e, prog(t, p.at || 0, 0.5), 'up', ctx);
+      rows.forEach((o, i) => {
+        enter(o.r, prog(t, (p.at || 0) + 0.2 + i * 0.12, 0.4), 'up', ctx);
+        if (o.m) enter(o.m, prog(t, o.it.at ?? 0, 0.35), 'pop', ctx);
+      });
+    } };
+  };
+
   /** stamp: a tilted label on a painted blob, dropped in (e.g. "caso ilustrativo"). props: text, box [x,y], at */
   C.stamp = (p, ctx) => {
     const e = el('div', 'k-layer k-chip k-hand'); box(e, p.box);
@@ -537,7 +586,7 @@
         s.style.opacity = on ? 1 : 0.35;
         const cur = on && (i === list.length - 1 || t < list[i + 1].t);
         s.style.color = s.dataset.key && on ? (onCard ? stxt(ctx, 'accent') : txt(ctx, 'accent')) : '';
-        s.style.transform = cur ? 'translateY(-4px) scale(1.06)' : '';
+        s.style.transform = cur ? 'translateY(-4px) scale(1.04)' : '';
       });
     } };
   };
@@ -637,7 +686,7 @@
       c.el.dataset.layer = i; c.el.dataset.type = L.type;
       if (L.id) c.el.dataset.id = L.id;
       frame.appendChild(c.el);
-      layers.push({ c, i, out: L.out, boil: L.type !== 'background' && L.type !== 'safe' });
+      layers.push({ c, i, in: L.in, out: L.out, boil: L.type !== 'background' && L.type !== 'safe' });
     });
 
     function seek(t) {
@@ -651,7 +700,9 @@
       applyVars(frame, th, colors, rl ? [mixHex(rl.lo, rh.lo, w), mixHex(rl.hi, rh.hi, w)] : []);
       const step = Math.floor(t * fps / steps);
       for (const L of layers) {
+        if (L.in != null || L.out != null) L.c.el.style.opacity = '';   // components that never set opacity start from 1
         L.c.update(tq);
+        if (L.in != null) L.c.el.style.opacity = (L.c.el.style.opacity === '' ? 1 : +L.c.el.style.opacity) * prog(tq, L.in, 0.35);   // any layer can fade in (e.g. the rig)
         if (L.out != null) L.c.el.style.opacity = (L.c.el.style.opacity === '' ? 1 : +L.c.el.style.opacity) * (1 - prog(tq, L.out, 0.35));
         if (th.motion.jitter && L.boil) {
           const j = th.motion.jitter;

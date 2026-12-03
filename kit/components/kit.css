@@ -53,7 +53,7 @@
 /* caption (burned subtitles) */
 .k-caption { position: absolute; left: 60px; right: 140px; text-align: center; font-family: var(--f-body);
   font-weight: 900; font-size: 52px; line-height: 1.18; color: var(--cap-ink); }
-.k-caption .k-word { margin: 0 0.12em; }
+.k-caption .k-word { margin: 0 0.17em; }   /* room for the active word's lift (scale 1.04) */
 .k-caption .k-cap-bg { position: absolute; inset: -18px -26px; }
 
 /* footer */
