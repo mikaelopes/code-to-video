@@ -1,6 +1,6 @@
 # Script and shot list: video 01 "É só uma fase?"
 
-9:16, 1080 × 1920, 30 fps animated on twos. Voice: edge-tts `pt-BR-ThalitaMultilingualNeural` at +8%, with a soft bed and discreet
+9:16, 1080 × 1920, 30 fps animated on twos. Voice: Azure Speech `pt-BR-ThalitaMultilingualNeural` at +8% (SSML pauses), with a soft bed and discreet
 effects (MOTION.md §3). Narration and on-screen text are in pt-BR. Every on-screen number has a fact ID from
 `facts.md`. Times are estimates from word counts (about 2.7 words/s); the real times come from the voice's word
 timings in stage 5.
@@ -29,15 +29,15 @@ Changes:
 - The title card is new: Mikael asked for the call in the opening screens, matching the cover.
 
 ## 2. The case (0:10–0:27)
-**Narration:** "Essa é a Bia, 15 anos. Escola pública, boa aluna. Mas chega cansada, irritada, ansiosa. Os pais acham que é
-fase. A coordenação acha que é coisa de casa. E se o problema, ou pelo menos uma parte dele, estiver justamente na
-escola?"
+**Narration:** "Essa é a Bia, 15 anos, estudante de escola pública e boa aluna. Mas ela chega na escola cansada,
+irritada e ansiosa. Os pais acham que é só uma fase, e a coordenação acha que é coisa de casa. E se o problema, ou
+pelo menos uma parte dele, estiver justamente na escola?"
 
 | shot | on screen | component | facts |
 |---|---|---|---|
 | 2a | Bia at her desk (rig, low): blinks, taps the pen. Stamp "caso ilustrativo" on her first appearance | `rig`, `stamp` | — |
 | 2b | Three painted icons pop in one by one, each with a word: cansada · irritada · ansiosa | `icon` (new) + `chips` | — |
-| 2c | Bubble "é só fase" (parents), then "é coisa de casa" (school staff) | `bubble` ×2 | — |
+| 2c | Bubble "é só uma fase" (parents, echoing the title), then "é coisa de casa" (school staff) | `bubble` ×2 | — |
 | 2d | The bubbles fade; the question stays as a caption | `caption` | — |
 
 Changes:

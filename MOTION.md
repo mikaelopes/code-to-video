@@ -61,7 +61,8 @@ Text is pt-BR, sentence case. Numbers are written exactly as in facts.md ("−0,
 - **Stepped motion: on twos.** The animation updates every 2 frames, so 15 drawings per second in a 30 fps file.
   The kit does this for every layer through `motion.steps: 2` in the theme.
 - **Sound:** voice on top, then a soft music bed and discreet sound effects, all generated in code.
-  - Voice: edge-tts `pt-BR-ThalitaMultilingualNeural` at +8%.
+  - Voice: Azure Speech `pt-BR-ThalitaMultilingualNeural` at +8%, with SSML pauses (`tools/voice_azure.py`, ADR 0006).
+    Pause lengths live in each project's `voice/pronunciation.json` (`min_gap`).
   - Bed: a calm pad, very low under the voice, opening up in the bright part.
   - Effects: very low and short (a soft tick when a card lands, the pen tapping). Never louder than the voice,
     never more than one at a time.

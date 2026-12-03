@@ -252,5 +252,14 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
     "reduz", to be checked by ear; its "cinco" was a Whisper artefact continuing the numbered list.
   - Azure Thalita 0%; Thalita HD heard "aluna" as "luna" once.
 
+### Stage 5 (part 5): Azure Thalita adopted; text review
+- Short Azure samples of one 91-character sentence in five voices: Thalita, Antonio, Macerio, Donato and Yara.
+  Mikael kept **Thalita Multilingual** on Azure. ADR 0006 records the change from edge-tts, and MOTION.md now names
+  Azure.
+- Mikael: scene 2 should say "estudante de escola pública", and the text has too many loose fragments.
+  - Scene 2 is applied. The parents' bubble now says "é só uma fase", echoing the title.
+  - The other nine scenes are a proposal in `projects/01-metapsi-bia/narration_review.md`, with before, after and
+    why. No fact or number changes. The lines under Prof. Lucas's review are marked.
+
 ### Next step
-⏸ Mikael compares edge with widened pauses, Azure Thalita and Azure Thalita HD (scenes 2 and 7). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael approves narration_review.md; then all ten scenes are voiced with Azure Thalita. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
