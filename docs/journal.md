@@ -155,6 +155,11 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
 - `brief.md` uses the motion-brief-writer format (summary + build prompt). ADR 0005 records how the short-form skills
   stretch to a ~3:20 video.
 - Estimated length: 499 words of narration, about 3:22 with the title card and pauses.
+- Mikael kept the single look for scene 1. The other points went to the author as a review doc: script line, the
+  paper's quote with its page, and our suggestion for each.
+- While gathering the quotes I caught my own mistake. I had written "ajuste adequado" as the paper's word, but
+  "adequate" (p. 4) is about the EBESE's internal consistency; the fit indices are reported without any qualifier.
+  The wording is now one of the author's questions. Lesson: quote the sentence, not a word you remember from it.
 
 ### Next step
-⏸ Mikael answers the five decisions at the end of script.md. Then stage 5: voice and word timings.
+⏸ Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

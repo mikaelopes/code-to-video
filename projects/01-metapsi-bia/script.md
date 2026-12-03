@@ -109,8 +109,9 @@ adequado. A régua é boa."
 Changes:
 - "> 0,80 = excelente" is not in the paper. It becomes "referência usual: 0,70", labelled as a convention (Q5).
 - "RMSEA ≤ 0,06 · CFI ≥ 0,92" becomes the exact ranges from facts.md (Q1, Q2).
-- "os modelos tiveram bom ajuste" becomes "as escalas tiveram ajuste adequado": the paper says "adequate", and those
-  fit indices belong to the scales.
+- "os modelos tiveram bom ajuste" becomes "as escalas tiveram ajuste adequado", pending the author: the fit indices
+  belong to the scales, and the paper reports them without qualifying them ("adequate" on p. 4 is about internal
+  consistency).
 
 ## 7. What the numbers showed (1:45–1:59)
 **Narration:** "Os números são fortes. Quanto mais satisfeito com a vida, menos sintomas: correlação de menos 0,72.
@@ -204,10 +205,16 @@ diagram, stamp, bubble, caption.
 For every shot, capture a mid-shot frame and the held frame, run the audit (0 issues), and compare every number on
 screen with facts.md.
 
-## Decisions for Mikael
+## Decisions
 
-1. Scene 1: the low page instead of a "dark background", keeping MOTION.md's single look?
-2. Scene 4: the "na teoria" / "pros modelos que esse estudo usa" wording for the two rulers?
-3. Scene 6: "referência usual: 0,70" (convention) instead of "> 0,80 = excelente"?
-4. Scene 10: the spoken CVV line?
-5. Scene 3: a citation card made in code instead of the paper's cover image?
+1. Scene 1: the low page instead of a "dark background". **Decided (Mikael):** keep MOTION.md's single look.
+
+Sent to the author, Prof. Lucas, for validation (a review doc with the script lines, the paper's quotes with pages,
+and our suggestions):
+
+2. Scene 4: the "na teoria" / "pros modelos que esse estudo usa" wording for the two rulers.
+3. Scene 6: "referência usual: 0,70" (a convention) instead of "> 0,80 = excelente", or no reference line.
+4. Scene 6: "ajuste adequado" and the ✓ seals. The paper reports the fit indices without qualifying them; its
+   "adequate" (p. 4) refers to the EBESE's internal consistency.
+5. Scene 10: the spoken CVV line.
+6. Scene 3: a citation card made in code instead of the paper's cover. The PDF has no licence text.
