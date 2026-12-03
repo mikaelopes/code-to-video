@@ -36,7 +36,7 @@
 .k-card { position: absolute; color: var(--on-surface); }
 .k-card > .k-paint { inset: 0; }
 .k-card .k-card-in { position: relative; padding: 32px 44px; color: var(--stext-on-surface); }
-.k-card h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: var(--w-display); font-size: 58px; line-height: 1.05; }
+.k-card h3 { margin: 0 0 6px; font-family: var(--f-display); font-weight: var(--w-display); font-size: 58px; line-height: 1.05; white-space: pre-line; }
 .k-card p { margin: 0; font-size: 44px; line-height: 1.22; }
 .k-card .k-meta { font-size: 34px; color: var(--stext-muted); margin-top: 12px; }
 .k-num { position: absolute; left: -30px; top: -30px; width: 96px; height: 96px; display: grid; place-items: center;

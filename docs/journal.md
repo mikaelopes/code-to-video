@@ -112,6 +112,25 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
   with a shade line on the outer side and a soft contact shadow.
 - Lesson: check the body joints at the size the art will be seen, not only the face.
 
+### Stage 3: brand intake
+- Interview in two batches (brand-intake skill).
+- Credit goes to the author, who posts the video: "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi". It is text
+  only, with no logo, so the lab's visual identity stays out.
+- Audience: professionals, psychology students, school staff and the general public.
+- Feeling: warm, calm, bold.
+- Reference frames: our own approved frames, in `examples/`. Vox and Kurzgesagt count as principles only (one idea
+  per screen, a sourced claim, a recurring character, colour that tells the story); we do not copy their look.
+- `brand.md`, `MOTION.md` and the read-first block in `CLAUDE.md` are saved. `MOTION.md` takes its hex codes from
+  the theme file, not from images.
+- Two open questions in `MOTION.md` marked ASK ME: stepped motion and the sound bed.
+- Mikael asked for two more things:
+  - the opening screens must carry a title and the theme line;
+  - a static cover (thumbnail).
+- Cover drafts are in `art/cover/` (two title options), built with the kit and audited:
+  - The title card covered Bia's face, so the rig got an `origin` prop: the art is pushed in from the top on the cover.
+  - Card titles now keep their line breaks.
+  - The "caso ilustrativo" stamp was 3 px past the safe zone; the audit caught it.
+
 ### Next step
 ⏸ Mikael picks the palette (warm, night or board) and whether to use the mood change. Then stage 3: brand-intake →
 `brand.md` + `MOTION.md` from the chosen theme.

@@ -164,6 +164,7 @@
    *    blinks [t, ...]                        0.14 s blinks; the closed face of the current expression is used
    *    taps   [[from, to], ...]               windows of bored pen tapping (groups of three, then a pause)
    *    push   [from, to] scale                slow push-in over the screen, centred on the face
+   *    origin [x, y]                          optional centre of the push (e.g. [540, 0] to lower the art for a cover)
    *  The base art crossfades low -> bright by the frame's mood; the low grade of the theme applies as for photos. */
   C.rig = (p, ctx) => {
     let R = p.rig;
@@ -182,7 +183,7 @@
     const [px, py, pw, ph] = R.pen.box, [gx, gy] = R.pen.pivot;
     const pen = img(R.pen.src, cam, { left: px + 'px', top: py + 'px', width: pw + 'px', height: ph + 'px',
       transformOrigin: `${gx - px}px ${gy - py}px` });
-    cam.style.transformOrigin = `${fx + fw / 2}px ${fy + fh / 2}px`;
+    cam.style.transformOrigin = p.origin ? `${p.origin[0]}px ${p.origin[1]}px` : `${fx + fw / 2}px ${fy + fh / 2}px`;
     const grade = (ctx.theme.moods && ctx.theme.moods.low && ctx.theme.moods.low.photoGrade) || { saturate: 1, brightness: 1 };
 
     // tap times: groups of three strikes 0.42 s apart, 1.1 s pause, inside each window
