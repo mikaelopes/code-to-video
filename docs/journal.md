@@ -232,5 +232,25 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - Other edge voices for pt-BR: Francisca, Thalita (multilingual), and the multilingual Andrew and Brian, which read
     the text in Portuguese. Andrew and Brian had 0% WER on both scenes.
 
+### Stage 5 (part 4): Thalita, longer pauses, Azure Speech with SSML
+- Mikael chose **Thalita** (`pt-BR-ThalitaMultilingualNeural`), the most fluid voice, but found the pauses too short
+  in every voice. MOTION.md, script.md and `tools/voice.py` now use Thalita.
+- Script, scene 7: "correlação de menos 0,72" became "**uma** correlação de menos 0,72" (Mikael approved). Whisper
+  had heard "com relação".
+- **edge-tts: pauses widened after synthesis.** `tools/voice.py` still makes one request per scene, which keeps the
+  intonation. It then finds each punctuation boundary from the word timings and adds silence in the gap the voice
+  already leaves there, up to `min_gap`: comma 0.28 s, colon 0.5 s, sentence 0.7 s, question 0.8 s, turn 1.0 s.
+  Word timings shift to match. Scene 2 went from 16.1 s to 19.1 s.
+- **Azure Speech.** Mikael made a free (F0) Speech resource in brazilsouth. The key is a network secret of the
+  environment, so the proxy adds the header and the key is not in code, env or chat. Mikael asked where the "token"
+  was: in Azure, either of the two resource keys is the token.
+  - `tools/voice_azure.py` builds SSML: `<break>` of the `min_gap` length at each punctuation boundary, and
+    `<sub>`/`<phoneme>` for words listed in `azure_sub`/`azure_ipa`.
+  - Azure has 20 pt-BR voices against edge's 3, including Thalita HD (`Thalita:DragonHDLatestNeural`).
+- **Whisper check:**
+  - Thalita 0% on all five voiced scenes, except scene 9. There it flagged "meça" as "messe" and "reduza" as
+    "reduz", to be checked by ear; its "cinco" was a Whisper artefact continuing the numbered list.
+  - Azure Thalita 0%; Thalita HD heard "aluna" as "luna" once.
+
 ### Next step
-⏸ Mikael picks a voice from the A/B (scenes 2 and 7). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael compares edge with widened pauses, Azure Thalita and Azure Thalita HD (scenes 2 and 7). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

@@ -1,6 +1,6 @@
 # Script and shot list: video 01 "É só uma fase?"
 
-9:16, 1080 × 1920, 30 fps animated on twos. Voice: edge-tts `pt-BR-AntonioNeural` at +8%, with a soft bed and discreet
+9:16, 1080 × 1920, 30 fps animated on twos. Voice: edge-tts `pt-BR-ThalitaMultilingualNeural` at +8%, with a soft bed and discreet
 effects (MOTION.md §3). Narration and on-screen text are in pt-BR. Every on-screen number has a fact ID from
 `facts.md`. Times are estimates from word counts (about 2.7 words/s); the real times come from the voice's word
 timings in stage 5.
@@ -114,7 +114,7 @@ Changes:
   consistency).
 
 ## 7. What the numbers showed (1:45–1:59)
-**Narration:** "Os números são fortes. Quanto mais satisfeito com a vida, menos sintomas: correlação de menos 0,72.
+**Narration:** "Os números são fortes. Quanto mais satisfeito com a vida, menos sintomas: uma correlação de menos 0,72.
 Quanto mais emoções negativas na escola, mais sintomas. E juntas, essas variáveis explicam 65% da variação dos
 sintomas depressivos."
 

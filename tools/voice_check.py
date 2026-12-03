@@ -17,7 +17,8 @@ def norm(text, say):
     for k in sorted(say, key=len, reverse=True):
         text = text.replace(k, say[k])
     text = text.lower().replace('pra ', 'para ').replace('pros ', 'para os ')
-    return re.findall(r"[\wà-ÿ]+", text)
+    digits = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez']
+    return [digits[int(w)] if w.isdigit() and int(w) <= 10 else w for w in re.findall(r"[\wà-ÿ]+", text)]
 
 
 def pcm16k(path):
@@ -31,6 +32,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project'); ap.add_argument('--scene', type=int, required=True); ap.add_argument('audio', nargs='+')
     ap.add_argument('--model', default='small')
+    ap.add_argument('--verbose', action='store_true', help='print the full transcription')
     a = ap.parse_args()
     from faster_whisper import WhisperModel
     m = WhisperModel(a.model, device='cpu', compute_type='int8')
@@ -43,6 +45,8 @@ def main():
         sm = difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False)
         diffs = [(' '.join(ref[i1:i2]), ' '.join(hyp[j1:j2])) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
         errs = sum(max(i2 - i1, j2 - j1) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal')
+        if a.verbose:
+            print('  heard:', heard.strip())
         print(f'{os.path.basename(path):34s} WER {errs / len(ref):5.1%}  ' + ('; '.join(f'"{r}" -> "{h}"' for r, h in diffs) or 'all words match'))
 
 
