@@ -302,5 +302,31 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - a keyword-first caption with an AI-voice disclosure and 4 hashtags;
   - a Trial Reel first, if the account qualifies.
 
+### Script v3: informative, not accusatory, built back from the paper
+- **Mikael's direction.** The proposed CTA ("aquele professor ou coordenador que ainda acha que é só uma fase")
+  blamed the school. The video should inform, not accuse, bring counterpoints and give the study's details.
+- **Re-read in full.** The paper was re-read from `sources/`; the review and the v3 script are in
+  `projects/01-metapsi-bia/script_v3.md`.
+- **What the earlier scripts got wrong or pushed too far:**
+  - "numa cidade": the sample is one school, a high-performing model school, among the five best in Ceará.
+  - Asking whether "the problem is at school": the paper lists biological, psychological and contextual causes.
+  - "um quarto passa pela escola" without saying that three quarters do not.
+  - A causal reading of a cross-sectional mediation.
+  - The paper itself notes that tiredness is common in adolescence, and that at this school it may also come from
+    long commutes.
+- **Facts added with pages:** A10–A12, E1–E2, I14 and L5–L9 for these points, plus X7 ("the school as a fruitful
+  setting for prevention"). Cautions 7–9 cover one school vs one city, the paper's text and Table 2 disagreeing on
+  mental-health mediation, and the direction of the arrows.
+- **v3:** ten scenes.
+  - A case with no culprit.
+  - The study's details: journal, year, sample, ages, school and scales.
+  - The two rulers with real items.
+  - The finding, with the other three quarters said out loud.
+  - Which feelings mattered.
+  - A cautions scene.
+  - What the study suggests, with the school as part of the solution.
+  - A CTA that blames no one.
+- **Measured:** 3:27 with Azure Thalita, under the 3:30 ceiling. Whisper flagged "prova" heard as "provo".
+
 ### Next step
-⏸ Mikael approves the 2-minute cut (script_2min.md) and picks any add-backs; it then replaces script.md and goes to Prof. Lucas. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael approves script v3 (script_v3.md); it then replaces script.md and goes to Prof. Lucas with the counterpoints. Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

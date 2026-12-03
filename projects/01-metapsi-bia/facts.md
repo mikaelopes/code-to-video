@@ -17,6 +17,9 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | A7 | Group administration, ~40 min, by one psychologist | aplicação coletiva por um psicólogo · ~40 min | "applied collectively … single researcher, who is a psychologist … average time … 40 minutes" | 4 |
 | A8 | Cross-sectional design | desenho transversal | "cross-sectional design" | 3 |
 | A9 | Convenience sample | amostra de conveniência | "The sample was selected for convenience" | 4, 8 |
+| A10 | One school, a high-performing "model" public school: Ideb 7.0, among the five best in Ceará (SAEB), with library, labs and sports court | uma escola · entre as 5 melhores do Ceará | "state public school (Ideb = 7.0) … ranks among the five best schools in Ceará according to the SAEB"; "a 'model' school of the public school system" | 3, 8 |
+| A11 | Collected in a period with no school celebrations nor upcoming tests | fora de época de provas | "a period with no school celebrations nor upcoming tests" | 4 |
+| A12 | 7th grade of elementary school to 2nd year of high school | do 7º ano ao 2º ano do ensino médio | "from the 7th grade of elementary school to the second grade of high school" | 3 |
 
 > **Decided (Mikael, 2026-12-03):** the paper says "a single researcher, who is a psychologist", with no gender; the first brief said "psicóloga". On screen: "um psicólogo, aplicação coletiva" (generic masculine, as in the paper's neutral "a psychologist").
 
@@ -25,6 +28,8 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | ID | Fact | On screen (pt-BR) | Paper says | Page |
 |---|---|---|---|---|
 | S1 | Subjective well-being has three parts: life satisfaction, positive affects, negative affects | bem-estar: satisfação com a vida · afetos + · afetos − | "subjective well-being (SWB) – composed of life satisfaction factors, positive affects and negative affects" | 2–3 |
+| E1 | The causes of depressive symptoms are complex: biological (sex, heredity, health), psychological (personality) and contextual (family, school, leisure, community) | corpo · jeito de ser · família · escola · comunidade | "The etiology of these symptoms is considered complex, since it involves biological components … psychological components … and contextual components (e.g. family, school, leisure, community)" | 2 |
+| E2 | Life satisfaction depends on experiences in several contexts: family, leisure, friendships, school | família · lazer · amizades · escola | "depends on satisfactory and stressful experiences in different contexts such as family, leisure opportunities, friendship relationships, and school" | 7 |
 | D1 | Theoretical models treat symptoms and mental health as two independent dimensions (theory, not a finding of this sample: see decision 6) | sintomas · saúde mental (duas réguas) | "models that integrate two independent dimensions: one is more related to psychopathological symptoms and the other is related to the positive characteristics of mental functioning" | 2, 8 |
 
 ## Instruments
@@ -43,6 +48,7 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | I10 | Negative items: tense, anxious, fatigued | tenso · ansioso · cansado | Fig. 2 note: "Ts = tense; Anx = anxious; Ftg = fatigued" | 5 |
 | I11 | EGSV-A full name in Portuguese | Escala Global de Satisfação com a Vida (EGSV-A) | Portuguese abstract: "Escala Global de Satisfação com a Vida" | 1 |
 | I12 | EBADEP-IJ full name in Portuguese | Escala Baptista de Depressão (EBADEP-IJ) | Portuguese abstract: "Escala Baptista de Depressão" | 1 |
+| I14 | Example items of the depression scale: "My days have been good" (mental health), "I feel without energy" (symptom) | "meus dias têm sido bons" · "me sinto sem energia" | "Examples of instrument items: 'My days have been good' and 'I feel without energy'" | 3–4 |
 | I13 | EBESE full name in Portuguese | Escala de Bem-Estar Subjetivo Escolar (EBESE) | Portuguese abstract: "Escala de Bem-Estar Subjetivo Escolar" | 1 |
 
 ## Measurement quality
@@ -99,6 +105,11 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | L1 | Cross-sectional | transversal | 3 |
 | L2 | Convenience sample, one Brazilian city → limited generalisation | uma cidade | 8 |
 | L3 | Self-report only (social desirability and acquiescence bias) | autorrelato | 8 |
+| L5 | Life satisfaction is a global measure: the study cannot say how much each context contributes | — | 8 |
+| L6 | Tiredness is common in adolescence (physical and biological changes); at this school it may also relate to long home–school commutes and a heavier curriculum | cansaço é comum na adolescência | 8 |
+| L7 | In an earlier study at the same school, fatigue and lack of understanding were the feelings students reported most | — | 8 |
+| L8 | Hypothesis 2 (mediation) was only partially supported | hipótese confirmada em parte | 7 |
+| L9 | The depression scale measures symptoms by self-report; no clinical diagnosis was made | mede sintomas, não diagnóstico | 3 |
 | L4 | Authors suggest longitudinal studies and other sources (teachers, parents, school records) | — | 8 |
 
 ## Basis for the intervention highlights (scene 9)
@@ -110,6 +121,7 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | X3 | Foster feelings of capability, motivation and belonging to the school | 8 |
 | X4 | Strengthen bonds between students and with teachers | 8 |
 | X5 | Most programmes focus on the individual and ignore the school context | 8 |
+| X7 | The school is a fruitful setting for prevention programmes (not named as the cause) | 8 |
 | X6 | "Use the scales before and after": **our inference**, not an explicit recommendation of the paper. On screen it goes as a measurement tip, not a finding. | — |
 
 ## Help line (not from the paper)
@@ -126,3 +138,11 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 4. **Table 2, Model 2.** Rows repeat "Depression Symptoms" because of a layout error; by the model title and Fig. 3, the values are for mental health.
 5. **"Quase um quarto"** (script) ≈ "around ¼" (paper). On screen: "cerca de ¼".
 6. **Two rulers.** The paper argues symptoms and mental health are independent dimensions (pp. 2, 8), but *in this sample* they correlate at r = −0.63 (Table 1, p. 4). "Dá pra ter poucos sintomas e pouca saúde mental ao mesmo tempo" is a theoretical claim, not a finding of this study. **Script (stage 4):** the narration says "pros modelos que esse estudo usa" and "na teoria"; −0.63 is not shown.
+7. **One school, not one city.** L2 says "one Brazilian city", but the sample is a single school (A5, A10). The script said
+   "numa cidade"; it now says "uma escola".
+8. **Mental-health mediation, text vs table.** On p. 6 the text says "PAS and NAS mediated" the life satisfaction →
+   mental health relation, then "only the PASs acted as mediators". Table 2 (p. 7) shows only the positive path is
+   significant (0.20** vs 0.05). **Use:** positive affects for mental health only, as in the table. Asked of the author.
+9. **Direction.** The model runs life satisfaction → affects at school → symptoms, and the data are cross-sectional.
+   The video never says the school causes the symptoms.
+
