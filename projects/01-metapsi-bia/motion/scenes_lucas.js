@@ -165,13 +165,13 @@ window.SCREENS = () => {
     S.push({ id: 's06-words', name: 'the words again', duration, layers: [
       { type: 'title', text: 'sintomas', box: [X, 400, WIDE], size: 80, at: w('sintomas') - 0.2, mark: ['sintomas'] },
       { type: 'chips', box: [X, 515, WIDE], color: 'negative', size: 56, items: [                                // R9, I10
-        { text: 'tenso', at: w('tenso') }, { text: 'cansado', at: w('cansado') }] },
+        { text: 'ansioso', at: w('ansioso') }, { text: 'cansado', at: w('cansado') }] },
       { type: 'title', text: 'saúde mental', box: [X, 650, WIDE], size: 80, at: w('saúde') - 0.2, mark: ['mental'] },
       { type: 'chips', box: [X, 765, WIDE], color: 'positive', size: 56, items: [                                // R12, I9
         { text: 'motivado', at: w('motivado') }, { text: 'compreendido', at: w('compreendido') }] },
       { type: 'card', box: [X, 920, WIDE], tilt: 0, color: 'highlight', at: w('opostas') - 0.3,                   // X1
-        title: 'não são opostos', titleSize: 56, body: 'dá pra se sentir capaz e cansado ao mesmo tempo', bodySize: 40,
-        bodyAt: w('capaz') - 0.2, per: 0.12 },
+        title: 'não são opostos', titleSize: 56, body: 'dá pra se sentir motivado e cansado ao mesmo tempo', bodySize: 40,
+        bodyAt: w('motivado', 1) - 0.2, per: 0.12 },
       ...caps(),
       { type: 'source', text: SRC, at: 0.4 },
     ] });

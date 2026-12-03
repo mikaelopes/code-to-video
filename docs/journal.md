@@ -415,3 +415,11 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
   - `render_cut.sh` renders any cut (`CUT=`, `AUDIO=`).
 - Audit: 0 issues on all 14 held frames in both cuts and on the key frames in between. The audit caught two bugs: in s04, "uma" first matched "uma ideia" instead of "Uma mede sintomas"; in s09, the title wrapped under the handwriting.
 - To check: in scene 6, the recall "Lembra das palavras do começo?" names "tenso", but the new hook says "ansioso e cansado".
+
+## Scene 6 re-recorded; the real Reels safe zone
+- 06F take 2 ("ansioso e cansado", "motivado e cansado ao mesmo tempo") matches the hook. Whisper confirms the text. Take 1 is kept as `06F_v1.mp3`. `tools/join_parts.py` rebuilds `full.wav`, the 1.15× copy and both word files. The s06 screen follows the new words.
+- Mikael's screenshots (Instagram Reels and TikTok on an iPhone, 920 × 2000) show that the old safe zone (x 40–960, y 360–1420) is wrong in two ways:
+  - **Instagram crops the sides.** It fills the phone's height (×1.042) and cuts about 98 px from each side of the 1080 frame, so text that starts at x 72 is clipped. TikTok cuts about 52 px.
+  - **The right-hand buttons are wider than assumed.** They start at x ≈ 880 between y ≈ 860 and 1670 (TikTok: x ≈ 900, down to y ≈ 1800).
+- Other limits measured: top UI to y ≈ 230, Instagram's profile and caption from y ≈ 1435.
+- Check image: `docs/img/reels_safe_zone_check.jpg`. Proposed zone: x 120–960 for y 270–820, and x 120–850 for y 820–1410 (waiting for Mikael).
