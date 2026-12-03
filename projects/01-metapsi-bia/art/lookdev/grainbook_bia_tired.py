@@ -5,7 +5,8 @@ Full-bleed 1080x1920 page (the video's format), painted back to front with the G
 a chalkboard, a window with a tree, a clock, the floor; the desk and chair; Bia, a teenage figure built from
 the library's primitives (not child(), which draws a small child).
 
-python3 grainbook_bia_tired.py out.jpg [--mood low|bright] [--stages DIR]
+python3 grainbook_bia_tired.py out.jpg [--mood low|bright] [--expr tired|smile|blink-tired|blink-smile] [--stages DIR]
+(make_rig.py imports this module to export the animation layers)
 
 Moods: 'low' is the look-dev as approved (v6); 'bright' is the same room on a sunny day, for the part of the
 video where things improve (sunny sky, sun in the window, warm light falling on the wall and floor).
@@ -38,12 +39,19 @@ MOODS = {
 M = MOODS['low']
 
 
-def tired_eye(g, cx, cy, w, seed=0):
+# expression of the face: eyes, brows and mouth (everything else is identical across expressions)
+EXPR = 'tired'
+PENCIL = True              # the pencil lying on the desk; off when the animated pen layer replaces it
+
+
+def tired_eye(g, cx, cy, w, seed=0, open_=0.0, shadow=0.5):
     """a tired eye looking down: a heavy lid covering 2/3 of the eye and drooping to the corners,
-    only the bottom of the iris shows; a faint lid crease and under-eye shadow"""
+    only the bottom of the iris shows; a faint lid crease and under-eye shadow.
+    open_ (0..1) lifts the lid for a relaxed, content eye (used by the subtle smile)"""
     k = g.k
     a = np.linspace(0, 1, 14)
-    lid = np.stack([cx - 0.55 * w + 1.1 * w * a, cy + 0.02 * w - 0.13 * w * np.sin(np.pi * a)], 1)
+    lift = 0.09 * w * open_
+    lid = np.stack([cx - 0.55 * w + 1.1 * w * a, cy + 0.02 * w - lift - (0.13 + 0.06 * open_) * w * np.sin(np.pi * a)], 1)
     # iris: only the band below the lid, resting on the lower rim (gaze down)
     below = g.poly(np.vstack([lid, [(cx + 0.6 * w, cy + 0.5 * w), (cx - 0.6 * w, cy + 0.5 * w)]]))
     g.fill(g.ellipse(cx, cy + 0.12 * w, 0.27 * w, 0.24 * w), 'coffee', angle=90, streak=0.1, dry=0, edge=0.3,
@@ -52,7 +60,15 @@ def tired_eye(g, cx, cy, w, seed=0):
     crease = np.stack([cx - 0.4 * w + 0.8 * w * a, cy - 0.2 * w - 0.1 * w * np.sin(np.pi * a)], 1)
     g.crayon(crease, max(1.4 * k, 0.04 * w), 'skin_shade', taper=(0.4, 0.4), alpha=0.8, wobble=0.3, seed=seed + 3)
     under = np.stack([cx - 0.32 * w + 0.64 * w * a, cy + 0.42 * w + 0.07 * w * np.sin(np.pi * a)], 1)
-    g.crayon(under, max(1.6 * k, 0.06 * w), 'shadow', taper=(0.4, 0.4), alpha=0.5, wobble=0.3, seed=seed + 4)
+    g.crayon(under, max(1.6 * k, 0.06 * w), 'shadow', taper=(0.4, 0.4), alpha=shadow, wobble=0.3, seed=seed + 4)
+
+
+def closed_eye(g, cx, cy, w, seed=0):
+    """a blink: the lid closed, a soft arc bowed downwards, lashes line only"""
+    k = g.k
+    a = np.linspace(0, 1, 14)
+    lid = np.stack([cx - 0.5 * w + 1.0 * w * a, cy + 0.1 * w + 0.09 * w * np.sin(np.pi * a)], 1)
+    g.crayon(lid, max(2.6 * k, 0.1 * w), 'ink', taper=(0.25, 0.25), wobble=0.3, seed=seed + 2)
 
 
 def scene(g, stage):
@@ -188,8 +204,18 @@ def scene(g, stage):
     nb = g.poly([(330, DESK_BACK + 22), (750, DESK_BACK + 22), (770, DESK_FRONT - 12), (310, DESK_FRONT - 12)])
     g.fill(nb, 'white', angle=0, streak=0.15, dry=0.05, edge=0.5)
     g.crayon([(540, DESK_BACK + 22), (540, DESK_FRONT - 12)], 3 * k, 'cream_dark', taper=(0, 0))
-    g.brush([(770, DESK_FRONT - 30), (860, DESK_FRONT - 60)], 12 * k, 'mustard', taper=(0.0, 0.0))
+    if PENCIL:
+        g.brush([(770, DESK_FRONT - 30), (860, DESK_FRONT - 60)], 12 * k, 'mustard', taper=(0.0, 0.0))
     stage('desk')
+    # ------------------------------------------------------------ elbows: the upper arms come OVER the desk's back
+    # edge and bend into the forearms (painted after the desk; before this the arms vanished behind the desk top)
+    for s in (-1, 1):
+        g.limb([(HX + s * 177, DESK_BACK - 56), (HX + s * 191, DESK_BACK + 4), (HX + s * 204, DESK_BACK + 46)],
+               50 * k, 48 * k, 'skin', lo='#eeb594')
+        g.shadow(g.blob(HX + s * 212, DESK_BACK + 88, 34, 9, rough=0.08), 'shadow', depth=0.25, edge=2.0)   # contact on the desk
+        g.fill(g.blob(HX + s * 206, DESK_BACK + 58, 30, 27, rough=0.05), 'skin', dry=0, edge=0.6)   # the elbow
+        g.crayon([(HX + s * 207, DESK_BACK - 30), (HX + s * 222, DESK_BACK + 30), (HX + s * 232, DESK_BACK + 60),
+                  (HX + s * 216, DESK_BACK + 84)], 2.6 * k, 'skin_shade', alpha=0.8, taper=(0.4, 0.3))   # outer edge
     # ------------------------------------------------------------ folded forearms, visible hands
     fa1 = [(HX - 200, DESK_BACK + 50), (HX - 70, DESK_BACK + 62), (HX + 85, DESK_BACK + 56)]   # lower arm
     fa2 = [(HX + 200, DESK_BACK + 50), (HX + 70, DESK_BACK + 80), (HX - 80, DESK_BACK + 84)]   # upper arm
@@ -208,17 +234,30 @@ def scene(g, stage):
     F = g.face(HX, HY, HR, turn=0.0, eyes=None, cheeks=False, mouth=None, nose=None, brows=False, ears=True,
                seed=8)
     DY = 14                                   # features sit lower: reads as a head tipped forward
+    smile = EXPR in ('smile', 'blink-smile')
     for s, sd in ((-1, 80), (1, 90)):
-        tired_eye(g, HX + s * 34 * k, HY + 12 + DY, 32 * k, seed=sd)
-        # tired brow: inner end slightly raised
+        if EXPR.startswith('blink'):
+            closed_eye(g, HX + s * 34 * k, HY + 12 + DY, 32 * k, seed=sd)
+        elif smile:
+            tired_eye(g, HX + s * 34 * k, HY + 12 + DY, 32 * k, seed=sd, open_=1.0, shadow=0.25)
+        else:
+            tired_eye(g, HX + s * 34 * k, HY + 12 + DY, 32 * k, seed=sd)
         bx = HX + s * 36 * k
-        g.crayon([(bx - s * 20, HY - 18 + DY - 4), (bx, HY - 22 + DY), (bx + s * 20, HY - 16 + DY)], 3.2 * k,
-                 'brown', taper=(0.2, 0.35), wobble=0.3, seed=sd + 7)
+        if smile:      # relaxed brow: a soft even arch
+            g.crayon([(bx - s * 20, HY - 20 + DY), (bx, HY - 26 + DY), (bx + s * 20, HY - 21 + DY)], 3.2 * k,
+                     'brown', taper=(0.2, 0.35), wobble=0.3, seed=sd + 7)
+        else:          # tired brow: inner end slightly raised
+            g.crayon([(bx - s * 20, HY - 18 + DY - 4), (bx, HY - 22 + DY), (bx + s * 20, HY - 16 + DY)], 3.2 * k,
+                     'brown', taper=(0.2, 0.35), wobble=0.3, seed=sd + 7)
     g.nose(HX, HY + 38 + DY, 0.1 * HR, 'button', colour='skin_shade')
     g.cheek(HX - 50, HY + 46 + DY, 13, alpha=0.4)
     g.cheek(HX + 50, HY + 46 + DY, 13, alpha=0.4)
-    g.crayon([(HX - 12, HY + 60 + DY), (HX, HY + 58 + DY), (HX + 12, HY + 61 + DY)], 3.0 * k, 'brick',
-             taper=(0.3, 0.3), wobble=0.2)
+    if smile:          # subtle smile: corners up a little, no teeth
+        g.crayon([(HX - 15, HY + 56 + DY), (HX - 6, HY + 61 + DY), (HX + 6, HY + 61 + DY), (HX + 15, HY + 56 + DY)],
+                 3.0 * k, 'brick', taper=(0.3, 0.3), wobble=0.2)
+    else:
+        g.crayon([(HX - 12, HY + 60 + DY), (HX, HY + 58 + DY), (HX + 12, HY + 61 + DY)], 3.0 * k, 'brick',
+                 taper=(0.3, 0.3), wobble=0.2)
     g.hair(HX, HY, HR, 'bob', 'brown', turn=0.0, layer='front', length=1.95, strands=False)
     for i in range(6):                                    # straight strands, inside the hair mass
         s = -1 if i % 2 else 1
@@ -232,8 +271,9 @@ def scene(g, stage):
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else 'grainbook_bia_tired.jpg'
     stages = sys.argv[sys.argv.index('--stages') + 1] if '--stages' in sys.argv else None
-    global M
+    global M, EXPR
     M = MOODS[sys.argv[sys.argv.index('--mood') + 1] if '--mood' in sys.argv else 'low']
+    EXPR = sys.argv[sys.argv.index('--expr') + 1] if '--expr' in sys.argv else 'tired'
     T0 = time.time()
     g = GrainBook(W, H, seed=15, keep_stages=bool(stages), stages_dir=stages)
     g.finish()
