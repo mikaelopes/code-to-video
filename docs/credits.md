@@ -15,6 +15,17 @@ No third-party code is versioned in this repo. Skills live in `.claude/skills/` 
 
 Exact commits for every `npx skills` skill are in `skills-lock.json`.
 
+## Fonts (in `kit/fonts/`, files from Fontsource 5.3.0 via npm)
+
+| Font | Use | License |
+|---|---|---|
+| Fraunces (700, 900) | display titles, numbers | SIL OFL 1.1 |
+| Nunito (400–900) | body, captions | SIL OFL 1.1 |
+| Caveat (400, 700) | handwritten notes | SIL OFL 1.1 |
+| Noto Sans, Greek subset (400, 700) | fallback for α (no other kit font has Greek) | SIL OFL 1.1 |
+
+OFL fonts may be bundled and redistributed with software; they are not sold on their own.
+
 ## Cited paper
 
 Dias-Viana, J. L., & Noronha, A. P. P. (2022). Life satisfaction, affects at school and depressive symptoms among adolescents. *Paidéia (Ribeirão Preto), 32*, e3203. https://doi.org/10.1590/1982-4327e3203

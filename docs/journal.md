@@ -4,7 +4,7 @@ One entry per session: date, goal, what worked, what broke (with the error and t
 
 ---
 
-## 2026-12-03 · Session 1: lab setup and GrainBook look-dev
+## 2026-12-03 · Session 1: lab setup, look-dev and the screen kit
 
 **Goal:** set up the repo, install the skills (painting and motion), check the whole toolchain, then paint the first look-dev of the character.
 
@@ -46,5 +46,48 @@ Brief: Bia (15, fictional) tired, seated at her desk, classroom, 1080×1920. Scr
 
 **Lesson:** the checklist catches texture problems, but reading the *pose* and the *emotion* needs a human eye. The two biggest fixes (expression in v2, colour separation in v5) came from asking "what does this read as?", not "does it match the checklist?".
 
+### BlueBook look-dev (4 rounds + mood)
+Same composition in BlueBook (`bluebook_bia_tired.py`). Round table in [styles](styles.md#bluebook-rounds-record). The style's own
+checklist item "reserve white under accents" was the v3 → v4 fix: coral laid over the blue block turned purple.
+
+**Mikael's review:** the snow blue was "muito depressivo". He suggested a palette that turns brighter when the story reaches
+the improvement part. Implemented as `--mood bright` in the art (v5) and as *moods* in the kit. Then he decided to **drop
+BlueBook** and keep the GrainBook Bia as the base. Comparison in [styles](styles.md).
+
+### Reusable screen kit
+Request: previews of text, screens and charts that match the art, built as a reusable base for future videos, with mock
+screens to choose the colour pattern. Built `kit/` ([kit](kit.md), [ADR 0003](decisions/0003-reusable-screen-kit.md)):
+- UI textures **painted with the same library** as the art: colour-free alpha masks taken from how far each pixel moved from
+  paper to ink, then coloured by CSS. One painted card works for every palette.
+- 3 GrainBook palettes × 2 moods; 16 components, all pure f(t); 11 mock screens with only `facts.md` values.
+- First GrainBook background used `mottle` and read as camouflage, the same item the style's checklist warns about. Removed.
+- α is not in the Latin subset of any chosen font; added the Noto Sans Greek subset as a fallback instead of writing "alfa".
+
+### Accessibility gate
+**Mikael's review of the first mocks:** some texts overlapped elements and were hard to read, so we need contrast and
+collision control ([ADR 0004](decisions/0004-accessibility-gate.md)).
+
+| Run | Issues | What changed |
+|---|---|---|
+| 1 | 166 | first audit: fixed colours (cream text on mustard highlight, light chips), manual y positions |
+| 2 | 58 | kit chooses ink by WCAG contrast (`--ink-*`, `--text-*`); `stack` flow layout; chips row |
+| 3 | 23 | contrast against the **measured** light/dark of the painted page (`bg.json`), not the flat token |
+| 4 | 0* | contrast sampled only under glyphs (line boxes are taller than letters) |
+| 5 | 9 → 0 | audit made stricter: text vs text in the same layer, axes, badges. Found real issues (badge over card title, axis through labels), then fixed |
+
+\* 0 with a too-loose audit: I saw the badge and axis problems by eye, so the audit was wrong, not the screens.
+
+**Lessons (QA view):**
+- A check that passes everything is suspect. `kit/tests/bad_screens.js` holds one known-bad screen per rule, and
+  `tools/check_kit.sh` fails if the audit stops catching any of them.
+- Every geometry rule produced false positives first:
+  - line boxes overlap with tight leading;
+  - a diagonal arrow's bounding box covers everything near it;
+  - a highlight sits under its own word on purpose.
+- The fix was a better model of what is actually drawn: ink bands, points sampled along strokes, and an "owner" rule
+  for backdrops. Switching rules off was not the fix.
+- Fix the component, not the screen. Contrast-aware ink, flow layout and badge padding fixed dozens of screens at once.
+
 ### Next step
-BlueBook look-dev with the same composition, then the style checkpoint.
+⏸ Mikael picks the palette (warm, night or board) and whether to use the mood change. Then stage 3: brand-intake →
+`brand.md` + `MOTION.md` from the chosen theme.
