@@ -1,0 +1,107 @@
+[
+ {
+  "id": "kraft",
+  "name": "Kraft (atual)",
+  "bands": [
+   "#debc9a",
+   "#daae8c",
+   "#cc9a78"
+  ],
+  "colors": {
+   "surface": "#fff6e0",
+   "surfaceDark": "#1f4f63",
+   "accent2": "#2f6a3c",
+   "highlight": "#f6c445",
+   "swipe": "#fff6e0",
+   "positive": "#1767c4",
+   "negative": "#d8331a",
+   "muted": "#6b3a20",
+   "neutral": "#b89d78",
+   "shadow": "#b4693a"
+  }
+ },
+ {
+  "id": "terracota",
+  "name": "Terracota do piso",
+  "bands": [
+   "#f1dbcb",
+   "#e6ba99",
+   "#dc9660"
+  ],
+  "colors": {
+   "surface": "#fbf7f3",
+   "surfaceDark": "#134453",
+   "accent2": "#206f89",
+   "highlight": "#f6c445",
+   "swipe": "#f6c445",
+   "positive": "#1767c4",
+   "negative": "#d8331a",
+   "muted": "#733f17",
+   "neutral": "#e6ba99",
+   "shadow": "#e6ba99"
+  }
+ },
+ {
+  "id": "ceu",
+  "name": "Céu da janela",
+  "bands": [
+   "#c5dff7",
+   "#8dc2f2",
+   "#4da2ef"
+  ],
+  "colors": {
+   "surface": "#f2f8fd",
+   "surfaceDark": "#204632",
+   "accent2": "#357453",
+   "highlight": "#f6c445",
+   "swipe": "#f6c445",
+   "positive": "#1767c4",
+   "negative": "#d8331a",
+   "muted": "#084881",
+   "neutral": "#8dc2f2",
+   "shadow": "#8dc2f2"
+  }
+ },
+ {
+  "id": "quadro",
+  "name": "Quadro e giz",
+  "bands": [
+   "#d3e8dd",
+   "#aad5be",
+   "#7cc19d"
+  ],
+  "colors": {
+   "surface": "#f5faf7",
+   "surfaceDark": "#134453",
+   "accent2": "#206f89",
+   "highlight": "#f6c445",
+   "swipe": "#f6c445",
+   "positive": "#1767c4",
+   "negative": "#d8331a",
+   "muted": "#2b5f44",
+   "neutral": "#aad5be",
+   "shadow": "#aad5be"
+  }
+ },
+ {
+  "id": "coral",
+  "name": "Camisa coral",
+  "bands": [
+   "#f4cfc8",
+   "#eca192",
+   "#e76d56"
+  ],
+  "colors": {
+   "surface": "#fcf4f3",
+   "surfaceDark": "#134453",
+   "accent2": "#206f89",
+   "highlight": "#f6c445",
+   "swipe": "#f6c445",
+   "positive": "#1767c4",
+   "negative": "#d8331a",
+   "muted": "#7b200f",
+   "neutral": "#eca192",
+   "shadow": "#eca192"
+  }
+ }
+]

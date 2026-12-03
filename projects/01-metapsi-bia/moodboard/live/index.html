@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seletor de cores ao vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/components/kit.css">
+<style>
+/* VOICE: a working tool for one person choosing a palette; calm, exact, no decoration.
+   IDEA: a printer's proof sheet: the four real screens pinned up, the ink swatches beside them.
+   PICTURE: the live kit screens themselves, repainted on every change.
+   COLOUR and TYPE: white desk, ink text; the only colour on the page is the palette under test. Nunito.
+   LAYOUT: screens left (a wrapping row), controls right; below 900px the controls follow the screens. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#1d1b19,#ecebe8);--soft:light-dark(#6a645c,#a8a39b);--line:light-dark(#e4e0da,#33353a);--card:light-dark(#faf9f7,#1f2125);--ok:light-dark(#1d6b35,#62c27f);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 8px}h1{font-size:28px;line-height:1.1;margin:0 0 4px}header p{margin:0;color:var(--soft);max-width:72ch}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding:12px max(3vw,16px) 40px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cell figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+.holder{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#ddd}
+.holder .k-frame{position:absolute;left:0;top:0;transform-origin:0 0}
+.k-pg{position:absolute;inset:0;z-index:0}.k-pg>div{position:absolute;inset:0}
+.k-pg .b{-webkit-mask-size:100% 100%;mask-size:100% 100%}.k-pg .tx{background:center/100% 100% url(page/texture.jpg);mix-blend-mode:soft-light}
+aside{position:sticky;top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+@media(max-width:900px){aside{position:static}}
+h2{font-size:17px;margin:14px 0 8px}h2:first-child{margin-top:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);font-weight:800}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.row .sw{width:40px;height:40px;border-radius:8px;border:1px solid rgba(0,0,0,.18)}
+.row label{font-weight:700;font-size:14px;line-height:1.2}.row small{display:block;color:var(--soft);font-size:12.5px;font-weight:400}
+.ctl{display:flex;gap:6px;align-items:center}
+input[type=color]{width:40px;height:40px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+input[type=text]{width:92px;height:40px;font:16px ui-monospace,monospace;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[aria-invalid=true]{border-color:var(--no);outline:2px solid var(--no)}
+.err{grid-column:2/4;color:var(--no);font-size:13px}.err:empty{display:none}
+:focus-visible{outline:3px solid #1767c4;outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td{padding:4px 2px;border-top:1px solid var(--line)}td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--no);font-weight:800}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;overflow:auto;max-height:180px;white-space:pre-wrap}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.note{color:var(--soft);font-size:13px}
+#status{min-height:1.4em}
+@media (prefers-reduced-motion:no-preference){.holder{transition:box-shadow .2s}}
+</style>
+</head>
+<body>
+<header><h1>Seletor de cores ao vivo</h1>
+<p>As quatro telas abaixo são o kit do vídeo rodando de verdade. Escolha um modelo ou mude qualquer cor: as telas se repintam na hora. Quando gostar, copie o resultado e mande pro Claude aplicar no vídeo.</p></header>
+<div class="wrap">
+  <main><div class="screens" id="screens" aria-live="off"><p class="note" id="loading">Carregando o kit…</p></div></main>
+  <aside aria-label="Cores">
+    <h2>Modelos</h2><div class="presets" id="presets"></div>
+    <h2>Cores</h2><div id="rows"></div>
+    <div class="actions"><button type="button" id="undo">Desfazer</button><button type="button" id="reset">Voltar ao modelo</button></div>
+    <h2>Contraste (WCAG)</h2><table><tbody id="checks"></tbody></table>
+    <h2>Resultado</h2><p class="note">Copie e cole na conversa: o Claude aplica no tema, repinta o fundo e renderiza o vídeo.</p>
+    <pre id="out"></pre><div class="actions"><button type="button" id="copy">Copiar resultado</button></div><p class="note" id="status" role="status"></p>
+  </aside>
+</div>
+<script src="kit/components/kit.js"></script>
+<script>
+{
+const ROWS = [['band0', 'Fundo: faixa de cima', 'onde ficam o título e a fonte'], ['band1', 'Fundo: faixa do meio', 'atrás dos cartões'], ['band2', 'Fundo: faixa de baixo', 'atrás da legenda'],
+  ['surface', 'Cartão de leitura', 'listas, EBESE, rótulos'], ['surfaceDark', 'Cartão de destaque', 'a frase principal de cada tela'], ['accent2', 'Números e "o resto"', 'círculos numerados, anel da rosca'],
+  ['highlight', 'Amarelo de dado', 'o ¼ da rosca'], ['swipe', 'Marca-texto do título', 'atrás de "escala", "cuidados"'], ['positive', 'Afetos positivos', 'motivado, compreendido'],
+  ['negative', 'Afetos negativos e valores', 'ansioso, cansado, as barras'], ['muted', 'Texto secundário', 'linhas de meta'], ['shadow', 'Sombra pintada', 'borda dos cartões']];
+const LABEL = { 's02-scale': 'Escala e artigo', 's05-effect': 'O resultado', 's05-quarter': 'Um quarto', 's07-cautions': 'Cuidados' };
+const HEX = /^#[0-9a-f]{6}$/i, INK = '#241812', LIGHT = '#fffaf0';
+const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); };
+let theme, screens, presets, cur, base, history = [];
+const get = (k) => (k.startsWith('band') ? cur.bands[+k[4]] : cur.colors[k]);
+const put = (k, v) => { if (k.startsWith('band')) cur.bands[+k[4]] = v; else cur.colors[k] = v; if (k === 'negative') cur.colors.accent = v; };
+const clone = (p) => JSON.parse(JSON.stringify(p));
+
+function applyTheme() {
+  const c = cur.colors, b = cur.bands;
+  theme.moods.bright.colors = { ...theme.moods.bright.colors, ...c, accent: c.negative, bg: b[1] };
+  theme.colors.swipe = theme.colors.swipe || theme.colors.highlight;
+  theme.colors.surfaceDark = theme.colors.surfaceDark || c.surfaceDark;
+  const sorted = [...b].sort((x, y) => lum(x) - lum(y));
+  theme.bgMeta = { ...theme.bgMeta, 'bg-bright.jpg': { lo: sorted[0], hi: sorted[2] } };   // ink is chosen against the real page range
+}
+function page(frame) {
+  const bg = frame.querySelector('[data-type=background]'); if (bg) bg.style.display = 'none';
+  const pg = document.createElement('div'); pg.className = 'k-pg';
+  pg.innerHTML = cur.bands.map((c, i) => `<div class="b" style="background:${c};-webkit-mask-image:url(page/band${i}.png);mask-image:url(page/band${i}.png)"></div>`).join('') + '<div class="tx"></div>';
+  frame.prepend(pg);
+}
+const mounted = [];
+function draw() {
+  applyTheme();
+  for (const m of mounted) m.holder.innerHTML = '';
+  mounted.forEach((m) => {
+    const k = KIT.mount(m.holder, { ...m.sc, mood: 'bright' }, theme);
+    page(k.frame); k.layout(); k.seek(m.sc.duration - 0.05); m.k = k; fit(m);
+  });
+  rows(); checks(); out();
+}
+function fit(m) { const s = m.holder.clientWidth / 1080; m.k.frame.style.transform = `scale(${s})`; }
+function rows() {
+  document.querySelectorAll('.row').forEach((r) => { const v = get(r.dataset.k); r.querySelector('.sw').style.background = v; r.querySelector('input[type=color]').value = v;
+    const t = r.querySelector('input[type=text]'); if (document.activeElement !== t) { t.value = v; t.removeAttribute('aria-invalid'); r.querySelector('.err').textContent = ''; } });
+}
+function checks() {
+  const c = cur.colors, b = cur.bands;
+  const L = [['Texto no fundo (cima)', INK, b[0], 4.5], ['Texto no fundo (meio)', INK, b[1], 4.5], ['Legenda no fundo (baixo)', INK, b[2], 4.5], ['Texto no cartão', INK, c.surface, 4.5],
+    ['Meta no cartão', c.muted, c.surface, 4.5], ['Creme no destaque', LIGHT, c.surfaceDark, 4.5], ['Creme no número', LIGHT, c.accent2, 4.5], ['Branco no vermelho', LIGHT, c.negative, 4.5],
+    ['Branco no azul', LIGHT, c.positive, 4.5], ['Texto no amarelo', INK, c.highlight, 4.5], ['Texto no marca-texto', INK, c.swipe, 4.5], ['Cartão se destaca do fundo', c.surface, b[1], 1.3], ['Destaque se destaca do fundo', c.surfaceDark, b[1], 3]];
+  document.getElementById('checks').innerHTML = L.map(([n, f, g, need]) => { const r = ratio(f, g), ok = r >= need; return `<tr><td>${n}</td><td class="r">${r.toFixed(2)}:1</td><td class="${ok ? 'ok' : 'no'}">${ok ? 'passa' : 'falha'}</td></tr>`; }).join('');
+}
+function out() { document.getElementById('out').textContent = JSON.stringify({ palette: cur.name, bands: cur.bands, colors: { ...cur.colors, accent: cur.colors.negative } }, null, 1); }
+let raf = 0; const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+function set(k, v, record = true) { v = v.toLowerCase(); if (get(k) === v) return; if (record) history.push(clone(cur)); put(k, v); cur.name = cur.name.replace(/ \(editado\)$/, '') + ' (editado)'; try { localStorage.setItem('palette', JSON.stringify(cur)); } catch (e) {} redraw(); }
+function choose(p) { history.push(clone(cur)); cur = clone(p); base = clone(p); try { localStorage.setItem('palette', JSON.stringify(cur)); } catch (e) {} marks(); redraw(); }
+function marks() { document.querySelectorAll('#presets button').forEach((x) => x.setAttribute('aria-pressed', String(cur.name.startsWith(x.textContent)))); }
+
+(async () => {
+  [theme, screens, presets] = await Promise.all([KIT.loadTheme('grainbook-warm', new URL('kit', location.href).href.replace(/\/$/, '')), fetch('screens.json').then((r) => r.json()), fetch('presets.json').then((r) => r.json())]);
+  let saved = null; try { saved = JSON.parse(localStorage.getItem('palette') || 'null'); } catch (e) {}
+  cur = saved && saved.bands ? saved : clone(presets[0]); base = clone(presets.find((p) => cur.name.startsWith(p.name)) || presets[0]);
+  document.getElementById('presets').innerHTML = presets.map((p, i) => `<button type="button" data-i="${i}">${p.name}</button>`).join('');
+  document.querySelectorAll('#presets button').forEach((x) => x.addEventListener('click', () => choose(presets[+x.dataset.i])));
+  document.getElementById('rows').innerHTML = ROWS.map(([k, l, d]) => `<div class="row" data-k="${k}"><div class="sw" aria-hidden="true"></div>
+    <label for="t-${k}">${l}<small>${d}</small></label><div class="ctl"><input type="color" id="c-${k}" aria-label="${l}: seletor"><input type="text" id="t-${k}" maxlength="7" spellcheck="false" aria-describedby="e-${k}"></div><div class="err" id="e-${k}"></div></div>`).join('');
+  document.querySelectorAll('.row').forEach((r) => {
+    const k = r.dataset.k, c = r.querySelector('input[type=color]'), t = r.querySelector('input[type=text]'), e = r.querySelector('.err');
+    let first = true;
+    c.addEventListener('input', () => { set(k, c.value, first); first = false; });
+    c.addEventListener('change', () => { first = true; });
+    const commit = () => { let v = t.value.trim(); if (!v.startsWith('#')) v = '#' + v;
+      if (HEX.test(v)) { t.removeAttribute('aria-invalid'); e.textContent = ''; set(k, v); } else { t.setAttribute('aria-invalid', 'true'); e.textContent = 'Use #rrggbb (6 dígitos).'; } };
+    t.addEventListener('blur', commit); t.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') commit(); });
+  });
+  document.getElementById('undo').addEventListener('click', () => { if (history.length) { cur = history.pop(); marks(); redraw(); } });
+  document.getElementById('reset').addEventListener('click', () => choose(base));
+  document.getElementById('copy').addEventListener('click', async () => { const s = document.getElementById('status');
+    try { await navigator.clipboard.writeText(document.getElementById('out').textContent); s.textContent = 'Copiado. Cole na conversa com o Claude.'; } catch (e) { s.textContent = 'Não deu pra copiar: selecione o texto acima e copie.'; } });
+  const box = document.getElementById('screens'); box.innerHTML = '';
+  for (const sc of screens) { const f = document.createElement('figure'); f.className = 'cell'; f.style.margin = 0;
+    f.innerHTML = `<div class="holder" role="img" aria-label="Tela ${LABEL[sc.id]}"></div><figcaption>${LABEL[sc.id]}</figcaption>`; box.appendChild(f);
+    mounted.push({ sc, holder: f.querySelector('.holder') }); }
+  await document.fonts.ready;
+  marks(); draw();
+  const ro = new ResizeObserver(() => mounted.forEach((m) => m.k && fit(m))); ro.observe(box);
+})().catch((e) => { document.getElementById('screens').innerHTML = `<p class="note">Não carregou: ${String(e.message || e).replace(/[<>&]/g, '')}</p>`; });
+}
+</script>
+</body>
+</html>

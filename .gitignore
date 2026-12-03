@@ -17,3 +17,4 @@ node_modules/
 .DS_Store
 kit/preview/out/
 projects/*/moodboard/snaps/
+projects/*/moodboard/live/seletor_de_cores.html

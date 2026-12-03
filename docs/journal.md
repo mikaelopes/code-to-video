@@ -470,3 +470,9 @@ board: the art's paints, each model on three real kit screens, the colours reall
 following the color-picker pattern, live contrast table and CSS). Four models (terracota, céu, quadro, coral) plus
 the kraft as reference; candidate themes are `kit/themes/mb-*.json`. Shades 100/200 for the page lost the cards
 (1.22–1.28:1), so pages use 200/300/400. All renders: audit 0 issues; kit gate 77 screens, 0 issues.
+
+Live picker: `projects/01-metapsi-bia/moodboard/live` runs the real kit with four screens and repaints them on every
+colour change (the page as three recolourable band masks + paper texture from `kit/paint/band_masks.py`, matching
+a real repaint). Presets = the mood board models; WCAG table live; "Copiar resultado" gives JSON that
+`tools/apply_palette.py` writes into the theme and repaints. Publishing it as an artifact was refused by the session's
+permission check, so `tools/bundle_live.py` builds one self-contained HTML (kit, fonts, masks inlined).
