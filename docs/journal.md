@@ -179,5 +179,17 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
   - Fix: the box at 94% and the text in bold.
   - Lesson: a passing contrast ratio is not the same as easy reading over texture.
 
+### Stage 5 (part 1): voice for scenes 1, 2, 5, 7, 9
+These scenes do not depend on the author's review.
+- `tools/voice.py` reads each scene's narration straight from `script.md`, so the voice cannot drift from the
+  approved text. It writes `audio/sNN.mp3` (kept out of git) and `audio/sNN.words.json` (word start and duration,
+  committed). Voice `pt-BR-AntonioNeural` at +8%, with the proxy passed explicitly as in session 1.
+- Durations: s01 8.3 s · s02 19.2 s · s05 18.8 s · s07 19.0 s · s09 32.1 s. The real pace is about 2.3 words/s, not
+  the 2.7 I estimated, so the whole video lands nearer 3:45 than 3:22. The new times go into script.md once all ten
+  scenes are voiced.
+- The hook's narration ends at 8.3 s, so the title card arrives around 8–9 s.
+- Numbers are read in full ("0,72" takes 2.3 s, "65%" takes 1.2 s). Pronunciation still needs a human ear:
+  preview.mp3 went to Mikael.
+
 ### Next step
-⏸ Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+⏸ Mikael listens to the preview (pace, pronunciation). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
