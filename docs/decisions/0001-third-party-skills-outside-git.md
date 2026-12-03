@@ -1,16 +1,16 @@
-# ADR 0001: skills de terceiros fora do git, com commit fixado
+# ADR 0001: third-party skills outside git, pinned by commit
 
-**Data:** 2026-12-03 · **Status:** aceita
+**Date:** 2026-12-03 · **Status:** accepted
 
-## Contexto
-O projeto usa três pacotes de skills (claude-drawing-skill, motion-graphics-skills, HyperFrames). O pedido era instalá-las em `.claude/skills/` sem copiar o código delas para dentro do meu código.
+## Context
+The project uses three skill packages (claude-drawing-skill, motion-graphics-skills, HyperFrames). The requirement was to install them in `.claude/skills/` without copying their code into this repo.
 
-## Decisão
-- `.claude/skills/` fica no `.gitignore`.
-- Versiono só a "receita": `skills-lock.json` (gerado pela CLI `skills`, com o commit de cada skill) e `tools/install_skills.sh`, que também fixa o commit da claude-drawing-skill (instalada por `git clone`, como o README dela pede).
-- Os scripts das cenas *importam* a biblioteca da skill a partir de `.claude/skills/claude-drawing/lib`; não há cópia de arquivo.
+## Decision
+- `.claude/skills/` is in `.gitignore`.
+- Only the "recipe" is versioned: `skills-lock.json` (written by the `skills` CLI, with each skill's commit) and `tools/install_skills.sh`, which also pins the claude-drawing-skill commit (installed with `git clone`, as its README says).
+- Scene scripts *import* the library from `.claude/skills/claude-drawing/lib`; no file is copied.
 
-## Consequências
-- O repositório mostra só o meu trabalho, e a autoria de cada parte fica clara.
-- Quem clonar precisa rodar `tools/install_skills.sh` antes de renderizar. Está no README.
-- Se um upstream sumir, o build quebra. Aceitável para um laboratório; o commit fixado deixa o resultado reproduzível enquanto o upstream existir.
+## Consequences
+- The repo only holds my work, and authorship of each part is clear.
+- Anyone cloning must run `tools/install_skills.sh` before rendering (stated in the README).
+- If an upstream disappears, the build breaks. Acceptable for a lab; pinned commits keep it reproducible while upstream exists.

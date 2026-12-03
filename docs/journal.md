@@ -1,34 +1,48 @@
-# Diário de aprendizagem
+# Learning journal
 
-Uma entrada por sessão: data, objetivo, o que funcionou, o que quebrou (com o erro e a solução) e o próximo passo.
+One entry per session: date, goal, what worked, what broke (with the error and the fix) and the next step.
 
 ---
 
-## 2026-12-03 · Sessão 1: setup do laboratório
+## 2026-12-03 · Session 1: lab setup and GrainBook look-dev
 
-**Objetivo:** montar a estrutura do repositório, instalar as skills (pintura e motion) e conferir toda a cadeia de ferramentas antes de pintar qualquer coisa.
+**Goal:** set up the repo, install the skills (painting and motion), check the whole toolchain, then paint the first look-dev of the character.
 
-**Ambiente:** container Linux na nuvem (sessão do Claude Code), 4 CPUs, 15 GB de RAM. Python 3.13 · numpy 2.5.3 · Pillow 13.0.0 · Node 22.23.5 · FFmpeg 6.1.1 · Chromium/Playwright pré-instalados.
+**Environment:** cloud Linux container (Claude Code session), 4 CPUs, 15 GB RAM. Python 3.13 · numpy 2.5.3 · Pillow 13.0.0 · Node 22.23.5 · FFmpeg 6.1.1 · Chromium/Playwright preinstalled.
 
-### O que funcionou
-- **claude-drawing-skill**: `git clone` em `.claude/skills/claude-drawing`, como o README pede. Dependências (numpy, Pillow) já estavam.
-- **motion-graphics-skills**: `npx skills add charlie947/motion-graphics-skills -a claude-code -y` instalou 15 skills em `.claude/skills/` e gerou `skills-lock.json` com o commit de cada uma.
-- **HyperFrames**: `npx skills add heygen-com/hyperframes` trouxe 9 skills (a principal é `hyperframes-cli`). A CLI 0.10.10 rodou, e o `doctor` achou Chrome, FFmpeg e FFprobe. Os itens opcionais que faltam (whisper-cpp, Kokoro, MusicGen, Docker) não são usados aqui.
-- **Plano B de export** testado: uma página com `window.seek(t)` capturada quadro a quadro pelo Playwright (30 PNGs) e codificada pelo ffmpeg em H.264. Funcionou de primeira.
-- **Skills fora do git**: decidi não versionar `.claude/skills/` e sim o `skills-lock.json` mais o `tools/install_skills.sh` (ver [ADR 0001](decisoes/0001-skills-fora-do-git.md)). `npx skills install --dry-run` confirmou que o lock restaura todas as skills no commit certo.
+### What worked
+- **claude-drawing-skill**: `git clone` into `.claude/skills/claude-drawing`, as its README says. Dependencies (numpy, Pillow) were already there.
+- **motion-graphics-skills**: `npx skills add charlie947/motion-graphics-skills -a claude-code -y` installed 15 skills into `.claude/skills/` and wrote `skills-lock.json` with each one's commit.
+- **HyperFrames**: `npx skills add heygen-com/hyperframes` brought 9 skills (the main one is `hyperframes-cli`). CLI 0.10.10 runs and `doctor` finds Chrome, FFmpeg and FFprobe. The optional items it lacks (whisper-cpp, Kokoro, MusicGen, Docker) are not used here.
+- **Plan-B export** tested: a page exposing `window.seek(t)`, captured frame by frame with Playwright (30 PNGs) and encoded to H.264 with ffmpeg. Worked first try.
+- **Skills outside git**: `.claude/skills/` is not versioned; `skills-lock.json` plus `tools/install_skills.sh` are ([ADR 0001](decisions/0001-third-party-skills-outside-git.md)). `npx skills install --dry-run` confirmed the lock restores every skill at the right commit.
+- **Repo on GitHub**: created as `mikaelopes/code-to-video`; the local commits were imported into the clone (history kept) and pushed. Docs and code switched to English ([ADR 0002](decisions/0002-language-policy.md)).
 
-### O que quebrou
-- **edge-tts não sai deste container.**
-  1. Primeira tentativa: `ClientConnectorDNSError: Cannot connect to host speech.platform.bing.com:443`. O aiohttp (usado pelo edge-tts) não lê `HTTPS_PROXY` sozinho, então tentou resolver o DNS direto.
-  2. Com `--proxy http://127.0.0.1:41971`: `403 Forbidden (agent proxy: no rule or network setting allows this host)`. A política de rede do ambiente não libera `speech.platform.bing.com`.
-  3. Mesmo liberando o host, o edge-tts fala com o serviço por **WebSocket**, e o proxy deste ambiente não suporta upgrade de WebSocket.
-  - **Aprendizado:** TTS "grátis e online" depende de rede. Em CI ou num container fechado, ele é o elo mais frágil do pipeline. A voz só entra na etapa 5; até lá preciso escolher entre gerar a narração na minha máquina e trazer só os `.json` de tempos para o repo, ou liberar a rede do ambiente.
-- **Licença:** o HyperFrames é Apache-2.0, não MIT como eu tinha anotado. Corrigido em `docs/creditos.md`.
+### What broke
+- **edge-tts cannot get out of this container.**
+  1. First try: `ClientConnectorDNSError: Cannot connect to host speech.platform.bing.com:443`. aiohttp (used by edge-tts) does not read `HTTPS_PROXY` by itself, so it tried direct DNS.
+  2. With `--proxy http://127.0.0.1:41971`: `403 Forbidden (agent proxy: no rule or network setting allows this host)`. The environment's network policy does not allow `speech.platform.bing.com`.
+  3. Even if the host were allowed, edge-tts talks to the service over **WebSocket**, and this environment's proxy does not support WebSocket upgrades.
+  - **Lesson:** "free online" TTS depends on the network. In CI or a locked-down container it is the most fragile link of the pipeline. Voice only comes in at step 5; options are generating narration locally and committing only the word-timing `.json`, or opening the environment's network.
+- **License:** HyperFrames is Apache-2.0, not MIT as first noted. Fixed in `docs/credits.md`.
 
-### Detalhes do artigo que já apareceram na leitura
-- O texto (p. 5) diz "LS (… Beta = 0.59)" sem o sinal; a Figura 1 e a Tabela 2 trazem −0,59. Fica −0,59 (registrado em `fatos.md`).
-- O PeNSE aparece como **15,55%** no artigo (p. 3), não 15,5%. Pela regra de "nunca arredondar", vai 15,55% na tela.
-- Na Tabela 2 (p. 7), as linhas do Modelo 2 repetem o rótulo "Depression Symptoms", mas o bloco é de saúde mental. Erro de diagramação do artigo; os valores batem com a Figura 3.
+### Paper details found while reading
+- The text (p. 5) says "LS (… Beta = 0.59)" without the sign; Figure 1 and Table 2 show −0.59. We use −0.59 (logged in `facts.md`).
+- PeNSE appears as **15.55%** in the paper (p. 3), not 15.5%. Under the "never round" rule, 15,55% goes on screen.
+- In Table 2 (p. 7), Model 2 rows repeat the label "Depression Symptoms" though the block is about mental health. A layout error in the paper; values match Figure 3.
 
-### Próximo passo
-Look-dev: pintar a Bia (pose "cansada", sentada na carteira) em GrainBook e BlueBook, 2 a 4 rodadas cada, e salvar v1/v2 para `docs/estilos.md`.
+### GrainBook look-dev (6 rounds)
+Brief: Bia (15, fictional) tired, seated at her desk, classroom, 1080×1920. Script: `projects/01-metapsi-bia/art/lookdev/grainbook_bia_tired.py`. The library's `child()` draws a small child (big head, A-line coat), so the teenager is built from the library's primitives (`fill`, `tube`, `limb`, `hair`, `crayon`).
+
+| Round | Problem seen | Fix |
+|---|---|---|
+| v1 → v2 | Flat lids with the iris looking forward read as *suspicious*, not tired; clown-red nose; straight legs read as *standing*; the tree spilled out of the window (`round_tree` has no clip); mottle looked like camouflage (a known item on the style's checklist) | Heavy lid that droops to the corners and covers ⅔ of the eye, iris only below it looking down, inner brow raised; nose in `skin_shade`; window painted first, then the wall as `rect − window`; less mottle |
+| v2 → v3 | Yellow "sunlight" scumble turned into glitchy sparks; knees as two floating balls (legs painted after the desk) | Removed the sun patch; legs painted *before* the desk so the book rack hides the thighs |
+| v3 → v4 | Light seams between sleeve and torso; upper wall streaks read as wood; shirt highlight read as a stain | Arms start under the sleeve; flatter wall; removed the highlight |
+| v4 → v5 | **Mikael's review:** chair, desk frame and jeans were the same blue and merged; legs still didn't look bent | Wooden chair, graphite desk frame, jeans the only blue; seat's front edge passes *behind* the knees |
+| v5 → v6 | Knees became "knee pads" with a dark band | Crossed ankles (a slumped, tired pose; the asymmetry sells "seated"), softer knee shadow |
+
+**Lesson:** the checklist catches texture problems, but reading the *pose* and the *emotion* needs a human eye. The two biggest fixes (expression in v2, colour separation in v5) came from asking "what does this read as?", not "does it match the checklist?".
+
+### Next step
+BlueBook look-dev with the same composition, then the style checkpoint.

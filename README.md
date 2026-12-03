@@ -1,20 +1,32 @@
-# Laboratório de vídeo com IA, feito em código
+# code-to-video
 
-> **EN (for recruiters):** A personal learning lab on AI-assisted video production where *every pixel and sound is code*: illustrations painted by Python scripts (numpy + Pillow), animation as HTML/JS rendered frame by frame, narration via TTS, with no image or video generators. Project 01 is a ~3-min vertical science explainer about a Brazilian psychology paper on life satisfaction, school affects and adolescent depression. The repo documents the process (decisions, failures, before/after), not only the final MP4.
+A personal learning lab on AI-assisted video production where **every pixel and every sound is code**: illustrations are painted by Python scripts (numpy + Pillow), animation is HTML/JS rendered frame by frame, and narration is TTS. No image or video generators.
 
-🚧 Em construção. O vídeo, os GIFs e o "o que aprendi" entram aqui ao final do projeto 01.
+The repo is meant to show the *process*, not only the final MP4: decisions, tools tried, what broke and why, style comparisons, before/after.
 
-## Como reproduzir
+🚧 Work in progress. The video, GIFs and "what I learned" land here when project 01 is done.
+
+## Projects
+
+| # | Project | Status |
+|---|---|---|
+| 01 | [METAPsi · Bia](projects/01-metapsi-bia/): a ~3-min vertical (9:16) science explainer, in Brazilian Portuguese, about Dias-Viana & Noronha (2022), *life satisfaction, affects at school and depressive symptoms among adolescents* | look-dev |
+
+## Reproduce
 
 ```bash
-tools/install_skills.sh     # instala as skills de terceiros nos commits fixados
+tools/install_skills.sh     # installs the third-party skills at pinned commits
 ```
 
-## Onde está cada coisa
+## Layout
 
-- `docs/diario.md`: diário de aprendizagem, uma entrada por sessão
-- `docs/decisoes/`: ADRs curtas
-- `docs/creditos.md`: bibliotecas, licenças e artigo
-- `projects/01-metapsi-bia/`: brief, roteiro, fatos (com página), arte, animação e áudio do primeiro vídeo
-- `tools/`: scripts reutilizáveis
-- `sources/`: PDF do artigo
+- `docs/journal.md`: learning journal, one entry per session
+- `docs/decisions/`: short ADRs
+- `docs/credits.md`: libraries, licenses and the cited paper
+- `projects/01-metapsi-bia/`: brief, script, facts (with page numbers), art, motion and audio for the first video
+- `tools/`: reusable scripts
+- `sources/`: the paper's PDF
+
+## Language policy
+
+Docs and code are in English. Anything that ends up on screen or in the voice-over stays in the video's language (Brazilian Portuguese). See [ADR 0002](docs/decisions/0002-language-policy.md).
