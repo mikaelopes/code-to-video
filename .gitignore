@@ -1,0 +1,17 @@
+# Skills de terceiros: instaladas por tools/install_skills.sh (commits fixados em skills-lock.json)
+.claude/skills/
+
+# Mídia pesada: vai para GitHub Releases
+*.mp4
+*.mov
+*.wav
+*.mp3
+projects/*/out/
+!projects/*/out/.gitkeep
+
+# Artefatos temporários
+.hyperframes/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
