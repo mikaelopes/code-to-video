@@ -218,5 +218,19 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
 - Not done: an automatic transcription check (Whisper) to score pronunciation. Installing it was refused in this
   session, so the ear decides.
 
+### Stage 5 (part 3): Whisper check, Kokoro dropped, other edge voices
+- Mikael: the phrased version sounded odd (the pauses between sentences were too short); the whole-scene request
+  sounded better. Kokoro is out: only edge-tts from here. The Kokoro code path stays in `tools/voice_ab.py` as a
+  record of the test.
+- `tools/voice_check.py` transcribes each audio with Whisper (`small`, CPU) and diffs the words against the script.
+  The audio is decoded by ffmpeg because faster-whisper's PyAV call fails with the installed `av`.
+- Whisper flags (WER, scenes 2 / 7):
+  - Kokoro misread "quinze anos", heard as "caesianos": my phoneme override made it worse.
+  - Edge "correlação" was heard as "com relação" in the whole scene 7 for Antonio, Francisca and Thalita, but not
+    in a short sentence. "uma correlação" was heard right in both voices tested. That is a script change, so it
+    goes to Mikael.
+  - Other edge voices for pt-BR: Francisca, Thalita (multilingual), and the multilingual Andrew and Brian, which read
+    the text in Portuguese. Andrew and Brian had 0% WER on both scenes.
+
 ### Next step
 ⏸ Mikael picks a voice from the A/B (scenes 2 and 7). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
