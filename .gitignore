@@ -6,7 +6,7 @@
 *.mov
 *.wav
 *.mp3
-projects/*/out/
+projects/*/out/*
 !projects/*/out/.gitkeep
 
 # Artefatos temporários
