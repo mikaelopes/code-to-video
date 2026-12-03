@@ -1,0 +1,39 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "face": {
+    "box": [
+      474,
+      889,
+      132,
+      106
+    ],
+    "src": {
+      "tired": "face_tired.png",
+      "smile": "face_smile.png",
+      "blink-tired": "face_blink-tired.png",
+      "blink-smile": "face_blink-smile.png"
+    }
+  },
+  "base_low": "base_low.jpg",
+  "base_bright": "base_bright.jpg",
+  "pen": {
+    "src": "pen.png",
+    "box": [
+      624,
+      1159,
+      102,
+      166
+    ],
+    "pivot": [
+      652,
+      1280
+    ],
+    "tip": [
+      630,
+      1320
+    ]
+  }
+}
