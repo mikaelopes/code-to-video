@@ -50,7 +50,7 @@ window.SCREENS = () => {
           at: off + 0.2, per: 0.12, body: theme, bodySize: 46, bodyAt: w('escola') - 0.3 },
         { type: 'card', box: [X, 0, 620], body: 'Estudo brasileiro com 428 adolescentes\nPaidéia (2022)',   // A1
           bodySize: 38, bodyWeight: 700, tilt: 0, at: w('428') - 0.3 } ] },
-      { type: 'stamp', text: 'caso ilustrativo', box: [700, 1080], size: 40, at: w('sintomas'), fixed: true },
+      { type: 'stamp', text: 'caso ilustrativo', box: [700, 1080], size: 40, color: 'surfaceDark', at: w('sintomas'), fixed: true },   // off the cream wall
       ...caps(1250, ['428']),
     ] });
   }
@@ -78,7 +78,7 @@ window.SCREENS = () => {
       { type: 'counter', value: '428', label: 'estudantes', box: [X, 490, WIDE], at: 0.1, dur: 1.3 },        // A1
       { type: 'card', box: [X, 880, WIDE], title: '12 a 19 anos', titleSize: 60, tilt: 0, at: w('12') - 0.2,   // A2
         body: 'escola pública estadual · Fortaleza (CE)', bodySize: 46, bodyAt: w('escola') - 0.2 },            // A5
-      { type: 'chip', text: 'entre as 5 melhores do Ceará', box: [X, 1130], color: 'highlight', size: 46,       // A10
+      { type: 'chip', text: 'entre as 5 melhores do Ceará', box: [X, 1130], color: 'surfaceDark', size: 46,       // A10
         at: w('cinco') - 0.2 },
       ...caps(),
       { type: 'source', top: true, text: SRC, at: 0.4 },
@@ -109,9 +109,9 @@ window.SCREENS = () => {
       { type: 'scale', box: [X, 500, WIDE], ends: ['nunca', 'sempre'], at: w('escala') - 0.2, out: scaleOut,   // I7
         items: [{ text: 'cansada', mark: 5, at: w('cansada') }, { text: 'tensa', mark: 5, at: w('tensa') },
                 { text: 'irritada', mark: 5, at: w('irritada') }] },
-      { type: 'chip', text: 'os pais', box: [X, 500], color: 'accent2', size: 40, at: w('pais') - 0.2, out: bubbleOut },
+      { type: 'chip', text: 'os pais', box: [X, 500], color: 'highlight', size: 40, at: w('pais') - 0.2, out: bubbleOut },
       { type: 'bubble', text: 'é coisa da idade', box: [X, 580, 520], at: w('coisa'), tail: 'left', out: bubbleOut },
-      { type: 'chip', text: 'na escola', box: [560, 700], color: 'accent2', size: 40, at: w('na', 1) - 0.2, out: bubbleOut },
+      { type: 'chip', text: 'na escola', box: [560, 700], color: 'highlight', size: 40, at: w('na', 1) - 0.2, out: bubbleOut },
       { type: 'bubble', text: 'pode ser algo de casa', box: [380, 800, 540], at: w('algo'), tail: 'right', out: bubbleOut },
       { type: 'chip', text: 'várias origens', box: [X, 510], color: 'highlight', size: 46, at: w('origens') - 0.5 },   // E1
       { type: 'chips', box: [X, 620, 640], color: 'surface', size: 50, items: [                                   // E1   (clear of the window)

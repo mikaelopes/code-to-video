@@ -14,7 +14,7 @@ text inks are recomputed each frame, so contrast holds during the change.
 
 | token | low | bright | what it is for |
 |---|---|---|---|
-| bg | #f1e2c6 | #f4aa72 | page (painted bands: #f4bc84 / #f4aa72 / #e8955c at y 480 and 1300, no glow) |
+| bg | #f1e2c6 | #daae8c | page (painted bands: #debc9a / #daae8c / #cc9a78 at y 480 and 1300, no glow; kraft, not salmon) |
 | swipe | = highlight | #fff6e0 | the painted swipe behind a marked title word (cream on the orange page) |
 | surface | #fbf0d6 | #fff6e0 | cards and chips for reading text |
 | surfaceDark | #1f4f63 | same | the one statement card per screen (cream text): conclusions, CVV, the paper |

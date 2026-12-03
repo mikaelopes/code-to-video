@@ -456,3 +456,8 @@ calls: captions stay plain text (no plate), as he asked.
 
 Follow-up (Mikael): the yellow swipe on the salmon page clashed and the page felt too saturated. The bands moved 20%
 toward cream (#f4bc84 / #f4aa72 / #e8955c) and title swipes got their own token, `swipe`, cream in bright.
+
+Second follow-up: still too saturated. The bands kept their lightness and lost 40% of their saturation (HLS):
+#debc9a / #daae8c / #cc9a78, a kraft paper. New audit check `figure`: a painted card or chip must stand off its
+surroundings (it caught the green chips on the green blackboard, the cream stamp on the cream wall and a yellow chip
+on the salmon page); strict on the video's screens, a warning on the kit's low-mood mocks.

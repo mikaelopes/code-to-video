@@ -584,7 +584,7 @@
   C.stamp = (p, ctx) => {
     const e = el('div', 'k-layer k-chip k-hand'); box(e, p.box);
     paint(e, p.mask || 'card', col(ctx, p.color || 'surface'));
-    const s = el('span', '', e, { color: stxt(ctx, p.ink || 'accent'), fontSize: (p.size || 46) + 'px' });
+    const s = el('span', '', e, { color: p.ink ? stxt(ctx, p.ink) : (p.color && p.color !== 'surface' ? inkOn(ctx, p.color) : stxt(ctx, 'accent')), fontSize: (p.size || 46) + 'px' });   // a coloured stamp takes its fill's ink
     s.textContent = p.text;
     e.style.border = 'none';
     e.dataset.tilt = p.tilt ?? -5;

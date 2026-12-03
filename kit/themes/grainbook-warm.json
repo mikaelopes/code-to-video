@@ -85,7 +85,7 @@
     },
     "bright": {
       "colors": {
-        "bg": "#f4aa72",
+        "bg": "#daae8c",
         "surface": "#fff6e0",
         "muted": "#6b3a20",
         "accent": "#d8331a",
@@ -100,9 +100,9 @@
       "paint": {
         "paper": "paper",
         "bands": [
-          "#f4bc84",
-          "#f4aa72",
-          "#e8955c"
+          "#debc9a",
+          "#daae8c",
+          "#cc9a78"
         ],
         "band_ys": [
           480,
