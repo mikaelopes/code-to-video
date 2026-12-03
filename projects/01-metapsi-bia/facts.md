@@ -14,11 +14,11 @@ Single source: Dias-Viana, J. L., & Noronha, A. P. P. (2022). *Paidéia, 32*, e3
 | A4 | 55.3% girls (n = 240) | 55,3% meninas | "mostly female (n = 240; 55.30%)" | 3 |
 | A5 | State public school, Fortaleza (CE) | escola pública estadual · Fortaleza (CE) | "state public school … municipality of Fortaleza" | 3 |
 | A6 | Collected in October 2018 | coleta: out/2018 | "Data collection was carried out in October 2018" | 4 |
-| A7 | Group administration, ~40 min, by one psychologist | aplicação coletiva · ~40 min | "applied collectively … single researcher, who is a psychologist … average time … 40 minutes" | 4 |
+| A7 | Group administration, ~40 min, by one psychologist | aplicação coletiva por um psicólogo · ~40 min | "applied collectively … single researcher, who is a psychologist … average time … 40 minutes" | 4 |
 | A8 | Cross-sectional design | desenho transversal | "cross-sectional design" | 3 |
 | A9 | Convenience sample | amostra de conveniência | "The sample was selected for convenience" | 4, 8 |
 
-> **Pending:** the paper says "a single researcher, who is a psychologist", with no gender. The brief says "psicóloga". Until confirmed, on screen use a gender-neutral form or leave the evaluator out.
+> **Decided (Mikael, 2026-12-03):** the paper says "a single researcher, who is a psychologist", with no gender; the first brief said "psicóloga". On screen: "um psicólogo, aplicação coletiva" (generic masculine, as in the paper's neutral "a psychologist").
 
 ## Instruments
 

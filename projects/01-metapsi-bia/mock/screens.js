@@ -29,7 +29,7 @@ window.SCREENS = (theme) => {
       { type: 'chip', text: 'quem participou', box: [X, 400], at: 0.1 },
       { type: 'counter', value: '428', label: 'adolescentes', box: [X, 540, WIDE], at: 0.3, dur: 1.4 },          // A1
       { type: 'card', box: [X, 980, WIDE], title: '12 a 19 anos', body: 'escola pública estadual · Fortaleza (CE)',   // A2, A5
-        meta: 'coleta: out/2018 · aplicação coletiva', at: 1.6 },                                                     // A6, A7
+        meta: 'coleta: out/2018 · aplicação coletiva por um psicólogo', at: 1.6 },                                                     // A6, A7
       { type: 'source', text: SRC, at: 2 },
     ] },
 
