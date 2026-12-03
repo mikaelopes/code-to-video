@@ -311,6 +311,8 @@
     if (p.ink) e.style.color = col(ctx, p.ink);
     const tilt = p.tilt ?? ctx.theme.shape.cardTilt; if (tilt) e.dataset.tilt = tilt;
     const inn = el('div', 'k-card-in', e);
+    // text ink follows the card's own fill (a teal or vermilion card gets light text), like chips do
+    if (p.ink || (p.color && p.color !== 'surface')) inn.style.color = p.ink ? col(ctx, p.ink) : inkOn(ctx, p.color);
     if (p.n != null) inn.style.paddingLeft = '84px';                 // keep text clear of the number badge
     if (p.n != null) { const n = el('div', 'k-num', e); paint(n, 'dot', col(ctx, p.nColor || 'accent')); el('span', '', n, { color: inkOn(ctx, p.nColor || 'accent') }).textContent = p.n; }
     if (p.title) { const h = el('h3', '', inn); h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
