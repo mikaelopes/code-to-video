@@ -1,4 +1,4 @@
-# Script and shot list: video 01 "É só fase?"
+# Script and shot list: video 01 "É só uma fase?"
 
 9:16, 1080 × 1920, 30 fps animated on twos. Voice: edge-tts `pt-BR-AntonioNeural` at +8%, with a soft bed and discreet
 effects (MOTION.md §3). Narration and on-screen text are in pt-BR. Every on-screen number has a fact ID from
@@ -20,7 +20,7 @@ end (scene 9 is "what helps").
 |---|---|---|---|
 | 1a | Low page. "Boas notas." · "Zero faltas." · "E mesmo assim…" come in word by word, on the voice | `title` (word by word, on twos) | — |
 | 1b | Hard cut: "não aguento mais" in Caveat, vermilion, held | `text` hand, cut in | — |
-| 1c | **Title card**: "É só fase?" + theme line "Como o aluno se sente na escola e os sintomas de depressão na adolescência" (the cover's words) | `card` titleSize 112 | — |
+| 1c | **Title card**: "É só uma fase?" + theme line "Como o aluno se sente na escola e os sintomas de depressão na adolescência" ("depressão na adolescência" kept on one line), then a lighter box "Estudo brasileiro com 428 adolescentes / Paidéia (2022)", as on the cover | `card` + see-through `card` (`alpha`) | A1 |
 
 Changes:
 - Mikael's original asked for a dark background. The page uses the low mood instead, because MOTION.md has no dark

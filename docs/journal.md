@@ -161,5 +161,15 @@ He also asked for a subtle smile when the mood turns bright, and for Bia to move
   "adequate" (p. 4) is about the EBESE's internal consistency; the fit indices are reported without any qualifier.
   The wording is now one of the author's questions. Lesson: quote the sentence, not a word you remember from it.
 
+- Cover, round 2 (Mikael):
+  - the title is now "É só uma fase?";
+  - "depressão na adolescência" stays on one line (non-breaking spaces);
+  - the source moved to its own lighter box under the title card.
+- Before/after: the first try put that box over Bia's face and the audit passed it. The audit did not know where a
+  character's face is. Now:
+  - the rig marks the face as a guard zone;
+  - the audit fails any text or shape over it;
+  - `bad-face` is a known-bad fixture, so the check itself stays tested.
+
 ### Next step
 ⏸ Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.

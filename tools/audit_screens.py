@@ -6,7 +6,7 @@ Reads what `node tools/snap.mjs ... --audit` writes per screen (<id>.audit.json,
              Needs >= 4.5, or >= 3.0 for large text (>= 48 px, or >= 40 px bold, in the 1080-wide frame).
   collision  a text run touching any design element (painted shape, image, diagram stroke, chart axis,
              number badge) or any other text run. Only its own container (card) or highlight (swipe)
-             may sit under it.
+             may sit under it. A character's face (the rig's guard zone) takes no text and no shape at all.
   size       text >= 30 px in the 1080 x 1920 frame (about 11 px on a phone held upright).
   safe       text inside the reel safe zone: y 360..1420, x 40..960.
 
@@ -81,6 +81,12 @@ def check(json_path, png_path, full_path):
             mine = s.get('owner') in t.get('anc', []) and s['kind'] not in ('stroke', 'axis')
             if not mine and overlap(ti, s):
                 issues.append(('collision', f"{tag} (layer {t['layer']} {t['type']}) × {s['kind']} of layer {s['layer']} {s['type']}"))
+    # no shape (card, chip, stroke) may cover a character's face either: guards are no-go zones for everything
+    guards = [g for g in geo['solids'] if g['kind'] == 'guard']
+    for g in guards:
+        for s in geo['solids']:
+            if s['kind'] != 'guard' and s['layer'] != g['layer'] and overlap(s, g):
+                issues.append(('collision', f"{s['kind']} of layer {s['layer']} {s['type']} covers the character's face (layer {g['layer']})"))
     texts = [ink(t) for t in geo['texts']]
     for i, a in enumerate(texts):
         for b in texts[i + 1:]:

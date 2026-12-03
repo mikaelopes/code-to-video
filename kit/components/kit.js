@@ -180,6 +180,9 @@
     const [fx, fy, fw, fh] = R.face.box;
     const faces = {};
     for (const [k, f] of Object.entries(R.face.src)) faces[k] = img(f, cam, { left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px', opacity: 0 });
+    // the face is a no-text zone: an invisible guard the audit treats as a solid (text over her face is flagged)
+    const hy0 = fy - 60, hy1 = fy + fh + 30;   // forehead and hair fringe above the face crop, chin below
+    el('div', 'k-guard', cam, { position: 'absolute', left: (fx - 30) + 'px', top: hy0 + 'px', width: (fw + 60) + 'px', height: (hy1 - hy0) + 'px' });
     const [px, py, pw, ph] = R.pen.box, [gx, gy] = R.pen.pivot;
     const pen = img(R.pen.src, cam, { left: px + 'px', top: py + 'px', width: pw + 'px', height: ph + 'px',
       transformOrigin: `${gx - px}px ${gy - py}px` });
@@ -302,14 +305,14 @@
   /** painted card. props: box [x,y,w,h?], title, body, meta, n (number badge), at, color, ink, kind */
   C.card = (p, ctx) => {
     const e = el('div', 'k-layer k-card'); box(e, p.box);
-    paint(e, 'card', col(ctx, p.color || 'surface'));
+    paint(e, 'card', col(ctx, p.color || 'surface'), p.alpha != null ? { opacity: p.alpha } : null);   // alpha: see-through card (the audit checks the real pixels)
     if (p.ink) e.style.color = col(ctx, p.ink);
     const tilt = p.tilt ?? ctx.theme.shape.cardTilt; if (tilt) e.dataset.tilt = tilt;
     const inn = el('div', 'k-card-in', e);
     if (p.n != null) inn.style.paddingLeft = '84px';                 // keep text clear of the number badge
     if (p.n != null) { const n = el('div', 'k-num', e); paint(n, 'dot', col(ctx, p.nColor || 'accent')); el('span', '', n, { color: inkOn(ctx, p.nColor || 'accent') }).textContent = p.n; }
     if (p.title) { const h = el('h3', '', inn); h.textContent = p.title; if (p.titleSize) h.style.fontSize = p.titleSize + 'px'; }
-    if (p.body) el('p', '', inn).textContent = p.body;
+    if (p.body) { const q = el('p', '', inn); q.textContent = p.body; if (p.bodySize) q.style.fontSize = p.bodySize + 'px'; }
     if (p.meta) el('div', 'k-meta', inn).textContent = p.meta;
     return { el: e, update(t) { enter(e, prog(t, p.at || 0, 0.5), p.kind || 'up', ctx); } };
   };
@@ -697,6 +700,10 @@
     frame.querySelectorAll('.k-axis').forEach((e) => {
       if (opacity(e) < 0.3) return;
       solids.push({ ...rel(e.getBoundingClientRect()), layer: layerOf(e), type: typeOf(e), kind: 'axis' });
+    });
+    frame.querySelectorAll('.k-guard').forEach((e) => {   // no-text zones (a character's face)
+      if (opacity(e) < 0.3) return;
+      solids.push({ ...rel(e.getBoundingClientRect()), layer: layerOf(e), type: typeOf(e), kind: 'guard' });
     });
     frame.querySelectorAll('.k-paint, .k-layer[style*="url("]').forEach((e) => {
       const L = layerOf(e), T = typeOf(e);
