@@ -600,7 +600,8 @@
   };
 
   /** burned caption, 1-2 lines, active word highlighted. props: words [{w, t}] or text + at + wps;
-   *  y (top), keywords [] get the accent colour; style 'plain'|'card' */
+   *  y (top), keywords [] get the accent colour; style 'plain'|'card'|'subtle'; still: no word highlight, the line
+   *  cuts in at its first word and out at `until` (the next line's cut), so the screen is never left without text */
   C.caption = (p, ctx) => {
     const e = el('div', 'k-caption');
     if (p.bottom != null || p.y == null) e.style.bottom = 1920 - (p.bottom ?? K.reel.caption.bottom) + 'px'; else e.style.top = p.y + 'px';
@@ -616,6 +617,10 @@
     if (!list) { const wps = p.wps || 2.6; list = p.text.split(/\s+/).map((w, i) => ({ w, t: (p.at || 0) + i / wps })); }
     const keys = (p.keywords || []).map(clean);
     const spans = list.map((o) => { const s = el('span', 'k-word', e); el('span', 'k-txt', s).textContent = o.w; s.dataset.key = keys.includes(clean(o.w)) ? 1 : ''; return s; });
+    if (p.still) {   // a still line: every word lit, no lift; shown from its first word until the next line takes over
+      spans.forEach((s) => { if (s.dataset.key) s.style.color = onCard ? stxt(ctx, 'accent') : txt(ctx, 'accent'); });
+      return { el: e, update(t) { e.style.opacity = t >= list[0].t - 0.12 && (p.until == null || t < p.until) ? 1 : 0; } };
+    }
     return { el: e, update(t) {
       e.style.opacity = clamp(prog(t, list[0].t - 0.1, 0.15));
       spans.forEach((s, i) => {

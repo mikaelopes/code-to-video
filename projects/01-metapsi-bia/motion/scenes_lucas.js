@@ -26,8 +26,9 @@ window.SCREENS = () => {
       return hit.t;
     };
     // subtle captions (text only) on the line just above the post's description; none in a _nocap cut
-    const caps = (y, keywords = []) => (CAPTIONS ? s.captions.map((c) => ({ type: 'caption', style: 'subtle', keywords,
-      words: c.words, ...(c.out != null ? { out: c.out } : {}) })) : []);
+    // still lines (no word highlight): each one cuts straight to the next, and the last stays to the end of the shot
+    const caps = (y, keywords = []) => (CAPTIONS ? s.captions.map((c, j, all) => ({ type: 'caption', style: 'subtle', still: true, keywords,
+      words: c.words, ...(all[j + 1] ? { until: all[j + 1].words[0].t - 0.12 } : {}) })) : []);
     return { w, caps, duration: s.duration };
   };
   const bia = (extra = {}) => ({ type: 'rig', src: RIG, push: [1.15, 1.2], origin: [540, 0], expr: [[0, 'tired']], ...extra });
