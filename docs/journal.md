@@ -378,3 +378,7 @@ Mikael asked for better pauses and pronunciation, and to try Kokoro, using phone
 
 ### Next step
 ⏸ Mikael and Prof. Lucas review script v4 (3:45). Then: stage 6 production art (icons, rulers, the feeling-word lists, rig inset, sound). Prof. Lucas answers the review doc. Meanwhile stage 5 (voice) can start on the scenes that do not depend on it.
+
+## 90-second cut voiced with the author's cloned voice
+- `script_90s.md`: v4 cut to 190 words with the short-form skills. The two rulers are cut; the suggestions move to a closing card and the caption.
+- ElevenLabs voice "Lucas" (cloned) works through the API on the current plan with `eleven_v3`. 1:30.4 in one call; Whisper finds no content-word errors.
