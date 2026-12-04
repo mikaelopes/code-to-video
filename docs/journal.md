@@ -681,3 +681,13 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
 
 Mikael paused the pipeline at the pilot's final gate: the agent rounds cost too many tokens. Removed the orchestrator
 skill, the ten agents, stage data, tickets, checks and the pilot project; video 01 stays. See ADR 0007.
+
+## Faster render (2026-12-04)
+
+Video 01's full cut (157.5 s, 2363 drawn frames) went from about 9 min to about 3 min on this 4-core container:
+- **Frame grab:** JPEG q95 through CDP `Page.captureScreenshot` with `optimizeForSpeed`, instead of PNG locator
+  screenshots: 17.2 s → 6.4 s for a 91-frame shot; SSIM 0.993 against the PNG path.
+- **Shots in parallel:** `render_cut.sh` runs JOBS browsers at once (default nproc-1); each writes a near-lossless,
+  silent part (`render.mjs --part`, veryfast crf 10), so the cut is encoded once.
+- **Final encode:** `-preset faster` instead of `medium`: 90 s → 58 s, a smaller file, SSIM 0.99 between the two.
+- Side-by-side frame against the old cut: no visible difference. `SEC_PER_FRAME` is now 0.075 s (wall clock).
