@@ -1,6 +1,6 @@
 # Glossary
 
-The words agents and people use for this lab's videos. Each entry gives the English term used in code and docs, then
+The words used for this lab's videos. Each entry gives the English term used in code and docs, then
 the pt-BR word Mikael uses in chat. There are no implementation details here: values live in MOTION.md, the kit and
 each brief.
 
@@ -64,42 +64,6 @@ commit) and a literal quote. Every number on screen or in the voice has a fact I
 
 **Source**:
 What a video explains: a paper, or for a process video, this repository.
-
-## The flow
-
-**Stage** (*etapa*):
-One of the nine steps from topic to final mp4 (`docs/pipeline/spec.md`).
-
-**Ticket** (*tarefa*):
-A stage's unit of work in `projects/NN-slug/pipeline/`, with its blockers, acceptance criteria, status and review log.
-
-**Blocked by**:
-The tickets that must be done before a ticket can start.
-
-**Frontier**:
-Every ticket that is ready now (all its blockers done). The orchestrator starts all of them.
-
-**Gate** (*ponto de parada*, ⏸):
-A stop where Mikael decides on something he can see or hear. There are five: script, character, voice, screens +
-colour, final.
-
-**Creator**:
-An agent that makes a stage's delivery.
-
-**Reviewer**:
-An agent that judges a delivery. Reviews have two axes:
-- **Standards**: does it follow MOTION.md, the brand and this glossary?
-- **Fidelity**: does it match the brief, the facts and the approved script?
-
-**Check**:
-A script that tests a stage's mechanical criteria and prints PASS or FAIL. A check, not an agent, owns anything a
-machine can decide.
-
-**Round**:
-One review of a delivery. Two failed rounds in a row stop the flow for Mikael.
-
-**Retro**:
-The look back after a video: what should become a check, and what should become a rule.
 
 ## Flagged ambiguities
 

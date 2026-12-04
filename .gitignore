@@ -1,7 +1,5 @@
 # Third-party skills: installed by tools/install_skills.sh (commits pinned in skills-lock.json)
 .claude/skills/*
-# Our own skills are versioned
-!.claude/skills/make-video/
 
 # Heavy media: goes to GitHub Releases
 *.mp4

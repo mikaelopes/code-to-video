@@ -676,3 +676,8 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
   - Round 2: the scene director moved five anchors; re-render 3m14s, 56.97 s; check and reviewer PASS. Notes: a
     0.15 s caption gap at the s02/s03a cut and a lone "166" at 30-32 s.
   - The pilot is at ⏸ final.
+
+## Agent pipeline dropped (2026-12-04)
+
+Mikael paused the pipeline at the pilot's final gate: the agent rounds cost too many tokens. Removed the orchestrator
+skill, the ten agents, stage data, tickets, checks and the pilot project; video 01 stays. See ADR 0007.

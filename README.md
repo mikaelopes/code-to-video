@@ -10,7 +10,7 @@ The repo is meant to show the *process*, not only the final MP4: decisions, tool
 
 | # | Project | Status |
 |---|---|---|
-| 01 | [METAPsi · Bia](projects/01-metapsi-bia/): a ~3-min vertical (9:16) science explainer, in Brazilian Portuguese, about Dias-Viana & Noronha (2022), *life satisfaction, affects at school and depressive symptoms among adolescents* | final cut rendered (1.2x, captioned, chalk palette) · pipeline with agents in design |
+| 01 | [METAPsi · Bia](projects/01-metapsi-bia/): a ~3-min vertical (9:16) science explainer, in Brazilian Portuguese, about Dias-Viana & Noronha (2022), *life satisfaction, affects at school and depressive symptoms among adolescents* | final cut rendered (1.2x, captioned, chalk palette) |
 
 ## Reusable screen kit
 
@@ -32,9 +32,7 @@ tools/check_kit.sh          # renders every mock screen in every theme and runs 
 
 ## Layout
 
-- `GLOSSARY.md`: the words agents and people use for the videos
-- `docs/pipeline/`: the agent pipeline's spec and build tickets
-- `pipeline/`: the nine stages and the project templates (`tools/new_project.py` scaffolds a video)
+- `GLOSSARY.md`: the words used for the videos
 - `docs/journal.md`: learning journal, one entry per session
 - `docs/decisions/`: short ADRs
 - `docs/credits.md`: libraries, fonts, licenses and the cited paper

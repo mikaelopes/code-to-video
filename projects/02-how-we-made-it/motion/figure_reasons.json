@@ -1,1 +1,0 @@
-{"s05a-the-check": "Not a colour clash: at the 0.65 snapshot the \"0\" has just landed and its swipe is laid out but not painted yet (it comes in 0.1 s after the last word), so the audit compares bare page with bare page. Once painted, the yellow swipe stands clearly off the sage page (Δ 123 at the end moment, which passes)."}

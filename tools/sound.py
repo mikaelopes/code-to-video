@@ -178,7 +178,7 @@ def main():
     ap.add_argument('--duck-db', type=float, default=-6.0, help='extra bed reduction under the voice')
     ap.add_argument('--no-sfx', action='store_true'); ap.add_argument('--no-bed', action='store_true')
     ap.add_argument('--stems', help='also write voice.wav, bed.wav and sfx.wav (mono, at their level in the mix, before\n'
-                    'loudnorm) into this folder, for tools/stage_check.py sound')
+                    'loudnorm) into this folder')
     a = ap.parse_args()
     E = json.load(open(a.events)); words = json.load(open(a.words))
     dur = E['duration']; n = int(dur * SR)

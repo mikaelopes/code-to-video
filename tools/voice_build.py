@@ -1,6 +1,6 @@
 """Stage 4 (voice): narrate every scene of the script, hear it back with Whisper, and join the scenes into one track.
 
-    python3 tools/voice_build.py projects/02-how-we-made-it [--voice ...] [--rate +8%] [--gap 0.6] [--speed 1.2]
+    python3 tools/voice_build.py projects/<project> [--voice ...] [--rate +8%] [--gap 0.6] [--speed 1.2]
 
 For each scene of script.md:
 - Azure synthesis (tools/voice_azure.py: the 'say', 'azure_sub' and 'azure_ipa' rewrites, and min_gap pauses);
@@ -14,7 +14,7 @@ Writes, in the project:
 - audio/voice/NNF.mp3, full.wav (and full_<speed>.wav): media, kept out of git;
 - voice/words.json: Whisper words of the final track, [[word, start, end]];
 - voice/manifest.json: the script's sha1, voice, rate, gap, speed, length, and per scene the duration, the Whisper
-  differences and the measured pause after each mark. stage_check.py voice reads it;
+  differences and the measured pause after each mark. 
 - voice/whisper_report.md: the same, for Mikael at the voice gate.
 It logs the length in the stage 4 ticket's review log.
 
@@ -23,7 +23,7 @@ spelling, not the voice's mistake, are accepted in pronunciation.json under 'hea
 {"cotovelos": ["cutovê-los"]} means hearing "cutovê-los" where the script says "cotovelos" is not an error. Needs faster-whisper
 and the Azure key on the network proxy (see voice_azure.py).
 """
-import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys
+import argparse, hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -142,12 +142,6 @@ def main():
                 'track': str(track.relative_to(P)), 'words': 'voice/words.json', 'length_s': length, 'scenes': scenes}
     json.dump(manifest, open(V / 'manifest.json', 'w'), ensure_ascii=False, indent=1)
     write_report(V / 'whisper_report.md', manifest, lex)
-    sys.path.insert(0, str(ROOT / 'tools'))
-    from pipeline_state import Board
-    b = Board(P)
-    b._log(4, 'Review log', f'- {datetime.date.today()} · voice built · length {length} s · {a.voice} {a.rate}'
-           + (f' x{a.speed}' if a.speed else '') + ' · voice/whisper_report.md')
-    b.save()
     print(f'{track.relative_to(P)}: {length} s')
 
 
