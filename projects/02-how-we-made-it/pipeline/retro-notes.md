@@ -7,3 +7,11 @@
 - Custom agents in .claude/agents/ were not registered as subagent types in a session that created them; the
   orchestrator dispatched general-purpose agents pointed at the agent file. Check after a restart.
 - Length estimate runs long: check_script said about 65 s for round 3; the Azure Thalita preview (rate +8%, 0.4 s between scenes) is 57.3 s. Calibrate words/2.3 + pauses against real previews.
+- Script gate, first visit: Mikael asked for "o autor" in place of his name. The swap made scene 2 ambiguous ("o autor"
+  over Prof. Lucas's credit, and facts.md calls him "the author" in T7 and V7). Only the fidelity reviewer caught it. Rule
+  to consider: a person named only by role is anchored on first use ("o autor deste vídeo").
+- Round 5 re-ran only the reviewer that failed, because the fix only removed words. Decide whether the skill allows that
+  and say so.
+- Gate answer "B" (approve with the reviewers' optional edits): the orchestrator applied four wording edits, re-ran both
+  checks and approved without another review round. Decide whether that is allowed for wording-only edits, and say so
+  in the skill.

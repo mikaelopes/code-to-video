@@ -569,3 +569,22 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
   - the rebuilt picker loads with no errors;
   - 18 tests pass.
 
+
+## Pipeline, ticket 03: facts and script, through the pilot's script gate
+
+- **Agents:** `researcher`, `scriptwriter`, `fidelity-reviewer`, `hook-reviewer` and `tone-reviewer` in
+  `.claude/agents/`. Reviewers run on Sonnet and are read-only.
+- **Checks:** `check_facts` (each quote found word for word at its journal heading, commit or file) and `check_script`
+  (each number cited with its fact in the scene, length under the brief's ceiling). Each is tested with bad fixtures.
+- **Pilot stage 1:** 78 facts. Round 1 failed fidelity (invented quotes, rounded or unsourced claims); round 2 passed.
+- **Pilot stage 2:** five rounds.
+  - Rounds 1–2: the hook reviewer failed the script twice, so it went to Mikael.
+  - Round 3: applied the hook rewrites; all three reviewers passed.
+  - At the gate, Mikael asked that the narration call him "o autor". The name now appears only in the credit line, as
+    a brief rule.
+  - Round 4: fidelity failed (scene 2's "o autor" read as Prof. Lucas).
+  - Round 5: dropped the person from scene 2 and passed.
+  - Mikael approved with four wording edits from the reviewers.
+- **Audio preview:** Azure Thalita at +8%, 58.2 s, kept out of git. The length check estimated about 67 s, so the
+  estimator runs long.
+- **Frontier:** stage 3 (character, reusing Bia) and stage 4 (voice).

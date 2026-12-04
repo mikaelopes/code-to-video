@@ -70,7 +70,7 @@ METAPsi video "Como você se sente na escola?" (`projects/01-metapsi-bia`).
 | ID | Fact | On screen (pt-BR) | Source says | Where |
 |---|---|---|---|---|
 | Q1 | Mikael saw texts overlapping and hard to read, and asked for contrast and collision control | O autor notou textos sobrepostos e difíceis de ler | "some texts overlapped elements and were hard to read, so we need contrast and collision control" | journal: Accessibility gate |
-| Q2 | The automatic check went from 166 issues on the first run to 0, but the final 0 came only after the audit was made stricter (Q7) | 166 problemas → 0, depois de endurecer o teste | "166 issues on the first run → 0" | file docs/decisions/0004-accessibility-gate.md |
+| Q2 | The automatic check went from 166 issues on the first run to 0, but the final 0 came only after the audit was made stricter (Q7) | 166 problemas → 0, depois de deixar o teste mais exigente | "166 issues on the first run → 0" | file docs/decisions/0004-accessibility-gate.md |
 | Q3 | It was fixed in the components, not screen by screen | corrigir o componente, não a tela | "Fix the component, not the screen." | journal: Accessibility gate |
 | Q4 | A check that passes everything is suspect; known-bad screens test the check itself | um teste que aprova tudo é suspeito | "A check that passes everything is suspect." | journal: Accessibility gate |
 | Q5 | The check now guards Bia's face: any text or shape over it fails | nenhum texto sobre o rosto da Bia | "the audit fails any text or shape over it" | journal: Stage 4: script review, brief, ADR 0005 |

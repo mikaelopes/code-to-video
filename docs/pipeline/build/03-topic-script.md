@@ -10,10 +10,10 @@ The orchestrator dispatches them, runs the reviews side by side on both axes, an
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-04; pilot script approved at its gate after 5 rounds)
 
-- [ ] every pilot fact cites a journal section or commit and quotes it literally; check_facts fails a fact without one (tested with a bad fixture)
-- [ ] check_script fails a number with no fact ID (bad fixture)
-- [ ] the reviewers start with a fresh context and get only pointers; their reports are kept in the ticket's review log
-- [ ] a failing review sends the ticket back to the creator, round counter visible
-- [ ] the pilot stops at ⏸ script with script.md and a preview mp3 for Mikael
+- [x] every pilot fact cites a journal section or commit and quotes it literally; check_facts fails a fact without one (tested with a bad fixture)
+- [x] check_script fails a number with no fact ID (bad fixture)
+- [x] the reviewers start with a fresh context and get only pointers; their reports are kept in the ticket's review log
+- [x] a failing review sends the ticket back to the creator, round counter visible
+- [x] the pilot stops at ⏸ script with script.md and a preview mp3 for Mikael

@@ -1,7 +1,7 @@
 ---
 stage: 3
 id: character
-status: blocked
+status: ready
 blocked_by: [2]
 gate: character
 round: 0

@@ -1,7 +1,7 @@
 ---
 stage: 2
 id: script
-status: at-gate
+status: done
 blocked_by: [1]
 gate: script
 round: 5
@@ -38,3 +38,4 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 
 <!-- Mikael's decision at the gate, word for word, and what it reopened -->
 - 2026-12-04 · rejected · "Mude as referências de Mikael para "Autor" ou palavra similar para deixar mais abstrato" · reopened: [4, 5, 6, 7, 8, 9]
+- 2026-12-04 · approved · "B: aprovado com os ajustes (o autor deste vídeo na cena 4; O resto, quem confere é o autor na cena 5; este laboratório na cena 2; deixar o teste mais exigente)"

@@ -1,7 +1,7 @@
 ---
 stage: 4
 id: voice
-status: blocked
+status: ready
 blocked_by: [2]
 gate: voice
 round: 0

@@ -14,7 +14,7 @@
   never claims "no AI in the voice".
 - **Brief rules.** No code, repository or link is shown or named; "código" is used only as "feito em código". Video 01
   appears only as still frames, without its audio. The author's reviews are shown as what he noticed, without quotation
-  marks (cautions). Stage 1 reviewer notes: Q2 keeps "depois de endurecer o teste" next to "166 → 0"; V3 is not used. Video 01 shows
+  marks (cautions). Stage 1 reviewer notes: Q2 keeps "depois de deixar o teste mais exigente" next to "166 → 0"; V3 is not used. Video 01 shows
   only as a small, neutral still; the lab's name appears as text only (T7), never its visual identity.
 - **CTA:** one, "manda pra alguém que quer criar com IA". It blames no one and does not mention the code.
 
@@ -30,7 +30,7 @@ open loop. No theme line here: the answer waits for the close.
 **Narration:** "O laboratório começou com outro vídeo, feito com o Claude, uma IA."
 
 On screen: two items only. First, a small, neutral still frame of the first video's cover, "Como você se sente na escola?"
-(T6), with its credit as plain text, "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi" (T7); then one chip, "o
+(T6), with its credit as plain text, "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi" (T7); then one chip, "este
 laboratório começou em 3/12/2026" (T1). No audio from the first video.
 
 ## 3. Everything is painted
@@ -40,15 +40,15 @@ On screen: Bia's strip of versions, v1 to v6, with "6 rodadas, da v1 à v6" (A3)
 mesmo pincel da Bia" (S1) over a still frame of the first video's screens; then "a música também é código" (P2).
 
 ## 4. The human eye
-**Narration:** "Mas tem coisa que só o olho humano vê: a Bia não tinha cotovelos, e o autor notou."
+**Narration:** "Mas tem coisa que só o olho humano vê: a Bia não tinha cotovelos, e o autor deste vídeo notou."
 
 On screen: Bia's arm before and after the repaint, with the handwritten note "O autor notou que os cotovelos não
 existiam" (A11), no quotation marks.
 
 ## 5. The check, and its limit
-**Narration:** "Um teste confere se cada texto dá pra ler. O autor confere o resto."
+**Narration:** "Um teste confere se cada texto dá pra ler. O resto, quem confere é o autor."
 
-On screen: a counter "166 problemas → 0, depois de endurecer o teste" (Q2); then, over a still frame of the
+On screen: a counter "166 problemas → 0, depois de deixar o teste mais exigente" (Q2); then, over a still frame of the
 hard-to-read box on the chalkboard, the card "o teste aprovou a caixa; o olho do autor viu que era difícil de ler" (Q6).
 
 ## 6. Who decides
