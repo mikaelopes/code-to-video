@@ -1,11 +1,11 @@
 ---
 stage: 2
 id: script
-status: in-progress
+status: needs-mikael
 blocked_by: [1]
 gate: script
-round: 0
-fails: 0
+round: 2
+fails: 2
 ---
 # 02: Script
 
@@ -28,6 +28,8 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · fail · hook FAIL (open loop, scene 3 overload, length); fidelity and tone PASS with notes: pipeline/reviews/02-script-r1.md
+- 2026-12-04 · round 2 · fail · hook FAIL again (repetition in scenes 4-6, scene 6 answers the loop early): pipeline/reviews/02-script-r2.md
 
 ## Gate notes
 
