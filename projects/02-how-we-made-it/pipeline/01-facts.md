@@ -1,7 +1,7 @@
 ---
 stage: 1
 id: facts
-status: ready
+status: in-progress
 blocked_by: []
 gate: none
 round: 0

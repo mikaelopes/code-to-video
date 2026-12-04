@@ -5,20 +5,22 @@
 | Choice | Value |
 |---|---|
 | Source | this repository (mikaelopes/code-to-video): docs/journal.md, docs/decisions/, the git log; locations cite a journal section or a commit |
-| Length | target ~60 s, ceiling **ASK ME** |
-| Theme | **ASK ME** (a kit theme; new palettes go through the live picker) |
+| Length | target ~60 s, ceiling 75 s |
+| Theme | `grainbook-chalk` (same as video 01, so the two read as a series) |
 | Voice | Azure `pt-BR-ThalitaMultilingualNeural` (default) |
 | Captions | on, still captions |
 | Title / theme line | from the script gate |
-| Character | reuse or new: decided at stage 3 |
-| Topic rules | e.g. a help-line card for a mental-health theme; none if not needed |
-| Audience | **ASK ME** |
-| Credit | **ASK ME** |
-| Link and CTA | **ASK ME** |
+| Character | reuse Bia (video 01's rig); stage 3 checks which expressions the script needs |
+| Topic rules | Credit the AI for what it did and Mikael for what he decided. Video 01 appears only as still frames, without its audio. Numbers (commits, days, rounds) only with a literal quote. No mention of the code, the repository or a link to it. |
+| Audience | People curious about using AI to make content (creators, educators, researchers), no programming background assumed |
+| Credit | "Feito por Mikael Lopes com Claude (Anthropic)" |
+| Link and CTA | No link. One CTA, proposed by the scriptwriter, that does not mention the code (for example, save the video or send it to someone) |
 
 ## What the video must leave the viewer with
 
-**ASK ME**: one sentence.
+"Dá pra fazer um vídeo inteiro com IA sem gerar imagem nem vídeo por IA: cada pixel é código, e quem decide é a pessoa."
+
+The idea that every pixel is made in code can be said, but the video never points to the code itself.
 
 ## Limits
 
