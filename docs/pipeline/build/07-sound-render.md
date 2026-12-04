@@ -10,7 +10,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] stage_check sound: -14 LUFS, true peak -1.5 dB, no effect while the voice speaks
-- [ ] stage_check render: ffprobe matches the reel spec, length = voice length, frame strip written
-- [ ] a duration warning before the render (CLAUDE.md rule)
-- [ ] the pilot stops at ⏸ final with the mp4 and the strip
+- [x] stage_check sound: -14 LUFS, true peak -1.5 dB, no effect while the voice speaks
+- [x] stage_check render: ffprobe matches the reel spec, length = voice length, frame strip written
+- [x] a duration warning before the render (CLAUDE.md rule)
+- [x] the pilot stops at ⏸ final with the mp4 and the strip

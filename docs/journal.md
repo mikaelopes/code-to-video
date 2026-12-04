@@ -660,3 +660,19 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
   the standards reviewer verified it on the frames. The pilot is at ⏸ screens + colour.
 - **What the reviewers caught that the check could not:** whether a still shows what its card claims, and type sizes
   against the §3 table.
+
+## Pipeline build ticket 07: sound and render (2026-12-04)
+
+- **`check_sound`:** -14 LUFS within 1 LU, true peak at or under -1.3 dB, effects at least 6 dB under the voice's
+  speech level inside words (measured on stems from `tools/sound.py --stems`), and the mix newer than its inputs.
+- **`check_render`:** the newest preview matches the reel spec (ffprobe), has faststart, lasts as long as the timing
+  (within 0.1 s), and has a frame strip (`tools/frame_strip.py`) newer than itself.
+- **Duration warning:** `render_cut.sh` prints frames and an estimate before drawing; `SEC_PER_FRAME` default set to
+  the measured 0.23 s. 41 tests pass.
+- **Pilot stage 8:** -14.46 LUFS, -1.5 dBTP, effects 6.9 dB under the voice.
+- **Pilot stage 9:**
+  - Round 1: the check passed; the standards reviewer failed four dead stretches (14, 24, 36 and 40 s) where a page
+    sat bare or a title lagged its word. No check sees this; the strip and the reviewer did.
+  - Round 2: the scene director moved five anchors; re-render 3m14s, 56.97 s; check and reviewer PASS. Notes: a
+    0.15 s caption gap at the s02/s03a cut and a lone "166" at 30-32 s.
+  - The pilot is at ⏸ final.
