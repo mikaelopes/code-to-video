@@ -154,6 +154,63 @@ def check_script(project):
     return res
 
 
+# ---------- stage 3: character
+
+def rig_layers(rig):
+    """Every layer file a rig.json names: the bases, each face, the pen."""
+    out = [rig[k] for k in rig if k.startswith('base_')]
+    out += list(rig.get('face', {}).get('src', {}).values())
+    if 'pen' in rig:
+        out.append(rig['pen']['src'])
+    return out
+
+
+@check('character')
+def check_character(project):
+    import json
+    from PIL import Image
+    cp = project / 'art' / 'character' / 'character.json'
+    if not cp.exists():
+        return [('art/character/character.json exists', False, '')]
+    spec = json.load(open(cp))
+    res = [('the reuse decision is recorded', spec.get('decision') in ('reuse', 'new') and bool(spec.get('decision_note')),
+            spec.get('decision', ''))]
+    rp = ROOT / spec.get('rig', '')
+    if not rp.is_file():
+        return res + [('the rig exports every layer and marks the face guard', False, f"no rig.json at {spec.get('rig')}")]
+    rig = json.load(open(rp))
+    W, H = rig['size']
+    bad = []
+    for f in rig_layers(rig):
+        if not (rp.parent / f).is_file():
+            bad.append(f'{f} missing')
+        elif f.startswith('base_') and Image.open(rp.parent / f).size != (W, H):
+            bad.append(f'{f} is not {W}x{H}')
+    res.append(('the rig exports every layer', not bad and bool(rig_layers(rig)), '; '.join(bad)))
+    box = rig.get('face', {}).get('box')
+    guard = bool(box) and len(box) == 4 and box[2] > 0 and box[3] > 0 and box[0] + box[2] <= W and box[1] + box[3] <= H
+    res.append(('the rig marks the face guard zone (face.box inside the frame)', guard, str(box)))
+    poses = {(m, f) for m in [k[5:] for k in rig if k.startswith('base_')] for f in rig.get('face', {}).get('src', {})}
+    miss = []
+    for n in spec.get('needs', []):
+        if 'pose' in n and (n['pose'].get('mood'), n['pose'].get('face')) not in poses:
+            miss.append(f"scene {n['scene']}: pose {n['pose']} not in the rig")
+        miss += [f"scene {n['scene']}: {f} missing" for f in n.get('files', []) if not (ROOT / f).is_file()]
+        if 'pose' not in n and not n.get('files'):
+            miss.append(f"scene {n['scene']}: no pose and no files")
+    name = spec.get('name', '')
+    need_scenes = {n['scene'] for n in spec.get('needs', [])}
+    if (project / 'script.md').exists() and name:
+        for n, title, nar, rest in scenes(project):
+            if re.search(r'\b' + re.escape(name) + r'\b', (nar or '') + rest) and n not in need_scenes:
+                miss.append(f'scene {n} shows {name} but has no need listed')
+    res.append(('every scene that shows the character has its pose or art', not miss, '; '.join(miss)))
+    sheet = project / 'art' / 'character' / 'sheet.jpg'
+    fresh = sheet.is_file() and sheet.stat().st_mtime >= cp.stat().st_mtime
+    res.append(('render sheet at phone size, newer than character.json (tools/character_sheet.py)', fresh, ''))
+    return res
+
+
 # ---------- stage 4: voice
 
 FUNCTION_WORDS = {'a', 'o', 'as', 'os', 'um', 'uma', 'uns', 'umas', 'e', 'é', 'de', 'da', 'do', 'das', 'dos', 'em', 'na',

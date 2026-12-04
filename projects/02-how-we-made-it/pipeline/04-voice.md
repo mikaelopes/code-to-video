@@ -1,7 +1,7 @@
 ---
 stage: 4
 id: voice
-status: at-gate
+status: done
 blocked_by: [2]
 gate: voice
 round: 1
@@ -33,3 +33,4 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Gate notes
 
 <!-- Mikael's decision at the gate, word for word, and what it reopened -->
+- 2026-12-04 · approved · "A"

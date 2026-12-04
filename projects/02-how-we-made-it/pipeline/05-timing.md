@@ -1,10 +1,10 @@
 ---
 stage: 5
 id: timing
-status: blocked
+status: done
 blocked_by: [4]
 gate: none
-round: 0
+round: 1
 fails: 0
 ---
 # 05: Timing
@@ -26,6 +26,7 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · pass · check: 124 words timed, captions clean; one shot per scene (s01-s07), 0-56.93 s
 
 ## Gate notes
 
