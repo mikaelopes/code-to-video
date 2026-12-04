@@ -1,6 +1,6 @@
 """Narration with Azure Speech (REST, SSML): exact pauses and per-word pronunciation, which edge-tts cannot take.
 
-Same script reader and 'say' table as tools/voice.py. Each , : . ? ! becomes an SSML <break> of the 'min_gap' length
+Script reader and 'say' table from tools/script_text.py. Each , : . ? ! becomes an SSML <break> of the 'min_gap' length
 from <project>/voice/pronunciation.json (a turn such as "E se..." gets the longest). Words listed under 'azure_sub'
 are read as their alias (<sub>), words under 'azure_ipa' by their IPA (<phoneme>).
 
@@ -12,7 +12,7 @@ python3 tools/voice_azure.py projects/01-metapsi-bia --scenes 2,7 [--voice pt-BR
 import argparse, json, os, re, sys, urllib.request
 from xml.sax.saxutils import escape
 sys.path.insert(0, os.path.dirname(__file__))
-from voice import narration, load_lex, apply_say
+from script_text import narration, load_lex, apply_say
 
 REGION = 'brazilsouth'
 VOICE = 'pt-BR-ThalitaMultilingualNeural'

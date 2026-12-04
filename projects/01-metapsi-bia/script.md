@@ -1,6 +1,6 @@
 # Video 01 script: "Como você se sente na escola?" (v4)
 
-Rebuilt around the title and hook Prof. Lucas chose (option A, `titles_hooks.md`). The rules from v3 still hold:
+Rebuilt around the title and hook Prof. Lucas chose (option A, see `docs/journal.md`). The rules from v3 still hold:
 - informative, not accusatory;
 - counterpoints included;
 - study details given;

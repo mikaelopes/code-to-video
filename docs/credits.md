@@ -8,8 +8,6 @@ No third-party code is versioned in this repo. Skills live in `.claude/skills/` 
 |---|---|---|---|---|
 | claude-drawing-skill (Python painting: GrainBook, BlueBook…) | https://github.com/cloveric/claude-drawing-skill | `6af36dc717b63d6ddafb54d2eaa120cacd99ab4d` (2026-11-08) | MIT © 2026 cloveric | `git clone` into `.claude/skills/claude-drawing` (per its README) |
 | motion-graphics-skills (brand-intake, motion-brief-writer, vox-explainer, animated-chart, motion-effects, reel-export…) | https://github.com/charlie947/motion-graphics-skills | `229022ebca76972e119e36ada23a1648d51665ab` (2026-10-11) | MIT © 2026 Charlie Hills | `npx skills add charlie947/motion-graphics-skills` (per its README) |
-| HyperFrames (skills + HTML → MP4 render CLI) | https://github.com/heygen-com/hyperframes | `15fdd4225cb30f691b3289c6daf729fe6f20f7c6`; CLI 0.10.10 | **Apache-2.0** (not MIT) | `npx skills add heygen-com/hyperframes` (recommended by the motion-graphics-skills README) |
-| edge-tts (narration) | https://github.com/rany2/edge-tts | 7.4.2 (PyPI) | LGPL-3.0 (`srt.py` is MIT) | `pip install edge-tts` |
 | Playwright + Chromium | preinstalled in the environment | — | Apache-2.0 | — |
 | FFmpeg | system (6.1.1) | — | LGPL/GPL | — |
 

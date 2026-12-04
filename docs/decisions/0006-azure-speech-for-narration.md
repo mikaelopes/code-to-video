@@ -30,3 +30,6 @@ We tried three other routes (docs/journal.md, stage 5, parts 2–4):
   500,000 a month.
 - **HD voices** (`DragonHD`) cost more on paid tiers. They are not used without checking the price.
 - **Choice.** Twenty pt-BR voices instead of three.
+
+**Update (video 01 final):** the narration became the author's cloned voice (ElevenLabs, parts made by Mikael). The
+edge-tts fallback (`tools/voice.py`) was removed; `tools/voice_azure.py` stays as the scripted reserve.

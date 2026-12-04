@@ -1,7 +1,7 @@
 // snap.mjs: render kit screens to PNG with Playwright (deterministic: window.seek(t), no clock).
 //
 // node tools/snap.mjs --data /projects/01-metapsi-bia/mock/screens.js --out kit/preview/out \
-//      [--themes grainbook-warm,grainbook-night] [--screens s01,s03] [--t end|<seconds>] [--safe] [--audit] [--mood low|bright]
+//      [--themes grainbook-quadro,grainbook-warm] [--screens s01,s03] [--t end|<seconds>] [--safe] [--audit] [--mood low|bright]
 // --audit also writes <screen>.audit.json and <screen>.notext.png for tools/audit_screens.py
 //
 // Serves the repo root on a local port (fonts and JSON need http, not file://) and writes

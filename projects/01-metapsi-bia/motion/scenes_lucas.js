@@ -1,13 +1,12 @@
 /* Video 01, full cut in the author's voice (script_lucas.md, parts audio/lucas_parts/01F–10F, about 3:09).
- * Also rendered with the voice sped up (scenes_lucas_fast.js links here). One kit screen per shot, every entrance on the word the voice says: motion/timing_lucas.json (tools/timing.py),
+ * Rendered as scenes_lucas12.js (a link here) with the voice at 1.2x. One kit screen per shot, every entrance on the word the voice says: motion/timing_lucas12.json (tools/timing.py),
  * `w('428')` is the time of that word inside the shot, `w('na', 1)` the second "na".
  * Captions follow the narration on every shot (accessibility). Every number comes from ../facts.md (IDs in
  * comments), as its "On screen (pt-BR)" column.
  * Layout: content in y 390..1150 and captions from 1190 on the page; over Bia (rig pushed 1.15 -> 1.2 from the top)
  * content in y 390..940 and captions from 1250, below her face. Source line at 1412.
  */
-// The same screens serve two cuts: scenes_lucas.js (original speed) and scenes_lucas_fast.js (a link to this file,
-// voice sped up): each reads the timing file named after itself, timing_lucas.json or timing_lucas_fast.json.
+// Each link to this file reads the timing file named after itself: scenes_lucas12.js -> timing_lucas12.json.
 // A name ending in _nocap renders the same cut without captions (timing_<cut>.json, no "_nocap").
 const SCENES_SELF = new URL(document.currentScript.src).pathname;
 window.SCREENS = () => {

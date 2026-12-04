@@ -1,5 +1,5 @@
 {
- "_doc": "'say' rewrites the text for every engine (numbers read the way a person says them). 'min_gap' (tools/voice.py) is the shortest silence, in seconds, after each kind of punctuation in a whole-scene take: where the engine's own pause is shorter, silence is added at that boundary. 'ipa', 'fix' and 'pause' belong to the Kokoro and phrased tests in tools/voice_ab.py (Kokoro: espeak-ng pt-br with misaki's merges, tʃ=ʧ, dʒ=ʤ, aɪ=I, eɪ=A, oʊ=O, ɔɪ=Y, aʊ=W).",
+ "_doc": "'say' rewrites the text for every engine (numbers read the way a person says them). 'min_gap' (tools/voice_azure.py) is the shortest silence, in seconds, after each kind of punctuation in a whole-scene take: where the engine's own pause is shorter, silence is added at that boundary. 'ipa', 'fix' and 'pause' belong to the Kokoro and phrased tests in tools/voice_ab.py (Kokoro: espeak-ng pt-br with misaki's merges, tʃ=ʧ, dʒ=ʤ, aɪ=I, eɪ=A, oʊ=O, ɔɪ=Y, aʊ=W).",
  "say": {
   "15 anos": "quinze anos",
   "428": "quatrocentos e vinte e oito",

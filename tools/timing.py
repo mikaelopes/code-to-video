@@ -1,13 +1,13 @@
 """timing.py: word timings per shot, from a narration's Whisper words and the script text.
 
-    python3 tools/timing.py projects/01-metapsi-bia --script script_90s.md \
-        --words audio/v90/lucas_v3_words.json --shots motion/shots_90s.json --out motion/timing_90s.json
+    python3 tools/timing.py projects/01-metapsi-bia --script script_lucas.md \
+        --words audio/lucas_parts/12_words.json --shots motion/shots_lucas12.json --out motion/timing_lucas12.json
 
 The script's own words (with their punctuation and spelling) get the times of the matching Whisper words. Words
 Whisper split or misheard ("0" ",80", "incansada") are matched by position, and any word left without a match gets a
 time interpolated between its neighbours, so every script word has a time.
 
-shots_90s.json lists the shots in order: {"id": "s01", "from": "Capaz,"} or {"id": ..., "from": "mediu", "nth": 1}.
+shots_<cut>.json lists the shots in order: {"id": "s01", "from": "Capaz,"} or {"id": ..., "from": "mediu", "nth": 1}.
 A shot starts `lead` seconds before its first word (or at 0) and ends where the next one starts; the last shot holds
 `tail` seconds after the voice. Captions are split into chunks of at most `cap_words` words, breaking after
 punctuation, and each chunk carries its words with times relative to the shot.

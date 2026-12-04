@@ -14,9 +14,7 @@ git -C .claude/skills/claude-drawing fetch -q origin
 git -C .claude/skills/claude-drawing checkout -q "$DRAW_COMMIT"
 pip install -q -r .claude/skills/claude-drawing/requirements.txt
 
-# 2) motion-graphics-skills (MIT) and 3) HyperFrames (Apache-2.0): through the "skills" CLI,
+# 2) motion-graphics-skills (MIT): through the "skills" CLI,
 #    which restores the commits recorded in skills-lock.json
 npx --yes skills install -a claude-code -y
 
-# 4) Python tools used by the pipeline
-pip install -q edge-tts

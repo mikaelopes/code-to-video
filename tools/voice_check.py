@@ -10,7 +10,7 @@ Needs faster-whisper; the 'small' model (~480 MB) downloads on first use.
 import argparse, difflib, json, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from voice import narration
+from script_text import narration
 
 
 def norm(text, say):

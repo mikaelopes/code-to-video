@@ -493,3 +493,24 @@ negative/accent #b64c48, highlight/swipe #e9bd54, muted #59465f. Same palette in
 only lights the classroom art. Same timing, captions, sound and screens as the 1.2x cut. `render_cut.sh` takes THEME
 and OUTDIR. Audit: 14 shots × 3 moments, one figure flag (lilac CVV card on the green board: distinct in hue, reads
 clearly; kept).
+
+## Clean-up: the 1.2x Quadro cut is final
+
+Mikael took `out/lucas12_quadro/video01_lucas12_preview.mp4` as the final video and approved removing everything it does
+not use (about 1 GB):
+- old renders (15 s clips, the cream, 1.0x, 1.15x and 90 s cuts, the mood demo);
+- the voice tests (edge, Kokoro, Azure, ElevenLabs premade, the 2-minute, v3, v4 and 90 s takes, scene 6 take 1);
+- the 90 s, 1.0x, 1.15x and no-caption cuts' screens and timings;
+- the intermediate scripts and reviews (`script_2min`, `script_90s`, `script_v3`, `script_v4`, `narration_review`,
+  `reels_review`, `titles_hooks`), which stay in git history;
+- the mood board and its four `mb-*` themes, keeping the live picker and the palette tools;
+- the night and board themes (the shared masks in `kit/assets/grainbook` stay);
+- the BlueBook look-dev;
+- `tools/voice.py` (edge-tts) and `tools/voice_ab.py` (Kokoro). Their shared script reader moved to `tools/script_text.py`;
+- 18 third-party skills that were never used.
+
+`render_cut.sh` now defaults to the final video (lucas12, grainbook-quadro, the full mix). Checks after the clean-up:
+- kit gate: 22 screens, 0 issues, and every known-bad fixture is still caught;
+- the 14 final screens: 0 issues (the lilac CVV card figure warning, as before);
+- `s08-bia` re-rendered and compared with the final shot: identical (PSNR inf).
+

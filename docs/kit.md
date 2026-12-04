@@ -22,15 +22,18 @@ tools/
 
 ## Themes
 
-| | warm | night | board |
-|---|---|---|---|
-| Page | cream paper | deep cobalt | chalkboard green |
-| Cards | cream | cream | cream |
-| Accents | vermilion, teal, mustard | tomato, mustard | tomato, mustard |
+| | warm | quadro (video 01) |
+|---|---|---|
+| Page | cream paper | sage bands (#d3e8dd / #aad5be / #7cc19d) |
+| Cards | cream | #f5faf7, lilac statement card #b69acd |
+| Accents | vermilion, teal, mustard | brick red #b64c48, plum #49365e / #76558f, yellow #e9bd54 |
+
+`grainbook-quadro` is the palette Mikael picked in the live colour picker (`projects/01-metapsi-bia/moodboard/live`,
+applied with `tools/apply_palette.py`). The night and board palettes were removed once the video was final; they are in
+git history.
 
 ![warm](img/kit/grainbook-warm.jpg)
-![night](img/kit/grainbook-night.jpg)
-![board](img/kit/grainbook-board.jpg)
+![quadro](img/kit/grainbook-quadro.jpg)
 
 ### Moods
 Each theme has `moods.low` and `moods.bright`: colour overrides plus a background painted for that mood. A screen sets

@@ -1,6 +1,6 @@
 /* Cover (thumbnail) drafts for video 01: a still, 1080 x 1920. Title and theme line sit inside the 3:4 centre crop
  * the Instagram grid shows (y 240..1680) and inside the reel safe zone. Bia comes from the rig, tired, eyes open.
- * Numbers: 428 (A1). Title chosen by Prof. Lucas: "Como você se sente na escola?" (option A, titles_hooks.md).
+ * Numbers: 428 (A1). Title chosen by Prof. Lucas: "Como você se sente na escola?" (option A, see docs/journal.md).
  * The card starts at y 390, below Instagram's top fifth (y < 384), where the account name sits. */
 window.SCREENS = () => {
   const X = 120, WIDE = 840;

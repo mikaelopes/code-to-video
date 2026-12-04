@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Render a cut of video 01 (CUT=90s or lucas): every shot at 15 fps (the drawings change on twos, so 15 fps holds every drawing), join,
+# Render a cut of video 01 (CUT=lucas12, the final 1.2x cut): every shot at 15 fps (the drawings change on twos, so 15 fps holds every drawing), join,
 # double to 30 fps by repeating frames, lay the narration under it and export by the reel-export rules.
-# usage: [CUT=lucas AUDIO=<narration> THEME=<kit theme> OUTDIR=<out subfolder>] bash projects/01-metapsi-bia/motion/render_cut.sh [shot ...]   (defaults: the 90 s cut)
+# usage: [CUT=lucas12 AUDIO=<mix> THEME=<kit theme> OUTDIR=<out subfolder>] bash projects/01-metapsi-bia/motion/render_cut.sh [shot ...]
+#        (defaults: the final video, lucas12 in grainbook-quadro with the voice + bed + effects mix, into out/lucas12_quadro)
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
-P=projects/01-metapsi-bia; CUT=${CUT:-90s}; OUT=$P/out/${OUTDIR:-$CUT}; mkdir -p "$OUT"
+P=projects/01-metapsi-bia; CUT=${CUT:-lucas12}; OUT=$P/out/${OUTDIR:-${CUT}_quadro}; mkdir -p "$OUT"
 TIMING=$P/motion/timing_${CUT%_nocap}.json   # a _nocap cut shares its timing with the captioned one
-AUDIO=${AUDIO:-$P/audio/v90/lucas_v3.mp3}
+AUDIO=${AUDIO:-$P/audio/mix_lucas12.wav}
 SHOTS=${*:-$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$TIMING'))['shots']))")}
 for s in $SHOTS; do
-  node tools/render.mjs --data /$P/motion/scenes_$CUT.js --theme "${THEME:-grainbook-warm}" --screen "$s" --fps 15 --out "$OUT/$s.mp4"
+  node tools/render.mjs --data /$P/motion/scenes_$CUT.js --theme "${THEME:-grainbook-quadro}" --screen "$s" --fps 15 --out "$OUT/$s.mp4"
 done
 ALL=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$TIMING'))['shots']))")
 : > "$OUT/list.txt"; for s in $ALL; do echo "file '$s.mp4'" >> "$OUT/list.txt"; done
