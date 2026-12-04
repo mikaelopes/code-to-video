@@ -1,30 +1,14 @@
 [
- {
-  "id": "s01-hook-title",
-  "from": "Nenhum pixel deste"
- },
- {
-  "id": "s02-where-it-started",
-  "from": "O laboratório começou"
- },
- {
-  "id": "s03-everything-is-painted",
-  "from": "A Bia, nossa"
- },
- {
-  "id": "s04-the-human-eye",
-  "from": "Mas tem coisa"
- },
- {
-  "id": "s05-the-check-and-its-limit",
-  "from": "Um teste confere"
- },
- {
-  "id": "s06-who-decides",
-  "from": "A IA pinta,"
- },
- {
-  "id": "s07-close-closes-the-hook",
-  "from": "Cada pixel é"
- }
+ {"id": "s01-hook-title", "from": "Nenhum pixel deste"},
+ {"id": "s02-where-it-started", "from": "O laboratório começou"},
+ {"id": "s03a-bia-versions", "from": "A Bia, nossa"},
+ {"id": "s03b-screens-and-music", "from": "as telas e"},
+ {"id": "s04-the-human-eye", "from": "Mas tem coisa"},
+ {"id": "s05a-the-check", "from": "Um teste confere"},
+ {"id": "s05b-the-eye", "from": "O resto, quem"},
+ {"id": "s06a-ai-does", "from": "A IA pinta,"},
+ {"id": "s06b-five-stops", "from": "Mas há 5"},
+ {"id": "s06c-the-voice", "from": "Até esta voz"},
+ {"id": "s07a-the-answer", "from": "Cada pixel é"},
+ {"id": "s07b-cta", "from": "Manda pra alguém"}
 ]

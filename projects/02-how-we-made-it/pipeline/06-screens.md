@@ -4,8 +4,8 @@ id: screens
 status: in-progress
 blocked_by: [3, 5]
 gate: none
-round: 0
-fails: 0
+round: 1
+fails: 1
 ---
 # 06: Screens
 
@@ -27,6 +27,7 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · fail · round 1: standards FAIL (6 type sizes off MOTION §3, s05b off-centre), fidelity FAIL (s05b still shows legible text, Q6 says hard to read), visual FAIL (s03b still reads as a UI card, s04 elbows not visible, s05b): pipeline/reviews/06-screens-r1.md
 
 ## Gate notes
 

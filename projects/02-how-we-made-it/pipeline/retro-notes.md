@@ -28,3 +28,8 @@
   list the text inside reused stills.
 - Stage 3: a reviewer dispatch failed once on a usage limit (HTTP 429). Retrying worked. The skill should say: retry once,
   then stop and tell Mikael.
+- Stage 6, round 1: all three reviewers failed it, each on its own axis, and the check passed. The audit cannot see
+  whether a still shows what its card claims (s05b: legible text under "difícil de ler"), and it does not compare type
+  sizes with MOTION §3. Consider a type-size check from the audit's sizes against the §3 table.
+- Stage 6: the visual reviewer quoted sizes "at phone scale" against the 30 px minimum, which is measured in the 1080
+  frame. Say in visual-reviewer.md which scale the type minimums use.
