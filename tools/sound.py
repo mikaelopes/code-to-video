@@ -177,6 +177,8 @@ def main():
     ap.add_argument('--bed-db', type=float, default=-15.0, help='bed level in the pauses, relative to full scale')
     ap.add_argument('--duck-db', type=float, default=-6.0, help='extra bed reduction under the voice')
     ap.add_argument('--no-sfx', action='store_true'); ap.add_argument('--no-bed', action='store_true')
+    ap.add_argument('--stems', help='also write voice.wav, bed.wav and sfx.wav (mono, at their level in the mix, before\n'
+                    'loudnorm) into this folder, for tools/stage_check.py sound')
     a = ap.parse_args()
     E = json.load(open(a.events)); words = json.load(open(a.words))
     dur = E['duration']; n = int(dur * SR)
@@ -221,7 +223,15 @@ def main():
         Ls, Rs = Ls * sg, Rs * sg
     L = v + Lb + Ls; R = v + Rb + Rs
     st = np.stack([L, R], 1)
-    st /= max(1.0, np.abs(st).max() / 0.98)
+    scale = 1 / max(1.0, np.abs(st).max() / 0.98)
+    st *= scale
+    if a.stems:
+        import os
+        os.makedirs(a.stems, exist_ok=True)
+        for name, x in (('voice', v), ('bed', (Lb + Rb) / 2), ('sfx', (Ls + Rs) / 2)):
+            with wave.open(os.path.join(a.stems, name + '.wav'), 'wb') as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+                w.writeframes((np.clip(x * scale, -1, 1) * 32767).astype('<i2').tobytes())
     with tempfile.NamedTemporaryFile(suffix='.wav') as tmp:
         with wave.open(tmp.name, 'wb') as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

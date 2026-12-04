@@ -329,6 +329,129 @@ def check_colour(project):
     return res
 
 
+# ---------- stage 8: sound
+
+FX_UNDER_DB = 6.0      # effects stay this far under the voice's speech level while it speaks (MOTION §6: "under the voice")
+
+
+def loudness(wav):
+    """(integrated LUFS, true peak dBTP) of a file, measured by ffmpeg's loudnorm."""
+    import json
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(wav), '-af', 'loudnorm=I=-14:TP=-1.5:print_format=json',
+                        '-f', 'null', '-'], capture_output=True, text=True)
+    m = json.loads(r.stderr[r.stderr.rindex('{'):r.stderr.rindex('}') + 1])
+    return float(m['input_i']), float(m['input_tp'])
+
+
+def fx_margin(stems, words, win=0.05):
+    """dB between the voice's speech level (median of its windows inside words) and the loudest effects window inside
+    words. None when no effect plays during a word."""
+    import json, wave
+    import numpy as np
+
+    def rd(f):
+        w = wave.open(str(f))
+        return np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768, w.getframerate()
+    (v, sr), (s, _) = rd(stems / 'voice.wav'), rd(stems / 'sfx.wav')
+    W = int(win * sr); n = min(len(v), len(s)) // W
+    db = lambda x: 20 * np.log10(np.sqrt((x[:n * W].reshape(n, W) ** 2).mean(1)) + 1e-9)
+    dv, ds = db(v), db(s)
+    act = np.zeros(n, bool)
+    for _, a, b in json.load(open(words)):
+        act[int(a / win):int(b / win) + 1] = True
+    act = act[:n]
+    fx = act & (ds > -60)
+    if not fx.any():
+        return None
+    return float(np.median(dv[act]) - ds[fx].max())
+
+
+@check('sound')
+def check_sound(project):
+    mixes = sorted((project / 'audio').glob('mix_*.wav'))
+    if not mixes:
+        return [('audio/mix_<cut>.wav exists (tools/sound.py)', False, '')]
+    res = [('the voice was built from the current script (D10)', not stale_voice(project), '')]
+    for mix in mixes:
+        cut = mix.stem[4:]
+        i, tp = loudness(mix)
+        res.append((f'{cut}: -14 LUFS, true peak -1.5 dB', abs(i + 14) <= 1 and tp <= -1.3, f'{i} LUFS, {tp} dBTP'))
+        stems = project / 'audio' / f'stems_{cut}'
+        if not (stems / 'sfx.wav').exists():
+            res.append((f'{cut}: effects stay under the voice', False, f'no stems: run tools/sound.py with --stems {stems.relative_to(project)}'))
+            continue
+        m = fx_margin(stems, project / 'voice' / 'words.json')
+        res.append((f'{cut}: effects stay under the voice ({FX_UNDER_DB:.0f} dB below its speech level while it speaks)',
+                    m is None or m >= FX_UNDER_DB, 'no effect during a word' if m is None else f'{m:.1f} dB'))
+        scenes, sfx = project / 'motion' / f'scenes_{cut}.js', project / 'audio' / f'sfx_{cut}.json'
+        fresh = sfx.exists() and sfx.stat().st_mtime >= scenes.stat().st_mtime and mix.stat().st_mtime >= sfx.stat().st_mtime
+        res.append((f'{cut}: effects read from the current screens, mix newer than them', fresh, ''))
+    return res
+
+
+# ---------- stage 9: render
+
+REEL = {'codec_name': 'h264', 'profile': 'High', 'pix_fmt': 'yuv420p', 'color_range': 'tv', 'color_space': 'bt709',
+        'width': 1080, 'height': 1920, 'r_frame_rate': '30/1'}
+
+
+def probe(mp4):
+    import json
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(mp4)],
+                       capture_output=True, text=True, check=True)
+    return json.loads(r.stdout)
+
+
+def faststart(mp4):
+    """True when the moov atom comes before mdat (the file plays while it downloads)."""
+    import struct
+    with open(mp4, 'rb') as f:
+        while True:
+            head = f.read(8)
+            if len(head) < 8:
+                return False
+            size, kind = struct.unpack('>I4s', head)
+            if kind == b'moov':
+                return True
+            if kind == b'mdat':
+                return False
+            if size == 1:
+                size = struct.unpack('>Q', f.read(8))[0] - 8
+            f.seek(size - 8, 1)
+
+
+def reel_spec(info):
+    """[mismatch] between an ffprobe result and the reel spec in MOTION.md."""
+    v = next((s for s in info['streams'] if s['codec_type'] == 'video'), {})
+    a = next((s for s in info['streams'] if s['codec_type'] == 'audio'), {})
+    bad = [f'{k} {v.get(k)} (want {want})' for k, want in REEL.items() if v.get(k) != want]
+    if a.get('codec_name') != 'aac':
+        bad.append(f"audio {a.get('codec_name')} (want aac)")
+    return bad
+
+
+@check('render')
+def check_render(project):
+    import json
+    res = []
+    for cut in cuts(project):
+        mp4s = sorted((project / 'out').glob(f'*/video*_{cut}_preview.mp4'), key=lambda f: f.stat().st_mtime)
+        if not mp4s:
+            res.append((f'{cut}: out/<dir>/videoNN_{cut}_preview.mp4 exists (tools/render_cut.sh)', False, ''))
+            continue
+        mp4 = mp4s[-1]                      # the newest render of this cut (OUTDIR may name the folder after a theme)
+        info = probe(mp4)
+        bad = reel_spec(info) + ([] if faststart(mp4) else ['moov after mdat (no faststart)'])
+        res.append((f'{cut}: ffprobe matches the reel spec (H.264 High, yuv420p, tv range, bt709, AAC, faststart)', not bad, '; '.join(bad)))
+        T = json.load(open(project / 'motion' / f'timing_{cut}.json'))
+        want = T['shots'][-1]['end']
+        got = float(info['format']['duration'])
+        res.append((f'{cut}: length = voice length (the timing: voice plus its tail)', abs(got - want) <= 0.1, f'{got:.2f} s, timing {want:.2f} s'))
+        strip = mp4.parent / 'strip.jpg'
+        res.append((f'{cut}: frame strip written (tools/frame_strip.py), newer than the video', strip.exists() and strip.stat().st_mtime >= mp4.stat().st_mtime, ''))
+    return res or [('a cut to render', False, '')]
+
+
 # ---------- stage 4: voice
 
 FUNCTION_WORDS = {'a', 'o', 'as', 'os', 'um', 'uma', 'uns', 'umas', 'e', 'é', 'de', 'da', 'do', 'das', 'dos', 'em', 'na',

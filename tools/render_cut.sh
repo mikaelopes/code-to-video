@@ -11,6 +11,8 @@ P=${PROJECT%/}; NN=$(basename "$P" | cut -d- -f1)
 OUT=$P/out/${OUTDIR:-$CUT}; mkdir -p "$OUT"
 TIMING=$P/motion/timing_${CUT%_nocap}.json   # a _nocap cut shares its timing with the captioned one
 ALL=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('$TIMING'))['shots']))")
+# duration warning (CLAUDE.md): frames to draw, and a rough time at SEC_PER_FRAME (measured on this container)
+python3 -c "import json;T=json.load(open('$TIMING'));d=T['shots'][-1]['end'];n=round(d*15);s=float('${SEC_PER_FRAME:-0.25}');print(f'render: {d:.1f} s of video, {n} frames at 15 fps, about {n*s/60:.0f} min at {s} s a frame')"
 for s in ${*:-$ALL}; do
   node tools/render.mjs --data /$P/motion/scenes_$CUT.js --theme "$THEME" --screen "$s" --fps 15 --out "$OUT/$s.mp4"
 done

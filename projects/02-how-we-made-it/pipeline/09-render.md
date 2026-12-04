@@ -1,7 +1,7 @@
 ---
 stage: 9
 id: render
-status: blocked
+status: ready
 blocked_by: [7, 8]
 gate: final
 round: 0
@@ -9,7 +9,7 @@ fails: 0
 ---
 # 09: Production
 
-**Deliver:** out/<cut>/video_<cut>.mp4 and its frame strip.
+**Deliver:** out/main/videoNN_main_preview.mp4 and its frame strip: `PROJECT=projects/02-how-we-made-it CUT=main THEME=<brief's theme> AUDIO=projects/02-how-we-made-it/audio/mix_main.wav bash tools/render_cut.sh` (it prints the duration estimate first; say it to Mikael before a long render), then `python3 tools/frame_strip.py <mp4> projects/02-how-we-made-it/out/main/strip.jpg`.
 
 **Creator:** none (scripts) · **Reviewers:** standards-reviewer · **Check:** `python3 tools/stage_check.py render projects/02-how-we-made-it`
 
