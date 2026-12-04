@@ -1,10 +1,10 @@
 ---
 stage: 3
 id: character
-status: ready
+status: at-gate
 blocked_by: [2]
 gate: character
-round: 0
+round: 1
 fails: 0
 ---
 # 03: Character
@@ -27,6 +27,7 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · pass · round 1: check PASS; visual PASS: pipeline/reviews/03-character-r1.md
 
 ## Gate notes
 

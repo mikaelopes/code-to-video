@@ -23,3 +23,8 @@
   per run (cutovê-los, cutover los), so heard_as takes a list.
 - Stage 4: the names Whisper misheard ("Claude" as "clode") went away once the script's names were passed to it as
   vocabulary.
+- Stage 3: the orchestrator's own look at the sheet caught something no check or reviewer covers: a reused still (video
+  01's cover) carries a number that is not in this video's facts. Consider having check_script, or a stage 6 check,
+  list the text inside reused stills.
+- Stage 3: a reviewer dispatch failed once on a usage limit (HTTP 429). Retrying worked. The skill should say: retry once,
+  then stop and tell Mikael.

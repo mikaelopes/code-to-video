@@ -614,3 +614,23 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
   the voice. `azure_sub` now makes her read "i-á".
 - **Pilot:** 54.89 s; Whisper report clean; shortest pause 0.31 s for a 0.28 s comma. The pilot is at ⏸ voice, and
   timing is built and passing (stage 5 waits on the gate).
+
+## Pipeline, ticket 05: the character stage, up to the pilot's character gate
+
+- **Contract:** `art/character/character.json` holds the decision (reuse or new, and who decided), the rig, and each
+  scene's need: a rig `pose` (mood + face) or files.
+- **`tools/character_sheet.py`:** composes the needs into tiles 390 px wide, a phone's width.
+- **`check_character`:**
+  - every rig layer exists, with the bases at frame size;
+  - the face guard box sits inside the frame;
+  - each scene that names the character has a need the rig or the files can meet;
+  - the sheet is newer than the contract.
+- **Agents:** `illustrator` (creator; the decision comes first, D11, and a past state is rendered from the art script at
+  its commit, never redrawn) and `visual-reviewer` (Sonnet; says what each tile reads as before comparing it with the
+  scene's need). 35 tests pass.
+- **Pilot:** Bia reused.
+  - Scenes 1 and 6 use rig poses.
+  - Scenes 2 and 3 use existing art: the cover, and look-dev v1–v6.
+  - For scene 4, the arms before and after the elbow fix were rendered from `grainbook_bia_tired.py` at `fb2e7c2^` and
+    `fb2e7c2`.
+  - The check and the visual review pass. The pilot is at ⏸ character.

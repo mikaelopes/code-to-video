@@ -7,8 +7,8 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-04; the pilot is at ⏸ character)
 
-- [ ] the visual-reviewer reads the renders at phone size and answers "what does this read as?" for expression and pose, joints included
-- [ ] rig check: every layer exported, face guard zone present
-- [ ] the pilot stops at ⏸ character with a render sheet (or the reuse decision)
+- [x] the visual-reviewer reads the renders at phone size and answers "what does this read as?" for expression and pose, joints included
+- [x] rig check: every layer exported, face guard zone present
+- [x] the pilot stops at ⏸ character with a render sheet (or the reuse decision)

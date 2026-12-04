@@ -1,0 +1,27 @@
+{
+  "name": "Bia",
+  "decision": "reuse",
+  "decision_note": "Mikael, in the brief settled with him on 2026-12-04 (commit 171911a): 'reuse Bia (video 01's rig); stage 3 checks which expressions the script needs'",
+  "rig": "projects/01-metapsi-bia/art/rig/rig.json",
+  "needs": [
+    {"scene": 1, "need": "at her desk, low mood, tired",
+     "pose": {"mood": "low", "face": "tired"},
+     "idle": "blink-tired face and the pen layer, both in the rig"},
+    {"scene": 2, "need": "video 01's cover still (Bia in it)",
+     "files": ["projects/01-metapsi-bia/art/cover/cover.jpg"]},
+    {"scene": 3, "need": "strip of look-dev versions v1 to v6",
+     "files": ["projects/01-metapsi-bia/art/lookdev/renders/grainbook_v1.jpg",
+               "projects/01-metapsi-bia/art/lookdev/renders/grainbook_v2.jpg",
+               "projects/01-metapsi-bia/art/lookdev/renders/grainbook_v3.jpg",
+               "projects/01-metapsi-bia/art/lookdev/renders/grainbook_v4.jpg",
+               "projects/01-metapsi-bia/art/lookdev/renders/grainbook_v5.jpg",
+               "projects/01-metapsi-bia/art/lookdev/renders/grainbook_v6.jpg"]},
+    {"scene": 4, "need": "arms before and after the elbow repaint",
+     "files": ["projects/02-how-we-made-it/art/character/elbows_before.jpg",
+               "projects/02-how-we-made-it/art/character/elbows_after.jpg"],
+     "source": "rendered from projects/01-metapsi-bia/art/lookdev/grainbook_bia_tired.py at fb2e7c2^ (before) and fb2e7c2 (after, 'elbows over the desk edge'), low mood, tired face, crop x 290-790, y 1020-1400"},
+    {"scene": 6, "need": "bright mood, subtle smile",
+     "pose": {"mood": "bright", "face": "smile"},
+     "idle": "blink-smile face in the rig"}
+  ]
+}
