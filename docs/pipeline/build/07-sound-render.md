@@ -8,7 +8,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] stage_check sound: -14 LUFS, true peak -1.5 dB, no effect while the voice speaks
 - [x] stage_check render: ffprobe matches the reel spec, length = voice length, frame strip written
