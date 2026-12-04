@@ -484,3 +484,12 @@ bright orange as before), the low → bright arc back (turn on Bia's smile in s0
 is byte-identical to then. Kept from later work: still captions, the type and spacing system, numbered cautions, the
 CVV card, surfaceDark statement cards. The figure check flags the cream cards on the cream page (1.04–1.15:1), as the
 original had; kept on purpose, reported to Mikael.
+
+## Palette 'Quadro e giz' (Mikael's pick from the live picker)
+
+New theme `kit/themes/grainbook-quadro.json` (grainbook-warm stays as the original): sage page bands #d3e8dd /
+#aad5be / #7cc19d at y 480 and 1300, card #f5faf7, statement card lilac #b69acd, badges #49365e, positive #76558f,
+negative/accent #b64c48, highlight/swipe #e9bd54, muted #59465f. Same palette in both moods, so the turn on Bia's smile
+only lights the classroom art. Same timing, captions, sound and screens as the 1.2x cut. `render_cut.sh` takes THEME
+and OUTDIR. Audit: 14 shots × 3 moments, one figure flag (lilac CVV card on the green board: distinct in hue, reads
+clearly; kept).

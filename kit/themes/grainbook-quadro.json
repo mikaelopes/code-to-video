@@ -1,0 +1,104 @@
+{
+  "id": "grainbook-quadro",
+  "style": "grainbook",
+  "label": "GrainBook · Quadro e giz (Mikael)",
+  "description": "Sage page from the blackboard green, lilac statement cards, purple and brick accents; picked live by Mikael.",
+  "seed": 101,
+  "colors": {
+    "bg": "#aad5be",
+    "surface": "#f5faf7",
+    "onBg": "#241812",
+    "onSurface": "#241812",
+    "muted": "#59465f",
+    "accent": "#b64c48",
+    "accent2": "#49365e",
+    "highlight": "#e9bd54",
+    "positive": "#76558f",
+    "negative": "#b64c48",
+    "neutral": "#aad5be",
+    "line": "#241812",
+    "shadow": "#aad5be",
+    "surfaceDark": "#b69acd",
+    "swipe": "#e9bd54"
+  },
+  "fonts": {
+    "display": {
+      "family": "Fraunces",
+      "weight": 900,
+      "files": {
+        "700": "fraunces-latin-700-normal.woff2",
+        "900": "fraunces-latin-900-normal.woff2"
+      }
+    },
+    "body": {
+      "family": "Nunito",
+      "weight": 800,
+      "files": {
+        "400": "nunito-latin-400-normal.woff2",
+        "700": "nunito-latin-700-normal.woff2",
+        "800": "nunito-latin-800-normal.woff2",
+        "900": "nunito-latin-900-normal.woff2"
+      }
+    },
+    "hand": {
+      "family": "Caveat",
+      "weight": 700,
+      "files": {
+        "400": "caveat-latin-400-normal.woff2",
+        "700": "caveat-latin-700-normal.woff2"
+      }
+    }
+  },
+  "shape": {
+    "radius": 28,
+    "cardTilt": 0,
+    "lineWidth": 5,
+    "rough": 2
+  },
+  "motion": {
+    "fps": 30,
+    "steps": 2,
+    "ease": "back",
+    "jitter": 0
+  },
+  "paint": {
+    "paper": "paper",
+    "bands": [
+      "#d3e8dd",
+      "#aad5be",
+      "#7cc19d"
+    ],
+    "band_ys": [
+      480,
+      1300
+    ],
+    "glow": null
+  },
+  "moods": {
+    "low": {
+      "colors": {},
+      "bg": "bg.jpg",
+      "photoGrade": {
+        "saturate": 0.7,
+        "brightness": 0.94
+      }
+    },
+    "bright": {
+      "colors": {},
+      "paint": {
+        "paper": "paper",
+        "bands": [
+          "#d3e8dd",
+          "#aad5be",
+          "#7cc19d"
+        ],
+        "band_ys": [
+          480,
+          1300
+        ],
+        "glow": null
+      },
+      "bg": "bg-bright.jpg"
+    }
+  }
+}
