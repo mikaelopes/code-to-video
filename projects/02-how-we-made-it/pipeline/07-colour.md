@@ -1,7 +1,7 @@
 ---
 stage: 7
 id: colour
-status: at-gate
+status: done
 blocked_by: [6]
 gate: screens-colour
 round: 1
@@ -32,3 +32,4 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Gate notes
 
 <!-- Mikael's decision at the gate, word for word, and what it reopened -->
+- 2026-12-04 · approved · "B: aprovado com os créditos maiores na s07b (34 → 46 px, o tamanho de corpo); checagens de telas e cor passam de novo"

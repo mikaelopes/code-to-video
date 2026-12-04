@@ -179,7 +179,7 @@ window.SCREENS = () => {
     S.push({ id: 's07b-cta', name: 'CTA + credits', duration, mood: 'bright', layers: [
       { type: 'card', box: [X, 400, WIDE], title: 'Manda pra alguém que quer criar com IA', titleSize: 60, tilt: 0,
         color: 'highlight', at: w('Manda') - 0.1, per: (w('IA') - w('Manda')) / 7 },
-      { type: 'text', box: [X, 760, WIDE], size: 34, color: 'muted', at: w('IA'),
+      { type: 'text', box: [X, 760, WIDE], size: 46, color: 'muted', at: w('IA'),   // body size: Mikael asked for bigger credits at the gate
         html: 'Feito por Mikael Lopes com Claude (Anthropic)<br>narração com voz sintética<br>créditos: claude-drawing-skill (cloveric)' },   // K1
       ...caps(),
     ] });
