@@ -1,10 +1,10 @@
 ---
 stage: 1
 id: facts
-status: in-progress
+status: done
 blocked_by: []
 gate: none
-round: 0
+round: 2
 fails: 0
 ---
 # 01: Topic and facts
@@ -26,6 +26,8 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · fail · fidelity: 9 findings, see pipeline/reviews/01-facts-r1-fidelity.md
+- 2026-12-04 · round 2 · pass · fidelity PASS, notes for the script in pipeline/reviews/01-facts-r2-fidelity.md
 
 ## Gate notes
 
