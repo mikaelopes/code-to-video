@@ -74,14 +74,15 @@ MOTION.md                            lab-wide look and rules (D13)
 .claude/agents/<name>.md             creators and reviewers (D1), versioned
 .claude/skills/produzir-video/       orchestrator skill (versioned through a .gitignore exception;
                                      third-party skills stay out, ADR 0001)
-pipeline/templates/                  brief.md, facts.md and the nine ticket templates
+pipeline/stages.json                 the nine stages: blockers, creator, reviewers, gate, criteria (single source)
+pipeline/templates/                  brief.md, facts.md and the ticket template filled from stages.json
 tools/new_project.py                 scaffolds projects/NN-slug from the templates
 tools/stage_check.py <stage> <proj>  runs the mechanical checks of a stage, prints PASS/FAIL per criterion
 projects/NN-slug/pipeline/           the video's tickets, review logs and gate notes
 ```
 
-The video-01 tools that are tied to one project move to project-agnostic forms with the same behaviour (a
-`render_cut.sh` that takes the project). Video 01 must still render byte-identically after the move.
+The render is project-agnostic (`tools/render_cut.sh`, PROJECT/CUT/THEME/AUDIO); video 01 keeps a thin wrapper with
+its defaults and re-renders identically through it.
 
 ## Out of scope
 

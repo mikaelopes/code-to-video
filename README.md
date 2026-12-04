@@ -32,6 +32,9 @@ tools/check_kit.sh          # renders every mock screen in every theme and runs 
 
 ## Layout
 
+- `GLOSSARY.md`: the words agents and people use for the videos
+- `docs/pipeline/`: the agent pipeline's spec and build tickets
+- `pipeline/`: the nine stages and the project templates (`tools/new_project.py` scaffolds a video)
 - `docs/journal.md`: learning journal, one entry per session
 - `docs/decisions/`: short ADRs
 - `docs/credits.md`: libraries, fonts, licenses and the cited paper

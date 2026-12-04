@@ -3,6 +3,31 @@
 Written with the motion-brief-writer skill, adapted to a long video (ADR 0005). It covers stage 7 (animation per
 scene) and stage 8 (render), and it is used after the voice (stage 5) and the production art (stage 6) exist.
 
+## Video choices (as rendered in the final cut)
+
+The final cut is `out/lucas12_quadro/video01_lucas12_preview.mp4` (157.6 s), rendered by
+`projects/01-metapsi-bia/motion/render_cut.sh` with its defaults. These choices are this video's own; the lab-wide rules
+are in MOTION.md.
+
+| Choice | Value |
+|---|---|
+| Theme | `grainbook-quadro` ("Quadro e giz", Mikael's pick in the live picker) |
+| Palette | page bands #d3e8dd / #aad5be / #7cc19d (y 480, 1300) · card #f5faf7 · statement card #b69acd · badges #49365e · positive #76558f · accent/negative #b64c48 · highlight/swipe #e9bd54 · muted #59465f · text #241812 |
+| Moods | Same palette in both. The turn on Bia's smile (s08) only lights the classroom art; s09–s10 stay bright. |
+| Voice | Prof. Lucas's cloned voice (ElevenLabs), parts 01F–10F made by Mikael, joined 0.6 s apart and sped to 1.2x (`tools/join_parts.py --speed 1.2 --tag 12`). Spoken text: `script_lucas.md`. |
+| Captions | On, still captions (`style: 'subtle'`, `still: true`). |
+| Sound | Bed and effects from `tools/sound.py` (`audio/mix_lucas12.wav`, `audio/sfx_lucas12.json`), -14 LUFS. |
+| Title / theme line | "Como você se sente na escola?" / "Sentimentos na escola e sintomas de depressão na adolescência" (Prof. Lucas) |
+| Cover | `art/cover/cover.jpg`: title card in `highlight`, 88 px on two lines; source box "Estudo brasileiro com 428 adolescentes / Paidéia (2022)" at 94% |
+| Character | Bia, 15, fictional, with the "caso ilustrativo" stamp on her first appearance |
+| Topic rules | Sensitive theme: the CVV card closes the video ("Precisa conversar?", "CVV · ligue 188", "gratuito, 24 h", fact H1, to verify on cvv.org.br before release) |
+| Audience | Professionals, psychology students, school staff and the general public who care about teenagers; no statistics background assumed |
+| Credit | "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi" (the author posts the video). The lab's visual identity is not used. |
+| Link and CTA | The article, https://www.scielo.br/j/paideia/a/MDGQybXck9Pf6rmq7KZCqcg/?lang=en. CTA: save the video and send it to someone who works with teenagers. |
+
+The build prompt below is the original one, from before the voice, the palette and the length changed. Where it
+disagrees with this table, the table wins.
+
 ## Part 1: summary
 
 A 9:16 science explainer of about 3:20, in pt-BR. It follows Bia, a fictional 15-year-old ("caso ilustrativo"),

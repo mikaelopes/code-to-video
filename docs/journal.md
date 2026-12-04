@@ -514,3 +514,17 @@ not use (about 1 GB):
 - the 14 final screens: 0 issues (the lilac CVV card figure warning, as before);
 - `s08-bia` re-rendered and compared with the final shot: identical (PSNR inf).
 
+## Pipeline, ticket 01: glossary, MOTION split, templates
+
+Spec and tickets for the agent pipeline are in `docs/pipeline/` (two grilling rounds with Mikael, shaped on
+mattpocock/skills). Ticket 01:
+- `GLOSSARY.md`: cut, scene, shot, theme, mood/turn, statement card, swipe, stamp, still caption, safe zone, face
+  guard, fact, stage, ticket, frontier, gate, creator/reviewer and the two review axes, check, round, retro.
+- `MOTION.md` now holds lab-wide rules only. It also caught up with what video 01 settled: still captions, the
+  measured safe zone and centring zone, the type and spacing system, token roles instead of hex codes, and Azure as the
+  default voice. Video 01's own choices (quadro palette, the author's voice at 1.2x, title, cover, CVV) moved to
+  "Video choices" in its brief. `brand.md` is lab-wide too.
+- `pipeline/stages.json` defines the nine stages once. `tools/new_project.py` fills `pipeline/templates/` from it.
+- `tools/render_cut.sh` takes PROJECT, CUT, THEME and AUDIO. Video 01's `motion/render_cut.sh` is a wrapper with its
+  defaults. The whole final video rebuilt through it matches the final file (PSNR inf).
+
