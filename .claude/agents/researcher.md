@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Pipeline stage 1 creator. Builds a video's facts.md from its source (a paper, or this repository for a process video). Dispatched by /produzir-video with a ticket path.
+description: Pipeline stage 1 creator. Builds a video's facts.md from its source (a paper, or this repository for a process video). Dispatched by /make-video with a ticket path.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 

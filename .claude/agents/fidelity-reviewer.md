@@ -1,6 +1,6 @@
 ---
 name: fidelity-reviewer
-description: Reviewer on the Fidelity axis. Judges whether a stage's delivery matches the brief, the facts and the approved script. Dispatched by /produzir-video with a ticket path; reads, never edits.
+description: Reviewer on the Fidelity axis. Judges whether a stage's delivery matches the brief, the facts and the approved script. Dispatched by /make-video with a ticket path; reads, never edits.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

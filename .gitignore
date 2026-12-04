@@ -1,9 +1,9 @@
-# Skills de terceiros: instaladas por tools/install_skills.sh (commits fixados em skills-lock.json)
+# Third-party skills: installed by tools/install_skills.sh (commits pinned in skills-lock.json)
 .claude/skills/*
-# Nossas próprias skills ficam versionadas
-!.claude/skills/produzir-video/
+# Our own skills are versioned
+!.claude/skills/make-video/
 
-# Mídia pesada: vai para GitHub Releases
+# Heavy media: goes to GitHub Releases
 *.mp4
 *.mov
 *.wav
@@ -11,7 +11,7 @@
 projects/*/out/*
 !projects/*/out/.gitkeep
 
-# Artefatos temporários
+# Temporary artefacts
 .hyperframes/
 __pycache__/
 *.pyc
@@ -19,4 +19,4 @@ node_modules/
 .DS_Store
 kit/preview/out/
 projects/*/moodboard/snaps/
-projects/*/moodboard/live/seletor_de_cores.html
+projects/*/moodboard/live/color_picker.html

@@ -1,6 +1,6 @@
 ---
 name: tone-reviewer
-description: Critic for tone and care. Judges whether a script or screens inform without accusing, dramatising or talking down, and whether topic rules are kept. Dispatched by /produzir-video with a ticket path; reads, never edits.
+description: Critic for tone and care. Judges whether a script or screens inform without accusing, dramatising or talking down, and whether topic rules are kept. Dispatched by /make-video with a ticket path; reads, never edits.
 tools: Read, Grep, Glob
 model: sonnet
 ---

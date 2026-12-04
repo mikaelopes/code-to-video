@@ -10,12 +10,12 @@ The repo is meant to show the *process*, not only the final MP4: decisions, tool
 
 | # | Project | Status |
 |---|---|---|
-| 01 | [METAPsi · Bia](projects/01-metapsi-bia/): a ~3-min vertical (9:16) science explainer, in Brazilian Portuguese, about Dias-Viana & Noronha (2022), *life satisfaction, affects at school and depressive symptoms among adolescents* | final cut rendered (1.2x, captioned, palette Quadro e giz) · pipeline with agents in design |
+| 01 | [METAPsi · Bia](projects/01-metapsi-bia/): a ~3-min vertical (9:16) science explainer, in Brazilian Portuguese, about Dias-Viana & Noronha (2022), *life satisfaction, affects at school and depressive symptoms among adolescents* | final cut rendered (1.2x, captioned, chalk palette) · pipeline with agents in design |
 
 ## Reusable screen kit
 
 Every video shares one base: painted UI textures that match the art, deterministic HTML components (`window.seek(t)`),
-two GrainBook palettes (warm, and quadro used by video 01) with a *low → bright* mood, and an automatic accessibility gate (contrast on real pixels,
+two GrainBook palettes (warm, and chalk used by video 01) with a *low → bright* mood, and an automatic accessibility gate (contrast on real pixels,
 collisions, type size, reel safe zone). See [docs/kit.md](docs/kit.md).
 
 ![mock screens, warm palette](docs/img/kit/grainbook-warm.jpg)

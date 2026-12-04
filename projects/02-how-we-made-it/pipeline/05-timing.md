@@ -11,11 +11,11 @@ fails: 0
 
 **Deliver:** motion/timing_<cut>.json from the voice's words and the script (tools/timing.py).
 
-**Creator:** none (scripts) · **Reviewers:** none (check only) · **Check:** `python3 tools/stage_check.py timing projects/02-como-fizemos`
+**Creator:** none (scripts) · **Reviewers:** none (check only) · **Check:** `python3 tools/stage_check.py timing projects/02-how-we-made-it`
 
 ## Pointers
 
-Read these, not a summary: `projects/02-como-fizemos/brief.md`, `projects/02-como-fizemos/facts.md`, `projects/02-como-fizemos/script.md` (from stage 2 on),
+Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-how-we-made-it/facts.md`, `projects/02-how-we-made-it/script.md` (from stage 2 on),
 `MOTION.md`, `GLOSSARY.md`, `docs/pipeline/spec.md`.
 
 ## Acceptance criteria

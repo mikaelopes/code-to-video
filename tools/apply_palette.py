@@ -2,10 +2,10 @@
 
     python3 tools/apply_palette.py result.json [--theme grainbook-warm]     (or the JSON on stdin)
 
-The picker (projects/01-metapsi-bia/moodboard/live, "Copiar resultado") gives {palette, bands: [top, middle, low],
+The picker (projects/01-metapsi-bia/moodboard/live, "Copy result") gives {palette, bands: [top, middle, low],
 colors: {...}}. This writes them into the theme's bright mood (bg = the middle band), repaints the bright page with
-kit/paint/make_ui_assets.py and the picker's band masks, and prints the WCAG checks. Update MOTION.md's colour
-table from the printed values.
+kit/paint/make_ui_assets.py and the picker's band masks, and prints the WCAG checks. Record the palette in the
+video's brief.md ("Video choices").
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))

@@ -1,6 +1,6 @@
 """Mechanical checks of a pipeline stage: one entry point, one PASS/FAIL line per criterion.
 
-    python3 tools/stage_check.py <stage id> <project>      e.g.  python3 tools/stage_check.py facts projects/02-como-fizemos
+    python3 tools/stage_check.py <stage id> <project>      e.g.  python3 tools/stage_check.py facts projects/02-how-we-made-it
 
 Exit code 0 when every criterion passes, 1 when any fails, 2 when the stage has no checks built yet. Judgement
 criteria (does the hook work, what does a face read as) belong to reviewer agents, not here (spec D12).

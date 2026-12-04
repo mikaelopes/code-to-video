@@ -48,18 +48,18 @@ ART = {'floor': '#e19c67', 'sky': '#0f81e8', 'board': '#2d6347', 'shirt': '#ea68
 
 MODELS = [
     # id, name, page base (an art paint), partner hue for the dark card and badges, why
-    ('terracota', 'Terracota do piso', 'floor', 'dado',
-     'O laranja do piso, claro e menos saturado: calor de sala de aula sem virar marrom; o azul-petróleo do rodapé '
-     'dá o contraponto frio nos cartões de destaque.'),
-    ('ceu', 'Céu da janela', 'sky', 'board',
-     'O céu que a Bia vê pela janela: azul claro acalma e passa confiança (um tema de saúde mental); o verde do '
-     'quadro marca os números. O vermelho e o amarelo saltam mais sobre o frio.'),
-    ('quadro', 'Quadro e giz', 'board', 'dado',
-     'O verde do quadro clareado como papel de caderno: escola e crescimento; o azul-petróleo do rodapé fica nos '
-     'números. Mais neutro e "acadêmico".'),
-    ('coral', 'Camisa coral', 'shirt', 'dado',
-     'O coral da camisa da Bia, bem claro: o mais caloroso e próximo da personagem, um pêssego sem o amarelo; '
-     'cartões de destaque em azul-petróleo.'),
+    ('terracotta', 'Floor terracotta', 'floor', 'dado',
+     'The floor orange, lighter and less saturated: classroom warmth without turning brown; the skirting teal '
+     'gives the cool counterpoint on statement cards.'),
+    ('sky', 'Window sky', 'sky', 'board',
+     'The sky Bia sees through the window: a light blue calms and builds trust (a mental-health theme); the '
+     'blackboard green marks the numbers. Red and yellow stand out more on the cool page.'),
+    ('chalk', 'Chalkboard', 'board', 'dado',
+     'The blackboard green lightened like notebook paper: school and growth; the skirting teal goes on the '
+     'numbers. More neutral and "academic".'),
+    ('coral', 'Coral shirt', 'shirt', 'dado',
+     "Bia's coral shirt, very light: the warmest and closest to the character, a peach without the yellow; "
+     'statement cards in teal.'),
 ]
 
 
@@ -70,15 +70,15 @@ def model(mid, name, base_key, partner_key, why):
              accent2=P[700], swipe=SEMANTIC['highlight'], onBg=INK, onSurface=INK, line=INK)
     bands = [S[200], S[300], S[400]]
     checks = []
-    for label, fg, bg in [('texto no fundo (topo)', INK, bands[0]), ('texto no fundo (meio)', INK, bands[1]),
-                          ('texto no fundo (base, legenda)', INK, bands[2]), ('texto no cartão', INK, c['surface']),
-                          ('meta no cartão', c['muted'], c['surface']), ('creme no cartão escuro', LIGHT, c['surfaceDark']),
-                          ('creme no badge', LIGHT, c['accent2']), ('branco no vermelho', LIGHT, c['accent']),
-                          ('branco no azul', LIGHT, c['positive']), ('texto no amarelo', INK, c['highlight']),
-                          ('cartão sobre o fundo (forma)', c['surface'], bands[1]), ('cartão escuro sobre o fundo (forma)', c['surfaceDark'], bands[1])]:
+    for label, fg, bg in [('text on page (top)', INK, bands[0]), ('text on page (middle)', INK, bands[1]),
+                          ('text on page (bottom, caption)', INK, bands[2]), ('text on card', INK, c['surface']),
+                          ('meta on card', c['muted'], c['surface']), ('cream on statement card', LIGHT, c['surfaceDark']),
+                          ('cream on badge', LIGHT, c['accent2']), ('white on red', LIGHT, c['accent']),
+                          ('white on blue', LIGHT, c['positive']), ('text on yellow', INK, c['highlight']),
+                          ('card on page (shape)', c['surface'], bands[1]), ('statement card on page (shape)', c['surfaceDark'], bands[1])]:
         r = ratio(fg, bg)
-        shape = 'forma' in label
-        need = 1.3 if shape and 'escuro' not in label else (3.0 if shape else 4.5)
+        shape = 'shape' in label
+        need = 1.3 if shape and 'statement' not in label else (3.0 if shape else 4.5)
         checks.append({'pair': label, 'fg': fg, 'bg': bg, 'ratio': r, 'need': need, 'ok': r >= need})
     return {'id': mid, 'name': name, 'base': ART[base_key], 'base_paint': base_key, 'partner': ART[partner_key],
             'partner_paint': partner_key, 'why': why, 'scale': S, 'partner_scale': P, 'colors': c, 'bands': bands, 'checks': checks}
@@ -87,7 +87,7 @@ def model(mid, name, base_key, partner_key, why):
 def current():
     th = json.load(open('kit/themes/grainbook-warm.json'))
     c = dict(th['colors']); c.update(th['moods']['bright']['colors'])
-    return {'id': 'kraft', 'name': 'Kraft (atual)', 'why': 'A versão de agora, para comparar.', 'colors': c,
+    return {'id': 'kraft', 'name': 'Kraft (current)', 'why': 'The current version, for comparison.', 'colors': c,
             'bands': th['moods']['bright']['paint']['bands'], 'checks': []}
 
 

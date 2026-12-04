@@ -1,5 +1,5 @@
 ---
-name: produzir-video
+name: make-video
 description: Run a video project through the agent pipeline, from topic to final mp4, stopping at Mikael's five gates.
 argument-hint: "projects/NN-slug, or: novo NN slug \"title\" \"source\""
 disable-model-invocation: true

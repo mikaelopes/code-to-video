@@ -487,7 +487,7 @@ original had; kept on purpose, reported to Mikael.
 
 ## Palette 'Quadro e giz' (Mikael's pick from the live picker)
 
-New theme `kit/themes/grainbook-quadro.json` (grainbook-warm stays as the original): sage page bands #d3e8dd /
+New theme `kit/themes/grainbook-chalk.json` (grainbook-warm stays as the original): sage page bands #d3e8dd /
 #aad5be / #7cc19d at y 480 and 1300, card #f5faf7, statement card lilac #b69acd, badges #49365e, positive #76558f,
 negative/accent #b64c48, highlight/swipe #e9bd54, muted #59465f. Same palette in both moods, so the turn on Bia's smile
 only lights the classroom art. Same timing, captions, sound and screens as the 1.2x cut. `render_cut.sh` takes THEME
@@ -496,7 +496,7 @@ clearly; kept).
 
 ## Clean-up: the 1.2x Quadro cut is final
 
-Mikael took `out/lucas12_quadro/video01_lucas12_preview.mp4` as the final video and approved removing everything it does
+Mikael took `out/lucas12_chalk/video01_lucas12_preview.mp4` as the final video and approved removing everything it does
 not use (about 1 GB):
 - old renders (15 s clips, the cream, 1.0x, 1.15x and 90 s cuts, the mood demo);
 - the voice tests (edge, Kokoro, Azure, ElevenLabs premade, the 2-minute, v3, v4 and 90 s takes, scene 6 take 1);
@@ -509,7 +509,7 @@ not use (about 1 GB):
 - `tools/voice.py` (edge-tts) and `tools/voice_ab.py` (Kokoro). Their shared script reader moved to `tools/script_text.py`;
 - 18 third-party skills that were never used.
 
-`render_cut.sh` now defaults to the final video (lucas12, grainbook-quadro, the full mix). Checks after the clean-up:
+`render_cut.sh` now defaults to the final video (lucas12, grainbook-chalk, the full mix). Checks after the clean-up:
 - kit gate: 22 screens, 0 issues, and every known-bad fixture is still caught;
 - the 14 final screens: 0 issues (the lilac CVV card figure warning, as before);
 - `s08-bia` re-rendered and compared with the final shot: identical (PSNR inf).
@@ -544,9 +544,28 @@ mattpocock/skills). Ticket 01:
   - wrong transitions are refused;
   - state and logs survive a save.
 - `tools/stage_check.py` is the one entry point for mechanical checks. Its stages are filled in by tickets 03–07.
-- `/produzir-video` (`.claude/skills/produzir-video/SKILL.md`) has numbered steps, each ending on a completion
+- `/make-video` (`.claude/skills/make-video/SKILL.md`) has numbered steps, each ending on a completion
   criterion. Creators and reviewers get pointers, never summaries. The axes are reported apart. Gates are never passed
   in the turn they are reached. The `.gitignore` versions this skill and still keeps third-party skills out
   (ADR 0001).
-- Pilot scaffolded: `projects/02-como-fizemos`, frontier = stage 1.
+- Pilot scaffolded: `projects/02-how-we-made-it`, frontier = stage 1.
+
+## Language policy slip, fixed and guarded
+
+Mikael caught it: the pipeline work had put Portuguese into names and references, against ADR 0002.
+- **Renamed:**
+  - `/produzir-video` → `/make-video`;
+  - `projects/02-como-fizemos` → `projects/02-how-we-made-it`;
+  - theme `grainbook-quadro` → `grainbook-chalk`, with its assets and the `out/lucas12_chalk` folder;
+  - `seletor_de_cores.html` → `color_picker.html`.
+- **Translated:**
+  - the `.gitignore` comments;
+  - the picker's interface, its preset names and the palette tool's notes.
+- **Guard:** a new test, `test_language_policy.py`, checks tracked paths and the pipeline's own text. It caught the old
+  bundle the moment it was staged by mistake.
+- **Checks after the change:**
+  - kit gate: 22 screens, 0 issues;
+  - video 01's `s08-bia` re-rendered with `grainbook-chalk`: identical to the final shot (PSNR inf);
+  - the rebuilt picker loads with no errors;
+  - 18 tests pass.
 

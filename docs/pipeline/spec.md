@@ -21,7 +21,7 @@ We want the same process as a repeatable flow for any video of the lab:
 
 | # | Decision |
 |---|---|
-| D1 | Creators and reviewers are **subagents** in `.claude/agents/` (versioned). The orchestrator is a user-invoked skill, **`/produzir-video`**. Every subagent starts with a fresh context and gets **context pointers** (paths to brief, facts, script, MOTION.md, the ticket), never a summary. |
+| D1 | Creators and reviewers are **subagents** in `.claude/agents/` (versioned). The orchestrator is a user-invoked skill, **`/make-video`**. Every subagent starts with a fresh context and gets **context pointers** (paths to brief, facts, script, MOTION.md, the ticket), never a summary. |
 | D2 | A video's tasks are **tickets** in `projects/NN-slug/pipeline/NN-stage.md`, each with *blocked by*, acceptance criteria, status, a review log and a round counter. |
 | D3 | **Five gates** (⏸): script, character, voice, screens + colour, final. Everything else moves on its own when the reviewers pass. |
 | D4 | Default narrator: **Azure Thalita** (`tools/voice_azure.py`, SSML pauses). ElevenLabs is an optional swap, tested after the first version if needed. Out of scope for now. |
@@ -72,7 +72,7 @@ them at once.
 GLOSSARY.md                          vocabulary (D6)
 MOTION.md                            lab-wide look and rules (D13)
 .claude/agents/<name>.md             creators and reviewers (D1), versioned
-.claude/skills/produzir-video/       orchestrator skill (versioned through a .gitignore exception;
+.claude/skills/make-video/       orchestrator skill (versioned through a .gitignore exception;
                                      third-party skills stay out, ADR 0001)
 pipeline/stages.json                 the nine stages: blockers, creator, reviewers, gate, criteria (single source)
 pipeline/templates/                  brief.md, facts.md and the ticket template filled from stages.json
@@ -93,7 +93,7 @@ its defaults and re-renders identically through it.
 
 ## Done when
 
-- The pilot video exists, made through `/produzir-video` from scaffold to final mp4.
+- The pilot video exists, made through `/make-video` from scaffold to final mp4.
 - It stopped at each of the five gates.
 - Every ticket closed with its review log.
 - A retro was run at the end.

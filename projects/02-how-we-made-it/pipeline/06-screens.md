@@ -11,11 +11,11 @@ fails: 0
 
 **Deliver:** motion/scenes_<cut>.js: one kit screen per shot, every entrance on a word of the voice.
 
-**Creator:** scene-director · **Reviewers:** standards-reviewer, fidelity-reviewer, visual-reviewer · **Check:** `python3 tools/stage_check.py screens projects/02-como-fizemos`
+**Creator:** scene-director · **Reviewers:** standards-reviewer, fidelity-reviewer, visual-reviewer · **Check:** `python3 tools/stage_check.py screens projects/02-how-we-made-it`
 
 ## Pointers
 
-Read these, not a summary: `projects/02-como-fizemos/brief.md`, `projects/02-como-fizemos/facts.md`, `projects/02-como-fizemos/script.md` (from stage 2 on),
+Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-how-we-made-it/facts.md`, `projects/02-how-we-made-it/script.md` (from stage 2 on),
 `MOTION.md`, `GLOSSARY.md`, `docs/pipeline/spec.md`.
 
 ## Acceptance criteria

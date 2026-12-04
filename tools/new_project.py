@@ -1,6 +1,6 @@
 """Scaffold a video project from pipeline/templates and pipeline/stages.json.
 
-    python3 tools/new_project.py 02 como-fizemos --title "Como fizemos" --source "this repository: docs/journal.md, docs/decisions/, git log"
+    python3 tools/new_project.py 02 how-we-made-it --title "Como fizemos" --source "this repository: docs/journal.md, docs/decisions/, git log"
 
 Creates projects/NN-slug/ with brief.md, facts.md, the nine stage tickets in pipeline/ (stage 1 ready, the rest
 blocked), and empty art/, audio/, motion/, out/, voice/ folders. Refuses to touch a folder that already exists.

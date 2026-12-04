@@ -1,6 +1,6 @@
 ---
 name: hook-reviewer
-description: Stage-2 critic for short-form video. Judges a script's hook, retention and call to action. Dispatched by /produzir-video with a ticket path; reads, never edits.
+description: Stage-2 critic for short-form video. Judges a script's hook, retention and call to action. Dispatched by /make-video with a ticket path; reads, never edits.
 tools: Read, Grep, Glob
 model: sonnet
 ---

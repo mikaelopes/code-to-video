@@ -5,13 +5,13 @@ scene) and stage 8 (render), and it is used after the voice (stage 5) and the pr
 
 ## Video choices (as rendered in the final cut)
 
-The final cut is `out/lucas12_quadro/video01_lucas12_preview.mp4` (157.6 s), rendered by
+The final cut is `out/lucas12_chalk/video01_lucas12_preview.mp4` (157.6 s), rendered by
 `projects/01-metapsi-bia/motion/render_cut.sh` with its defaults. These choices are this video's own; the lab-wide rules
 are in MOTION.md.
 
 | Choice | Value |
 |---|---|
-| Theme | `grainbook-quadro` ("Quadro e giz", Mikael's pick in the live picker) |
+| Theme | `grainbook-chalk` ("Quadro e giz", Mikael's pick in the live picker) |
 | Palette | page bands #d3e8dd / #aad5be / #7cc19d (y 480, 1300) · card #f5faf7 · statement card #b69acd · badges #49365e · positive #76558f · accent/negative #b64c48 · highlight/swipe #e9bd54 · muted #59465f · text #241812 |
 | Moods | Same palette in both. The turn on Bia's smile (s08) only lights the classroom art; s09–s10 stay bright. |
 | Voice | Prof. Lucas's cloned voice (ElevenLabs), parts 01F–10F made by Mikael, joined 0.6 s apart and sped to 1.2x (`tools/join_parts.py --speed 1.2 --tag 12`). Spoken text: `script_lucas.md`. |

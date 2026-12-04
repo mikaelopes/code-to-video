@@ -1,7 +1,7 @@
 [
  {
   "id": "kraft",
-  "name": "Kraft (atual)",
+  "name": "Kraft (current)",
   "bands": [
    "#debc9a",
    "#daae8c",
@@ -21,8 +21,8 @@
   }
  },
  {
-  "id": "terracota",
-  "name": "Terracota do piso",
+  "id": "terracotta",
+  "name": "Floor terracotta",
   "bands": [
    "#f1dbcb",
    "#e6ba99",
@@ -42,8 +42,8 @@
   }
  },
  {
-  "id": "ceu",
-  "name": "Céu da janela",
+  "id": "sky",
+  "name": "Window sky",
   "bands": [
    "#c5dff7",
    "#8dc2f2",
@@ -63,8 +63,8 @@
   }
  },
  {
-  "id": "quadro",
-  "name": "Quadro e giz",
+  "id": "chalk",
+  "name": "Chalkboard",
   "bands": [
    "#d3e8dd",
    "#aad5be",
@@ -85,7 +85,7 @@
  },
  {
   "id": "coral",
-  "name": "Camisa coral",
+  "name": "Coral shirt",
   "bands": [
    "#f4cfc8",
    "#eca192",

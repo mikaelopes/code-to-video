@@ -1,6 +1,6 @@
 """bundle_live.py: the live colour picker as one self-contained HTML file (kit, fonts, masks, data inlined).
 
-    python3 tools/bundle_live.py projects/01-metapsi-bia/moodboard/live  ->  <dir>/seletor_de_cores.html
+    python3 tools/bundle_live.py projects/01-metapsi-bia/moodboard/live  ->  <dir>/color_picker.html
 
 The page in <dir>/index.html loads the kit and its files by path (to serve from a folder). This inlines
 kit.js (its theme, bg.json, font and mask URLs swapped for embedded data), kit.css, screens.json,
@@ -35,5 +35,5 @@ a_ = '-webkit-mask-image:url(page/band${i}.png);mask-image:url(page/band${i}.png
 assert a_ in html; html = html.replace(a_, '-webkit-mask-image:url(${window.__BANDS[i]});mask-image:url(${window.__BANDS[i]})')
 html = html.replace('<script>window.__THEME=', '<script>window.__BANDS=' + bands + ';window.__THEME=', 1)
 html = html.replace('url(page/texture.jpg)', f'url({uri(D / "page/texture.jpg", "image/jpeg")})')
-out = D / 'seletor_de_cores.html'; out.write_text(html)
+out = D / 'color_picker.html'; out.write_text(html)
 print(f'{out}: {len(html) // 1024} KB')

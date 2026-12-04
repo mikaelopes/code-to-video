@@ -11,11 +11,11 @@ fails: 0
 
 **Deliver:** script.md: scenes with narration, on-screen text and a shot list, every number with its fact ID; an Azure audio preview for the gate.
 
-**Creator:** scriptwriter · **Reviewers:** fidelity-reviewer, hook-reviewer, tone-reviewer · **Check:** `python3 tools/stage_check.py script projects/02-como-fizemos`
+**Creator:** scriptwriter · **Reviewers:** fidelity-reviewer, hook-reviewer, tone-reviewer · **Check:** `python3 tools/stage_check.py script projects/02-how-we-made-it`
 
 ## Pointers
 
-Read these, not a summary: `projects/02-como-fizemos/brief.md`, `projects/02-como-fizemos/facts.md`, `projects/02-como-fizemos/script.md` (from stage 2 on),
+Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-how-we-made-it/facts.md`, `projects/02-how-we-made-it/script.md` (from stage 2 on),
 `MOTION.md`, `GLOSSARY.md`, `docs/pipeline/spec.md`.
 
 ## Acceptance criteria

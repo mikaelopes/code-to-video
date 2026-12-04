@@ -1,6 +1,6 @@
 ---
 name: scriptwriter
-description: Pipeline stage 2 creator. Writes a video's script.md (scenes, narration, on-screen text, shot list) from its brief and facts. Dispatched by /produzir-video with a ticket path.
+description: Pipeline stage 2 creator. Writes a video's script.md (scenes, narration, on-screen text, shot list) from its brief and facts. Dispatched by /make-video with a ticket path.
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
