@@ -1,7 +1,7 @@
 ---
 stage: 9
 id: render
-status: ready
+status: in-progress
 blocked_by: [7, 8]
 gate: final
 round: 0

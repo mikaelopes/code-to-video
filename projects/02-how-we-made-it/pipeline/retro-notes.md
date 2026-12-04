@@ -39,3 +39,6 @@
   screens would make the gate's fine tuning concrete.
 - Stage 6 on video 01: the screens check flags "2022" (the paper's year is in the facts header, not in a fact row).
   Older videos are not re-checked, but the facts template should say that a year shown on screen needs a row.
+- Build ticket 07 said "no effect while the voice speaks"; MOTION §6 says effects sit "under the voice". The written
+  rule won: the check keeps effects 6 dB under the voice's speech level (pilot: 6.9 dB). Align spec.md with MOTION.
+- render_cut.sh's duration estimate uses 0.25 s a frame; measure the pilot's real time and update SEC_PER_FRAME.
