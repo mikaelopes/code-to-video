@@ -154,6 +154,90 @@ def check_script(project):
     return res
 
 
+# ---------- stage 4: voice
+
+FUNCTION_WORDS = {'a', 'o', 'as', 'os', 'um', 'uma', 'uns', 'umas', 'e', 'é', 'de', 'da', 'do', 'das', 'dos', 'em', 'na',
+                  'no', 'nas', 'nos', 'num', 'numa', 'com', 'que', 'se', 'pra', 'para', 'pro', 'por', 'pela', 'pelo',
+                  'ou', 'mas', 'ao', 'à', 'aos', 'lá', 'aí', 'já'}
+PAUSE_SLACK = 0.02     # silencedetect's resolution, in seconds
+
+
+def script_sha1(project):
+    import hashlib
+    return hashlib.sha1((project / 'script.md').read_bytes()).hexdigest()
+
+
+def stale_voice(project):
+    """True when the script changed after the voice was built (spec D10), None when there is no voice yet."""
+    m = project / 'voice' / 'manifest.json'
+    if not m.exists():
+        return None
+    import json
+    return json.load(open(m))['script_sha1'] != script_sha1(project)
+
+
+def accepted(ref, hyp, heard_as):
+    """A Whisper difference that is not a voice error: only function words, or a hearing listed under heard_as."""
+    if all(w in FUNCTION_WORDS for w in (ref + ' ' + hyp).split()):
+        return True
+    forms = heard_as.get(ref) or heard_as.get(ref.capitalize()) or []
+    forms = [forms] if isinstance(forms, str) else forms
+    return any(' '.join(re.findall(r'[\wà-ÿ]+', f.lower())) == hyp for f in forms)
+
+
+@check('voice')
+def check_voice(project):
+    import json
+    mp = project / 'voice' / 'manifest.json'
+    if not mp.exists():
+        return [('voice/manifest.json exists (tools/voice_build.py)', False, '')]
+    m = json.load(open(mp))
+    lex = json.load(open(project / 'voice' / 'pronunciation.json', encoding='utf-8'))
+    res = [('the voice was built from the current script (D10)', not stale_voice(project),
+            'script.md changed since: rebuild the voice' if stale_voice(project) else '')]
+    errs = [f"scene {s['n']}: \"{r}\" heard \"{h}\"" for s in m['scenes'] for r, h in s['differences']
+            if not accepted(r, h, lex.get('heard_as', {}))]
+    res.append(('Whisper: 0 errors in content words', not errs, '; '.join(errs)))
+    gap = lex['min_gap']
+    short = [f"scene {s['n']} after \"{p['after']}\": {p['gap']} s < {gap[p['kind']]} s" for s in m['scenes'] for p in s['pauses']
+             if p['gap'] < gap[p['kind']] - PAUSE_SLACK]
+    res.append(('pauses follow min_gap', not short, '; '.join(short)))
+    ticket = next((project / 'pipeline').glob('04-*.md'), None)
+    logged = bool(ticket and re.search(r'length [\d.]+ s', ticket.read_text()))
+    res.append(('length logged in this ticket', logged, f"{m['length_s']} s"))
+    return res
+
+
+# ---------- stage 5: timing
+
+@check('timing')
+def check_timing(project):
+    import json
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from timing import script_words
+    files = sorted((project / 'motion').glob('timing_*.json'))
+    if not files:
+        return [('motion/timing_<cut>.json exists (tools/timing.py)', False, '')]
+    sw = script_words(project / 'script.md')
+    res = [('the voice was built from the current script (D10)', not stale_voice(project),
+            'script.md changed since: rebuild the voice, then the timing' if stale_voice(project) else '')]
+    for f in files:
+        T = json.load(open(f))
+        words = [w for s in T['shots'] for w in s['words']]
+        timed = len(words) == len(sw) and [w['w'] for w in words] == sw and all(
+            isinstance(w.get('t'), (int, float)) and w['e'] >= w['t'] for w in words)
+        res.append((f'{f.name}: every script word has a time', timed, f'{len(words)} timed, script has {len(sw)}'))
+        bad = []
+        for s in T['shots']:
+            for c in s['captions']:
+                last = c['words'][-1]['w']
+                core = re.sub(r'[^\wà-ÿ]', '', last.lower())
+                if core == 'de' or (re.match(r'[\d]', last) and not re.search(r'[.?!:,]$', last)):
+                    bad.append(f"{s['id']}: ...{' '.join(w['w'] for w in c['words'][-3:])}")
+        res.append((f"{f.name}: no caption line ends on 'de' or a number", not bad, '; '.join(bad)))
+    return res
+
+
 def run(stage, project):
     if stage not in CHECKS:
         print(f'{stage}: no checks built yet')

@@ -1,0 +1,168 @@
+{
+ "script_sha1": "47a0bea578ea61c5229d723381366f023579a68f",
+ "voice": "pt-BR-ThalitaMultilingualNeural",
+ "rate": "+8%",
+ "gap": 0.6,
+ "speed": null,
+ "track": "audio/voice/full.wav",
+ "words": "voice/words.json",
+ "length_s": 54.89,
+ "scenes": [
+  {
+   "n": 1,
+   "duration": 8.976,
+   "heard": "Nenhum pixel deste vídeo saiu de um gerador de imagens. Mas ele foi feito com IA. Então, quem decide?",
+   "differences": [],
+   "pauses": [
+    {
+     "after": "imagens.",
+     "kind": "turn",
+     "gap": 1.374
+    },
+    {
+     "after": "IA.",
+     "kind": "turn",
+     "gap": 1.344
+    },
+    {
+     "after": "Então,",
+     "kind": "comma",
+     "gap": 0.331
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "duration": 4.704,
+   "heard": "O laboratório começou com outro vídeo, feito com o Claude, uma IA.",
+   "differences": [],
+   "pauses": [
+    {
+     "after": "vídeo,",
+     "kind": "comma",
+     "gap": 0.342
+    },
+    {
+     "after": "Claude,",
+     "kind": "comma",
+     "gap": 0.332
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "duration": 7.752,
+   "heard": "A Bia, nossa personagem, as telas e até a música. Tudo feito em código, com instruções escritas.",
+   "differences": [],
+   "pauses": [
+    {
+     "after": "Bia,",
+     "kind": "comma",
+     "gap": 0.325
+    },
+    {
+     "after": "personagem,",
+     "kind": "comma",
+     "gap": 0.33
+    },
+    {
+     "after": "música:",
+     "kind": "colon",
+     "gap": 0.556
+    },
+    {
+     "after": "código,",
+     "kind": "comma",
+     "gap": 0.314
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "duration": 6.528,
+   "heard": "Mas tem coisa que só o olho humano vê. A Bia não tinha cutover-los. E o autor deste vídeo notou.",
+   "differences": [
+    [
+     "cotovelos",
+     "cutover los"
+    ]
+   ],
+   "pauses": [
+    {
+     "after": "vê:",
+     "kind": "colon",
+     "gap": 0.557
+    },
+    {
+     "after": "cotovelos,",
+     "kind": "comma",
+     "gap": 0.346
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "duration": 5.976,
+   "heard": "Um teste confere-se, cada texto dá para ler. O resto, quem confere é o autor.",
+   "differences": [],
+   "pauses": [
+    {
+     "after": "ler.",
+     "kind": "sentence",
+     "gap": 1.036
+    },
+    {
+     "after": "resto,",
+     "kind": "comma",
+     "gap": 0.351
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "duration": 9.84,
+   "heard": "A IA pinta, monta e confere, mas há cinco paradas em que alguém decide. Até esta voz sintética foi escolhida de ouvido.",
+   "differences": [],
+   "pauses": [
+    {
+     "after": "pinta,",
+     "kind": "comma",
+     "gap": 0.334
+    },
+    {
+     "after": "confere.",
+     "kind": "turn",
+     "gap": 1.381
+    },
+    {
+     "after": "decide.",
+     "kind": "sentence",
+     "gap": 1.071
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "duration": 6.912,
+   "heard": "Cada pixel é código. E quem decide a pessoa? Manda para alguém que quer criar com IA.",
+   "differences": [
+    [
+     "é",
+     ""
+    ]
+   ],
+   "pauses": [
+    {
+     "after": "código.",
+     "kind": "sentence",
+     "gap": 1.054
+    },
+    {
+     "after": "pessoa.",
+     "kind": "sentence",
+     "gap": 1.062
+    }
+   ]
+  }
+ ]
+}

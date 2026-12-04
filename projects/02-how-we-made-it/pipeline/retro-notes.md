@@ -15,3 +15,11 @@
 - Gate answer "B" (approve with the reviewers' optional edits): the orchestrator applied four wording edits, re-ran both
   checks and approved without another review round. Decide whether that is allowed for wording-only edits, and say so
   in the skill.
+- Stage 4: Azure Thalita reads "IA" as "inteligência artificial" (about 1.3 s, where "i-á" takes about 0.3 s), so the
+  caption and the voice disagreed. The Whisper check caught it, and `azure_sub {"IA": "i á"}` fixed it. Consider making
+  it a lab-wide default in the pronunciation template.
+- Stage 4: Whisper word times drift by up to 0.5 s between runs. The same 1 s break measured 0.96 s, then 0.42 s.
+  Pauses are now measured in the audio (silencedetect), and Whisper only places them. Whisper's spellings also vary
+  per run (cutovê-los, cutover los), so heard_as takes a list.
+- Stage 4: the names Whisper misheard ("Claude" as "clode") went away once the script's names were passed to it as
+  vocabulary.

@@ -29,6 +29,9 @@ Run `board` and tell Mikael, one short line per ticket that is not done, where t
 
 Done when Mikael has seen the board.
 
+A voice or timing row marked **STALE** means script.md changed after the voice was built (spec D10). Treat it as a
+script rejection: rebuild the voice, then the timing, before anything downstream uses them.
+
 ### 3. Work the frontier
 
 Start every ticket on the frontier at once (character and voice run together, colour and sound run together). For each

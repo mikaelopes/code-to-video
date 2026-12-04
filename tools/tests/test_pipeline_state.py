@@ -99,3 +99,13 @@ def test_state_and_logs_survive_a_save(proj):
     assert b2.t[1]['meta']['round'] == 1 and b2.t[1]['meta']['fails'] == 1
     assert 'round 1 · fail · missing quote' in b2.t[1]['body']
     assert b2.t[1]['body'].index('missing quote') < b2.t[1]['body'].index('## Gate notes')
+
+
+def test_the_board_flags_a_voice_built_from_an_older_script(proj):
+    b = Board(proj)
+    for n in (1, 2):
+        walk_to_done(b, n)
+    (proj / 'script.md').write_text('# v1\n')
+    (proj / 'voice' / 'manifest.json').write_text('{"script_sha1": "an older script"}')
+    assert b.stale() == [4]                   # voice is ready; timing is still blocked, so nothing to flag there
+    assert 'STALE' in b.board().splitlines()[3]

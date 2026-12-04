@@ -9,7 +9,7 @@ fails: 0
 ---
 # 05: Timing
 
-**Deliver:** motion/timing_<cut>.json from the voice's words and the script (tools/timing.py).
+**Deliver:** motion/timing_<cut>.json from the voice's words and the script: `python3 tools/timing.py projects/02-how-we-made-it --script script.md --words voice/words.json --shots motion/shots_main.json --out motion/timing_main.json` (no shot list yet: one shot per scene).
 
 **Creator:** none (scripts) · **Reviewers:** none (check only) · **Check:** `python3 tools/stage_check.py timing projects/02-how-we-made-it`
 

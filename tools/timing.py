@@ -7,7 +7,7 @@ The script's own words (with their punctuation and spelling) get the times of th
 Whisper split or misheard ("0" ",80", "incansada") are matched by position, and any word left without a match gets a
 time interpolated between its neighbours, so every script word has a time.
 
-shots_<cut>.json lists the shots in order: {"id": "s01", "from": "Capaz,"} or {"id": ..., "from": "mediu", "nth": 1}.
+shots_<cut>.json lists the shots in order (when it does not exist yet, it is written with one shot per scene): {"id": "s01", "from": "Capaz,"} or {"id": ..., "from": "mediu", "nth": 1}.
 A shot starts `lead` seconds before its first word (or at 0) and ends where the next one starts; the last shot holds
 `tail` seconds after the voice. Captions are split into chunks of at most `cap_words` words, breaking after
 punctuation, and each chunk carries its words with times relative to the shot.
@@ -86,6 +86,22 @@ def chunks(words, n):
     return out
 
 
+def scene_shots(script, out):
+    """Before the screens stage, one shot per script scene: id sNN-<title slug>, starting at the scene's first words."""
+    text = Path(script).read_text()
+    sw = script_words(script)
+    shots, at = [], 0
+    for m in re.finditer(r'^## (\d+)\. (.*?)\n\*\*Narration:\*\* "(.*?)"\n', text, re.S | re.M):
+        first = m.group(3).split()[:3]
+        i = next(i for i in range(at, len(sw)) if sw[i:i + 3] == first)
+        nth = sum(1 for k in range(i) if sw[k:k + 3] == first)
+        slug = re.sub(r'[^a-z0-9]+', '-', m.group(2).lower()).strip('-')[:24].strip('-')
+        shots.append({'id': f's{int(m.group(1)):02d}-{slug}', 'from': ' '.join(first)} | ({'nth': nth} if nth else {}))
+        at = i + 1
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    json.dump(shots, open(out, 'w'), ensure_ascii=False, indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('project'); ap.add_argument('--script', required=True); ap.add_argument('--words', required=True)
@@ -97,6 +113,9 @@ def main():
     P = Path(a.project)
     sw, ww = script_words(P / a.script), whisper_words(P / a.words)
     times = align(sw, ww)
+    if not (P / a.shots).exists():
+        scene_shots(P / a.script, P / a.shots)
+        print(f'{a.shots}: one shot per scene (the screens stage splits them)')
     shots = json.load(open(P / a.shots))
     starts = []
     for sh in shots:

@@ -1,15 +1,15 @@
 ---
 stage: 4
 id: voice
-status: ready
+status: at-gate
 blocked_by: [2]
 gate: voice
-round: 0
+round: 1
 fails: 0
 ---
 # 04: Voice
 
-**Deliver:** The narration (default Azure Thalita, tools/voice_azure.py), its word timings and the Whisper report.
+**Deliver:** The narration, its word timings and the Whisper report: `python3 tools/voice_build.py projects/02-how-we-made-it` (default Azure Thalita; writes voice/manifest.json, voice/words.json and voice/whisper_report.md, and logs the length here).
 
 **Creator:** none (scripts) · **Reviewers:** none (check only) · **Check:** `python3 tools/stage_check.py voice projects/02-how-we-made-it`
 
@@ -27,6 +27,8 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · voice built · length 54.89 s · pt-BR-ThalitaMultilingualNeural +8% · voice/whisper_report.md
+- 2026-12-04 · round 1 · pass · check: Whisper 0 content-word errors (cotovelos accepted as Whisper's spelling, pending Mikael's ear), pauses all over min_gap, 54.89 s
 
 ## Gate notes
 

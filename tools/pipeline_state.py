@@ -146,10 +146,20 @@ class Board:
         for x in self.t.values():
             x['file'].write_text(_render(x['meta'], x['body']))
 
+    def stale(self):
+        """Voice and timing stages whose voice no longer matches script.md (spec D10): a script edited outside a gate
+        rejection. The fix is the same as a rejection: rebuild the voice, then the timing."""
+        from stage_check import stale_voice
+        if not stale_voice(self.dir.parent):
+            return []
+        return [n for n, x in self.t.items() if x['meta']['id'] in ('voice', 'timing') and x['meta']['status'] != 'blocked']
+
     def board(self):
+        stale = self.stale()
         rows = [f"{n:>2}  {x['meta']['id']:<10} {x['meta']['status']:<13} blocked by {x['meta']['blocked_by'] or '-'}"
                 f"{'  gate: ' + x['meta']['gate'] if x['meta']['gate'] not in ('none', None) else ''}"
                 f"{'  round ' + str(x['meta']['round']) if x['meta']['round'] else ''}"
+                f"{'  STALE: script changed since the voice was built' if n in stale else ''}"
                 for n, x in sorted(self.t.items())]
         return '\n'.join(rows) + f"\nfrontier: {self.frontier() or 'none'}"
 

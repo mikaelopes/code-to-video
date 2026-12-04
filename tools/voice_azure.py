@@ -19,6 +19,12 @@ VOICE = 'pt-BR-ThalitaMultilingualNeural'
 TURNS = ('E se', 'Mas', 'Agora', 'Então', 'De volta', 'Um:', 'Dois:', 'Três:', 'Quatro')
 
 
+def break_kind(mark, rest):
+    """The min_gap key of a pause: the mark, or 'turn' when a sentence ends before a turn such as "Mas"."""
+    kind = {',': 'comma', ':': 'colon', ';': 'colon', '?': 'question'}.get(mark, 'sentence')
+    return 'turn' if kind in ('sentence', 'question') and rest.startswith(TURNS) else kind
+
+
 def ssml(text, voice, lex, rate):
     gap = lex['min_gap']
     sub = lex.get('azure_sub', {}); ipa = lex.get('azure_ipa', {})
@@ -30,10 +36,7 @@ def ssml(text, voice, lex, rate):
         elif t in sub:
             out.append(f'<sub alias="{escape(sub[t])}">{escape(t)}</sub>')
         elif t in ',:;.?!':
-            rest = ' '.join(toks[i + 1:i + 3])
-            kind = {',': 'comma', ':': 'colon', ';': 'colon', '?': 'question'}.get(t, 'sentence')
-            if kind in ('sentence', 'question') and rest.startswith(TURNS):
-                kind = 'turn'
+            kind = break_kind(t, ' '.join(toks[i + 1:i + 3]))
             out[-1] += escape(t)
             if i + 1 < len(toks):
                 out.append(f'<break time="{int(gap[kind] * 1000)}ms"/>')

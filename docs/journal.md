@@ -588,3 +588,29 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
 - **Audio preview:** Azure Thalita at +8%, 58.2 s, kept out of git. The length check estimated about 67 s, so the
   estimator runs long.
 - **Frontier:** stage 3 (character, reusing Bia) and stage 4 (voice).
+
+## Pipeline, ticket 04: voice and timing, up to the pilot's voice gate
+
+- **`tools/voice_build.py`:**
+  - voices each scene with Azure Thalita;
+  - runs Whisper with word times, giving it the script's names as vocabulary;
+  - measures the pause after each mark in the audio itself (ffmpeg silencedetect), because Whisper's word edges
+    drift too much to measure pauses;
+  - joins the scenes (`join_parts.py`);
+  - writes `voice/manifest.json` (with the script's sha1), `voice/words.json` and `voice/whisper_report.md`;
+  - logs the length in the ticket.
+- **`check_voice`:**
+  - built from the current script;
+  - 0 Whisper errors in content words (function words and `heard_as` hearings accepted);
+  - every pause at or over `min_gap`;
+  - length logged.
+- **`check_timing`:**
+  - every script word timed, in order;
+  - no caption line ending on "de" or a number.
+- **`timing.py`:** writes one shot per scene when there is no shot list yet.
+- **D10:** a voice built from an older script shows as STALE on the board and fails both checks.
+- **Tests:** 28 pass.
+- **The check's first catch:** Thalita said "inteligência artificial" for "IA", so the captions would not have matched
+  the voice. `azure_sub` now makes her read "i-á".
+- **Pilot:** 54.89 s; Whisper report clean; shortest pause 0.31 s for a 0.28 s comma. The pilot is at ⏸ voice, and
+  timing is built and passing (stage 5 waits on the gate).

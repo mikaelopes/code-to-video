@@ -21,5 +21,6 @@ kit/preview/out/
 projects/*/moodboard/snaps/
 projects/*/moodboard/live/color_picker.html
 
-# generated audio previews (ssml, concat lists) stay local
+# generated audio (previews, per-scene voice parts and their word files) stays local
 projects/*/audio/preview/
+projects/*/audio/voice/
