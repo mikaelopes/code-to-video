@@ -1,7 +1,7 @@
 ---
 stage: 2
 id: script
-status: ready
+status: in-progress
 blocked_by: [1]
 gate: script
 round: 0
