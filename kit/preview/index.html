@@ -26,7 +26,9 @@
   const screens = window.SCREENS(theme);
   const root = document.getElementById('root');
   const safe = q.get('safe') === '1';
-  const tOf = (sc) => (q.get('t') && q.get('t') !== 'end' ? parseFloat(q.get('t')) : sc.duration);
+  // t: seconds, 'end', or 'f<fraction>' of the screen's duration (f0.3 = 30% in)
+  const tOf = (sc) => { const v = q.get('t'); if (!v || v === 'end') return sc.duration;
+    return v[0] === 'f' ? parseFloat(v.slice(1)) * sc.duration : parseFloat(v); };
   if (q.get('screen')) {
     document.body.className = 'single';
     const sc = screens.find((s) => s.id === q.get('screen'));

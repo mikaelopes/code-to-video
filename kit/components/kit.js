@@ -799,7 +799,7 @@
       const range = document.createRange(); range.selectNodeContents(tn);
       for (const r of range.getClientRects()) {
         if (r.width < 2) continue;
-        texts.push({ text: tn.textContent.trim().slice(0, 40), ...rel(r), color: cs.color, size: parseFloat(cs.fontSize),
+        texts.push({ text: tn.textContent.trim().slice(0, 40), full: tn.textContent.trim(), ...rel(r), color: cs.color, size: parseFloat(cs.fontSize),
           weight: +cs.fontWeight || 400, layer: layerOf(e), type: typeOf(e), opacity: op, node, anc: ancestors(e) });
       }
     }

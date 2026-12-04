@@ -81,3 +81,15 @@ def test_a_script_over_the_ceiling_fails(tmp_path):
 def test_a_brief_without_a_ceiling_fails(tmp_path):
     script = '## 1. Short\n**Narration:** "Oi."\n\nOn screen: nothing\n'
     assert verdicts(sc.check_script(make(tmp_path, GOOD_ROW, script, ceiling='')))["estimated length within the brief's ceiling"] is False
+
+
+def test_an_on_screen_number_not_in_facts_is_flagged():
+    texts = [{'full': '428 adolescentes', 'type': 'card'}, {'full': 'Paidéia (2022)', 'type': 'card'},
+             {'full': 'Paidéia, 32, e3203', 'type': 'source'}]
+    bad = sc.unsourced_numbers(texts, '428 adolescentes · idade 14,88')
+    assert bad == {'"2022" in "Paidéia (2022)"'}       # parentheses count on screen; a citation line does not
+
+
+def test_colour_values_in_a_scenes_file_are_found_outside_comments():
+    src = "// accent #ff0000 is in the theme\n{ type: 'card', color: 'highlight' }, { type: 'chip', color: '#e0c' }"
+    assert sc.colour_values(src) == ['#e0c']

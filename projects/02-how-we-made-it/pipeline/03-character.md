@@ -1,7 +1,7 @@
 ---
 stage: 3
 id: character
-status: at-gate
+status: done
 blocked_by: [2]
 gate: character
 round: 1
@@ -32,3 +32,4 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Gate notes
 
 <!-- Mikael's decision at the gate, word for word, and what it reopened -->
+- 2026-12-04 · approved · "A: reuse Bia as on the sheet; the cover's '428 adolescentes · Paidéia (2022)' card is cropped or covered at stage 6; the elbow 'after' stays at fb2e7c2"

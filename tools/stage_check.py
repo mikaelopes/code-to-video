@@ -211,6 +211,124 @@ def check_character(project):
     return res
 
 
+# ---------- stages 6 and 7: screens and colour
+
+HEX = re.compile(r'#[0-9a-fA-F]{3,8}\b|rgba?\(')
+MOMENTS = ('f0.3', 'f0.65', 'end')     # each shot is audited after its first entrances, mid-way and at its last frame
+
+
+def theme(project):
+    row = next((l for l in (project / 'brief.md').read_text().splitlines() if l.startswith('| Theme')), '')
+    m = re.search(r'`([\w-]+)`', row)
+    return m.group(1) if m else None
+
+
+def snaps(project, cut):
+    """Snap every screen of motion/scenes_<cut>.js at each of MOMENTS with the brief's theme, with audit data.
+    Returns {moment: dir}; dirs are under out/audit (media, kept out of git)."""
+    th = theme(project)
+    out = {}
+    for mo in MOMENTS:
+        d = project / 'out' / 'audit' / cut / mo
+        subprocess.run(['rm', '-rf', str(d)])
+        r = subprocess.run(['node', str(ROOT / 'tools' / 'snap.mjs'), '--data', '/' + str((project / 'motion' / f'scenes_{cut}.js').relative_to(ROOT)),
+                            '--out', str(d.relative_to(ROOT)), '--themes', th, '--t', mo, '--audit'],
+                           cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f'snap failed at {mo}: {r.stderr.strip()[-400:]}')
+        out[mo] = d
+    return out
+
+
+def audit(d, strict=False):
+    """[(screen, check, issue)] from tools/audit_screens.py over one snap dir."""
+    r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'audit_screens.py'), str(d)] + (['--strict-figure'] if strict else []),
+                       capture_output=True, text=True)
+    return [tuple(c.strip() for c in l.strip('|').split('|')[1:4]) for l in r.stdout.splitlines()
+            if l.startswith('| ') and not l.startswith('| theme')]
+
+
+def cuts(project):
+    """Cuts that render: a scenes_<cut>.js with its timing_<cut>.json (a scenes file without one is a base others link to)."""
+    M = project / 'motion'
+    return sorted(c for c in (f.stem[len('scenes_'):] for f in M.glob('scenes_*.js')) if (M / f'timing_{c}.json').exists())
+
+
+def unsourced_numbers(texts, on_screen):
+    """Numbers in rendered text runs that are not written so in facts.md's On screen column. A citation line (type
+    'source': volume, page, article id) is not a claim. Unlike the script, parentheses on screen are text."""
+    out = set()
+    for tx in texts:
+        if tx.get('type') == 'source':
+            continue
+        full = tx.get('full', tx.get('text', ''))
+        for n in NUM_RE.findall(full):
+            n = n.replace('-', '−') if n.startswith('-') else n
+            if n not in on_screen:
+                out.add(f'"{n}" in "{full[:50]}"')
+    return out
+
+
+def colour_values(src):
+    """Colour values written in a scenes file outside comments (they belong in the theme file)."""
+    src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)        # block comments may span lines
+    return HEX.findall(re.sub(r'(?<!:)//.*', '', src))      # line comments end at the line (not 'http://')
+
+
+@check('screens')
+def check_screens(project):
+    import json
+    cs = cuts(project)
+    if not cs:
+        return [('motion/scenes_<cut>.js exists', False, '')]
+    if not theme(project):
+        return [("the brief names a theme (`id` in its Theme row)", False, '')]
+    F = facts(project)
+    on_screen = ' '.join(f['screen'] for f in F.values()).replace('-', '−')
+    res = []
+    for cut in cs:
+        T = json.load(open(project / 'motion' / f'timing_{cut}.json'))
+        try:
+            dirs = snaps(project, cut)
+        except RuntimeError as e:
+            res.append((f'{cut}: every screen renders', False, str(e)))
+            continue
+        ids = sorted(p.stem[:-len('.audit')] for p in (dirs['end'] / theme(project)).glob('*.audit.json'))
+        want = sorted(s['id'] for s in T['shots'])
+        res.append((f'{cut}: one screen per shot of timing_{cut}.json', ids == want, f'screens {ids}, shots {want}' if ids != want else f'{len(ids)} screens'))
+        issues = [f'{mo} {s}: {c}: {i}' for mo, d in dirs.items() for s, c, i in audit(d) if not c.endswith('(warning)')]
+        res.append((f'{cut}: audit 0 issues at 3 moments per shot', not issues, '; '.join(issues[:6]) + (f' (+{len(issues) - 6})' if len(issues) > 6 else '')))
+        bad = set()
+        for d in dirs.values():
+            for a in (d / theme(project)).glob('*.audit.json'):
+                bad |= {f'{a.stem[:-6]}: {x}' for x in unsourced_numbers(json.load(open(a))['texts'], on_screen)}
+        res.append((f'{cut}: every on-screen number matches facts.md', not bad, '; '.join(sorted(bad))))
+    return res
+
+
+
+@check('colour')
+def check_colour(project):
+    import json
+    th = theme(project)
+    res = [('the theme named in the brief exists in kit/themes', bool(th) and (ROOT / 'kit' / 'themes' / f'{th}.json').is_file(), th or 'no theme')]
+    if not res[0][1]:
+        return res
+    reasons_file = project / 'motion' / 'figure_reasons.json'
+    reasons = json.load(open(reasons_file)) if reasons_file.exists() else {}
+    for cut in cuts(project):
+        src = (project / 'motion' / f'scenes_{cut}.js').read_text()
+        hexes = colour_values(src)
+        res.append((f'{cut}: the palette lives in the theme file (no colour values in the scenes)', not hexes, ', '.join(hexes[:5])))
+        dirs = snaps(project, cut)
+        found = [(mo, s, c, i) for mo, d in dirs.items() for s, c, i in audit(d, strict=True)]
+        contrast = [f'{mo} {s}: {i}' for mo, s, c, i in found if c == 'contrast']
+        res.append((f'{cut}: text contrast 4.5:1 (3:1 large)', not contrast, '; '.join(contrast[:6])))
+        fig = sorted({f'{s}: {i}' for mo, s, c, i in found if c == 'figure' and s not in reasons})
+        res.append((f'{cut}: figure/ground passes or each flag has a reason (motion/figure_reasons.json)', not fig, '; '.join(fig[:6])))
+    return res
+
+
 # ---------- stage 4: voice
 
 FUNCTION_WORDS = {'a', 'o', 'as', 'os', 'um', 'uma', 'uns', 'umas', 'e', 'é', 'de', 'da', 'do', 'das', 'dos', 'em', 'na',

@@ -1,7 +1,7 @@
 ---
 stage: 6
 id: screens
-status: blocked
+status: ready
 blocked_by: [3, 5]
 gate: none
 round: 0
