@@ -1,5 +1,5 @@
 {
-  "_doc": "The nine stages of a video (docs/pipeline/spec.md). Single source for tools/new_project.py and the orchestrator. creator/reviewers name agents in .claude/agents/; check is the stage name for tools/stage_check.py; gate is null or the gate's name.",
+  "_doc": "The nine stages of a video (docs/pipeline/spec.md). Single source for tools/new_project.py and the orchestrator. creator/reviewers name agents in .claude/agents/; check is the stage name for tools/stage_check.py; gate is null or the gate's name. reopen_skips: stages whose reopening at a gate does not invalidate this one (a script change does not redo the character, spec D10).",
   "stages": [
     {"n": 1, "id": "facts", "title": "Topic and facts", "blocked_by": [], "creator": "researcher", "reviewers": ["fidelity-reviewer"], "gate": null,
      "deliver": "facts.md: every statement the video may use, with ID, source location and a literal quote, plus the source's own cautions.",
@@ -7,7 +7,7 @@
     {"n": 2, "id": "script", "title": "Script", "blocked_by": [1], "creator": "scriptwriter", "reviewers": ["fidelity-reviewer", "hook-reviewer", "tone-reviewer"], "gate": "script",
      "deliver": "script.md: scenes with narration, on-screen text and a shot list, every number with its fact ID; an Azure audio preview for the gate.",
      "criteria": ["every number spoken or on screen has a fact ID and is written as in facts.md", "the hook passes the 4 opening checks", "one call to action that blames no one", "estimated length within the brief's ceiling"]},
-    {"n": 3, "id": "character", "title": "Character", "blocked_by": [2], "creator": "illustrator", "reviewers": ["visual-reviewer"], "gate": "character",
+    {"n": 3, "id": "character", "title": "Character", "blocked_by": [2], "reopen_skips": [2], "creator": "illustrator", "reviewers": ["visual-reviewer"], "gate": "character",
      "deliver": "Reuse decision or a new character: art script, rig layers and a render sheet at phone size.",
      "criteria": ["render sheet at phone size", "expression and pose read as asked, joints visible", "the rig exports every layer and marks the face guard"]},
     {"n": 4, "id": "voice", "title": "Voice", "blocked_by": [2], "creator": null, "reviewers": [], "gate": "voice",

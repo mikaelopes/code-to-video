@@ -5,6 +5,7 @@ status: {status}
 blocked_by: {blocked_by}
 gate: {gate}
 round: 0
+fails: 0
 ---
 # {nn}: {title}
 

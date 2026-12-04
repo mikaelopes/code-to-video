@@ -1,5 +1,7 @@
 # Skills de terceiros: instaladas por tools/install_skills.sh (commits fixados em skills-lock.json)
-.claude/skills/
+.claude/skills/*
+# Nossas próprias skills ficam versionadas
+!.claude/skills/produzir-video/
 
 # Mídia pesada: vai para GitHub Releases
 *.mp4

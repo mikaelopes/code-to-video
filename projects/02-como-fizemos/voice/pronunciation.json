@@ -1,0 +1,11 @@
+{
+  "_doc": "'say' spells numbers and names for the voice; 'min_gap' is the shortest silence after each mark (tools/voice_azure.py).",
+  "say": {},
+  "min_gap": {
+    "comma": 0.28,
+    "colon": 0.5,
+    "sentence": 0.7,
+    "question": 0.8,
+    "turn": 1.0
+  }
+}

@@ -528,3 +528,25 @@ mattpocock/skills). Ticket 01:
 - `tools/render_cut.sh` takes PROJECT, CUT, THEME and AUDIO. Video 01's `motion/render_cut.sh` is a wrapper with its
   defaults. The whole final video rebuilt through it matches the final file (PSNR inf).
 
+## Pipeline, ticket 02: the orchestrator and the ticket state machine
+
+- `tools/pipeline_state.py` holds the ticket states. A ticket's front matter is the state; the tool is the only thing
+  that changes it.
+  - It computes the frontier.
+  - Two failed reviews in a row stop the flow for Mikael.
+  - A rejection at a gate reopens that stage and sends every stage downstream back to blocked.
+  - `reopen_skips` in `stages.json` keeps the character when the script reopens (spec D10).
+- 7 tests (`python3 -m pytest tools/tests -q`):
+  - stage 1 alone on a new board;
+  - character and voice open together after the script gate, colour and sound after the screens;
+  - the two-fail stop and resume;
+  - a script rejection reopens stages 4–9 and keeps stage 3;
+  - wrong transitions are refused;
+  - state and logs survive a save.
+- `tools/stage_check.py` is the one entry point for mechanical checks. Its stages are filled in by tickets 03–07.
+- `/produzir-video` (`.claude/skills/produzir-video/SKILL.md`) has numbered steps, each ending on a completion
+  criterion. Creators and reviewers get pointers, never summaries. The axes are reported apart. Gates are never passed
+  in the turn they are reached. The `.gitignore` versions this skill and still keeps third-party skills out
+  (ADR 0001).
+- Pilot scaffolded: `projects/02-como-fizemos`, frontier = stage 1.
+

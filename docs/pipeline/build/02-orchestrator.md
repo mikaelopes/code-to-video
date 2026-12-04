@@ -10,9 +10,9 @@ The pilot project `02-como-fizemos` is scaffolded through it.
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-04)
 
-- [ ] state transitions live in one small module with tests (frontier, reject-at-gate invalidates exactly the downstream tickets, a 2nd failed review goes to needs-mikael)
-- [ ] `/produzir-video projects/02-como-fizemos` prints the board: nine tickets, frontier = stage 1
-- [ ] the skill follows writing-for-agents: steps with completion criteria, pointers instead of copies
-- [ ] `.gitignore` versions our own skill and still keeps third-party skills out (ADR 0001 still holds)
+- [x] state transitions live in one small module with tests (frontier, reject-at-gate invalidates exactly the downstream tickets, a 2nd failed review goes to needs-mikael)
+- [x] `/produzir-video projects/02-como-fizemos` prints the board: nine tickets, frontier = stage 1
+- [x] the skill follows writing-for-agents: steps with completion criteria, pointers instead of copies
+- [x] `.gitignore` versions our own skill and still keeps third-party skills out (ADR 0001 still holds)
