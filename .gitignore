@@ -20,3 +20,6 @@ node_modules/
 kit/preview/out/
 projects/*/moodboard/snaps/
 projects/*/moodboard/live/color_picker.html
+
+# generated audio previews (ssml, concat lists) stay local
+projects/*/audio/preview/

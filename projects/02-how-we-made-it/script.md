@@ -1,4 +1,4 @@
-# Video 02 script: "Como fizemos um vídeo do zero com IA" (draft v2)
+# Video 02 script: "Como fizemos um vídeo do zero com IA" (draft v3)
 
 - **Title (proposed for the gate):** "Como fizemos um vídeo do zero com IA"
 - **Theme line (proposed):** "Cada pixel é código. Quem decide é a pessoa."
@@ -29,12 +29,12 @@ open loop. No theme line here: the answer waits for the close.
 ## 2. Where it started
 **Narration:** "O laboratório começou com outro vídeo, do Mikael com o Claude, uma IA."
 
-On screen: a small, neutral still frame of video 01's cover, "Como você se sente na escola?" (T6), with its credit as
-plain text, "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi" (T7); the chip "vídeo 01: sentimentos na escola e
-sintomas de depressão na adolescência" (T5); then one chip, "começou em 3/12/2026" (T1). No audio from video 01.
+On screen: two items only. First, a small, neutral still frame of the first video's cover, "Como você se sente na escola?"
+(T6), with its credit as plain text, "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi" (T7); then one chip, "o
+laboratório começou em 3/12/2026" (T1). No audio from the first video.
 
 ## 3. Everything is painted
-**Narration:** "A Bia, as telas, até a música: tudo feito em código, com instruções escritas."
+**Narration:** "A Bia, nossa personagem, as telas e até a música: tudo feito em código, com instruções escritas."
 
 On screen: Bia's strip of versions, v1 to v6, with "6 rodadas, da v1 à v6" (A3); then "as telas são pintadas com o
 mesmo pincel da Bia" (S1) over a still frame of the first video's screens; then "a música também é código" (P2).
@@ -46,22 +46,22 @@ On screen: Bia's arm before and after the repaint, with the handwritten note "Mi
 existiam" (A11), no quotation marks.
 
 ## 5. The check, and its limit
-**Narration:** "Um teste confere se cada texto dá pra ler. O Mikael viu o que ele deixou passar."
+**Narration:** "Um teste confere se cada texto dá pra ler. O Mikael confere o resto."
 
 On screen: a counter "166 problemas → 0, depois de endurecer o teste" (Q2); then, over a still frame of the
-hard-to-read box on the chalkboard, the card "o teste confere o texto; o olho do Mikael confere o resto" (Q6).
+hard-to-read box on the chalkboard, the card "o teste aprovou a caixa; o olho do Mikael viu que era difícil de ler" (Q6).
 
 ## 6. Who decides
-**Narration:** "A IA pinta, monta e confere. Mas são 5 paradas para o Mikael decidir. Até esta voz sintética ele escolheu de ouvido."
+**Narration:** "A IA pinta, monta e confere. Mas há 5 paradas em que alguém decide. Até esta voz sintética foi escolhida de ouvido."
 
-On screen: three chips for the AI, "pinta · monta · confere"; then "5 paradas para o Mikael decidir" (X2) and "ele
-decide vendo e ouvindo" (X3); then "Mikael escolheu a voz Thalita" (V4) with "escolhida de ouvido" (V5). Bia's mood
-turns bright here.
+On screen: three chips for the AI, "pinta · monta · confere"; then "5 paradas para o Mikael decidir" (X2); then one
+card, "Mikael escolheu a voz Thalita · escolhida de ouvido" (V4, V5). Bia's mood turns bright here.
 
 ## 7. Close (closes the hook)
 **Narration:** "Cada pixel é código. E quem decide é a pessoa. Manda pra alguém que quer criar com IA."
 
-On screen: the handwritten "quem decide?" from the hook returns and is answered, for the first time, by the theme line
-"Cada pixel é código. Quem decide é a pessoa." (title echo); the CTA card "Manda pra alguém que quer criar com IA";
-the credits "Feito por Mikael Lopes com Claude (Anthropic)", "narração com voz sintética" and "créditos:
+On screen, staged in three beats: first the answer, the handwritten "quem decide?" from the hook returns and is
+answered, for the first time, by the theme line "Cada pixel é código. Quem decide é a pessoa." (title echo); then,
+once the answer has landed, the CTA card "Manda pra alguém que quer criar com IA"; under it, the credits as a small
+footer in plain text: "Feito por Mikael Lopes com Claude (Anthropic)", "narração com voz sintética" and "créditos:
 claude-drawing-skill (cloveric)" (K1). No link.
