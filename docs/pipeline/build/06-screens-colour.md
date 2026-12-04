@@ -9,9 +9,9 @@
 
 **Blocked by:** 04, 05
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-04; the pilot is at ⏸ screens + colour)
 
-- [ ] audit 0 issues at 3 moments per shot; every on-screen number matches facts.md
-- [ ] standards and fidelity reports side by side, not reranked
-- [ ] colour: text 4.5:1, figure/ground passes or each flag carries a reason
-- [ ] the pilot stops at ⏸ screens + colour with the sheet and the picker
+- [x] audit 0 issues at 3 moments per shot; every on-screen number matches facts.md
+- [x] standards and fidelity reports side by side, not reranked
+- [x] colour: text 4.5:1, figure/ground passes or each flag carries a reason
+- [x] the pilot stops at ⏸ screens + colour with the sheet and the picker

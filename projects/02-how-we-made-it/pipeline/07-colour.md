@@ -1,10 +1,10 @@
 ---
 stage: 7
 id: colour
-status: in-progress
+status: at-gate
 blocked_by: [6]
 gate: screens-colour
-round: 0
+round: 1
 fails: 0
 ---
 # 07: Colour
@@ -27,6 +27,7 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · pass · round 1: check PASS; standards PASS; figure/ground reason for s05a recorded: pipeline/reviews/07-colour-r1.md
 
 ## Gate notes
 

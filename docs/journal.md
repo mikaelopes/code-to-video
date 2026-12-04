@@ -634,3 +634,29 @@ Mikael caught it: the pipeline work had put Portuguese into names and references
   - For scene 4, the arms before and after the elbow fix were rendered from `grainbook_bia_tired.py` at `fb2e7c2^` and
     `fb2e7c2`.
   - The check and the visual review pass. The pilot is at ⏸ character.
+
+## Pipeline, ticket 06: screens and colour, up to the pilot's screens + colour gate
+
+- **`check_screens`:**
+  - snaps every shot at 30%, 65% and the end, with the brief's theme (the kit preview now takes `t=f<fraction>`);
+  - audits each moment;
+  - checks every rendered number against facts.md. On screen, parentheses count as text; citation lines do not.
+- **`check_colour`:**
+  - the theme exists;
+  - no colour values in the scenes;
+  - contrast passes;
+  - each figure/ground flag has a written reason (`motion/figure_reasons.json`).
+- **Agents:** `scene-director`, `colorist`, `standards-reviewer`. 37 tests pass.
+- **Pilot stage 6:** 12 shots (scenes 3, 5, 6 and 7 split).
+  - Round 1: the check passed, and all three reviewers failed it on their own axes:
+    - standards: six type sizes were off the MOTION §3 table;
+    - fidelity and visual: the s05b still showed legible text under "difícil de ler";
+    - visual: the s03b still read as a UI card, and the s04 elbows were not visible.
+  - Round 2 fixed all of them, with every still rendered from the files at its commit:
+    - s03b: video 01's painted board;
+    - s04: circled elbows, before and after;
+    - s05b: the real cover box at 72% and at 94%.
+- **Pilot stage 7:** one figure/ground flag, a swipe not painted yet at the 65% snapshot. The colorist wrote a reason and
+  the standards reviewer verified it on the frames. The pilot is at ⏸ screens + colour.
+- **What the reviewers caught that the check could not:** whether a still shows what its card claims, and type sizes
+  against the §3 table.

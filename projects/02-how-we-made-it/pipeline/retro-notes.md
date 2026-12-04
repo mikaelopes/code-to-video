@@ -33,3 +33,9 @@
   sizes with MOTION §3. Consider a type-size check from the audit's sizes against the §3 table.
 - Stage 6: the visual reviewer quoted sizes "at phone scale" against the 30 px minimum, which is measured in the 1080
   frame. Say in visual-reviewer.md which scale the type minimums use.
+- Stage 7: the audit's figure test flags a swipe that is laid out but not painted yet (the s05a snapshot at 65%). Make
+  the audit skip a layer whose paint opacity is under its threshold, as it already does for text.
+- Stage 7: the live picker is still video 01's (its screens.json). A per-project picker built from the project's own
+  screens would make the gate's fine tuning concrete.
+- Stage 6 on video 01: the screens check flags "2022" (the paper's year is in the facts header, not in a fact row).
+  Older videos are not re-checked, but the facts template should say that a year shown on screen needs a row.
