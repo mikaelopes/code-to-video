@@ -42,3 +42,8 @@
 - Build ticket 07 said "no effect while the voice speaks"; MOTION §6 says effects sit "under the voice". The written
   rule won: the check keeps effects 6 dB under the voice's speech level (pilot: 6.9 dB). Align spec.md with MOTION.
 - render_cut.sh's duration estimate uses 0.25 s a frame; measure the pilot's real time and update SEC_PER_FRAME.
+- Stage 9: the audit at 30%, 65% and the end could not see dead stretches (a page holding only its caption for 2 s
+  before the first entrance). Add a check from the snaps or the scenes: the longest time from a shot's start, or from
+  a layer leaving, to the next entrance.
+- Stage 9's fixes land in stage 6's file. Stage 9 has no creator, so the orchestrator sent them to the scene director;
+  say so in the skill.

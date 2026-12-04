@@ -68,7 +68,7 @@ window.SCREENS = () => {
   // 3a. Everything is painted: Bia's look-dev versions, v1 to v6
   { const { w, caps, duration } = shot('s03a-bia-versions');
     S.push({ id: 's03a-bia-versions', name: 'Bia v1 to v6', duration, center: false, layers: [
-      { type: 'image', src: `${STILLS}/v01_lookdev_v1_v6.jpg`, box: [X, 360, WIDE, 720], at: w('Bia') - 0.1 },
+      { type: 'image', src: `${STILLS}/v01_lookdev_v1_v6.jpg`, box: [X, 360, WIDE, 720], at: w('A') - 0.15 },   // on the cut: no empty page (stage 9 r1)
       { type: 'card', box: [X, 1112, WIDE], title: '6 rodadas, da v1 à v6', titleSize: 60, tilt: 0,   // A3
         at: w('personagem') - 0.1 },
       ...caps(),
@@ -93,8 +93,8 @@ window.SCREENS = () => {
     const IW = 410, IH = 425, RS = 220, RX = 180 - RS / 2, RY = 240 - RS / 2;   // crop 280 x 290 shown at 1.46x; the elbow at (180, 240) of the shown image
     const ring = (x, at) => ({ type: 'donut', box: [x + RX, 524 + RY, RS], fraction: 1, value: '', trackAlpha: 0, color: 'accent', at, dur: 0.7 });
     S.push({ id: 's04-the-human-eye', name: 'elbows: before and after', duration, center: false, layers: [
-      { type: 'text', text: 'antes', font: 'hand', size: 60, box: [X, 440, IW], at: w('Bia') - 0.1, color: 'muted' },
-      { type: 'image', src: `${STILLS}/v01_elbow_before.jpg`, box: [X, 524, IW, IH], at: w('Bia') - 0.1 },
+      { type: 'text', text: 'antes', font: 'hand', size: 60, box: [X, 440, IW], at: w('Mas') - 0.15, color: 'muted' },
+      { type: 'image', src: `${STILLS}/v01_elbow_before.jpg`, box: [X, 524, IW, IH], at: w('Mas') - 0.15 },   // the beat's first word (stage 9 r1)
       ring(X, w('cotovelos') - 0.1),
       { type: 'text', text: 'depois', font: 'hand', size: 60, box: [X + 430, 440, IW], at: w('notou') - 0.1, color: 'muted' },
       { type: 'image', src: `${STILLS}/v01_elbow_after.jpg`, box: [X + 430, 524, IW, IH], at: w('notou') - 0.1 },
@@ -133,7 +133,7 @@ window.SCREENS = () => {
   // 6a. What the AI does
   { const { w, caps, duration } = shot('s06a-ai-does');
     S.push({ id: 's06a-ai-does', name: 'the AI: paints, builds, checks', duration, layers: [
-      { type: 'title', text: 'A IA', box: [X, 400, WIDE], size: 96, mark: ['IA'], at: w('A') - 0.05 },
+      { type: 'title', text: 'A IA', box: [X, 400, WIDE], size: 96, mark: ['IA'], at: w('A') - 0.14, per: w('IA') - w('A') },   // each word with the voice (stage 9 r1)
       { type: 'chips', box: [X, 560, WIDE], size: 48, gap: 24, color: 'surface', items: [
         { text: 'pinta', at: w('pinta') }, { text: 'monta', at: w('monta') }, { text: 'confere', at: w('confere') }] },
       ...caps(),
@@ -147,7 +147,7 @@ window.SCREENS = () => {
       mood: [[0, 'low'], [turn, 'low'], [turn + 1.6, 'bright']], layers: [
       bia({ expr: [[0, 'tired'], [w('decide'), 'smile']], blinks: [w('decide') + 0.9] }),
       { type: 'card', box: [X, 0, WIDE], title: '5 paradas para o autor decidir', titleSize: 60, tilt: 0,   // X2
-        at: w('5') - 0.1, per: (w('decide') - w('5')) / 4 },
+        at: w('Mas') - 0.1, per: (w('decide') - w('Mas')) / 5 },   // in on the beat's first word, last word on "decide" (stage 9 r1)
       ...caps(),
     ] });
   }

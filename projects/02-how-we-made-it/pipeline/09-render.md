@@ -4,8 +4,8 @@ id: render
 status: in-progress
 blocked_by: [7, 8]
 gate: final
-round: 0
-fails: 0
+round: 1
+fails: 1
 ---
 # 09: Production
 
@@ -27,6 +27,7 @@ Read these, not a summary: `projects/02-how-we-made-it/brief.md`, `projects/02-h
 ## Review log
 
 <!-- one entry per round: date, round, check result, each reviewer's verdict with its axis, what changed -->
+- 2026-12-04 · round 1 · fail · round 1: standards FAIL (empty or caption-only stretches at 14-15, 24-26, 36-38 and 40-42 s; entrance anchors): pipeline/reviews/09-render-r1.md
 
 ## Gate notes
 
