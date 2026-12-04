@@ -11,7 +11,7 @@
 | Captions | on, still captions |
 | Title / theme line | from the script gate |
 | Character | reuse Bia (video 01's rig); stage 3 checks which expressions the script needs |
-| Topic rules | Credit the AI for what it did and Mikael for what he decided. Video 01 appears only as still frames, without its audio. Numbers (commits, days, rounds) only with a literal quote. No mention of the code, the repository or a link to it. |
+| Topic rules | Credit the AI for what it did and the author for what he decided. In narration and on screen the person is "o autor", never named; the name appears only in the credit line (Mikael at the script gate, 2026-12-04). Video 01 appears only as still frames, without its audio. Numbers (commits, days, rounds) only with a literal quote. No mention of the code, the repository or a link to it. |
 | Audience | People curious about using AI to make content (creators, educators, researchers), no programming background assumed |
 | Credit | "Feito por Mikael Lopes com Claude (Anthropic)" |
 | Link and CTA | No link. One CTA, proposed by the scriptwriter, that does not mention the code (for example, save the video or send it to someone) |

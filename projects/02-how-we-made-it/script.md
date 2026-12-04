@@ -7,13 +7,13 @@
   who decides.
 
 **How it is built:**
-- **The loop.** The hook asks "quem decide?" and the answer (the theme line) appears only in the close. The middle scenes show what the AI did and what Mikael's eye caught;
+- **The loop.** The hook asks "quem decide?" and the answer (the theme line) appears only in the close. The middle scenes show what the AI did and what the author's eye caught;
   then the stops where he decides; the close answers with "quem decide é a pessoa".
-- **Credit.** The AI is credited for painting, building and checking; Mikael for what he noticed and chose. The
+- **Credit.** The AI is credited for painting, building and checking; the author for what he noticed and chose. The
   painting library's author is credited on screen (K1). The voice is said to be synthetic (cautions: V7), so the video
   never claims "no AI in the voice".
 - **Brief rules.** No code, repository or link is shown or named; "código" is used only as "feito em código". Video 01
-  appears only as still frames, without its audio. Mikael's reviews are shown as what he noticed, without quotation
+  appears only as still frames, without its audio. The author's reviews are shown as what he noticed, without quotation
   marks (cautions). Stage 1 reviewer notes: Q2 keeps "depois de endurecer o teste" next to "166 → 0"; V3 is not used. Video 01 shows
   only as a small, neutral still; the lab's name appears as text only (T7), never its visual identity.
 - **CTA:** one, "manda pra alguém que quer criar com IA". It blames no one and does not mention the code.
@@ -27,7 +27,7 @@ por código" (A2). On "quem decide?" the question appears in handwriting, "quem 
 open loop. No theme line here: the answer waits for the close.
 
 ## 2. Where it started
-**Narration:** "O laboratório começou com outro vídeo, do Mikael com o Claude, uma IA."
+**Narration:** "O laboratório começou com outro vídeo, feito com o Claude, uma IA."
 
 On screen: two items only. First, a small, neutral still frame of the first video's cover, "Como você se sente na escola?"
 (T6), with its credit as plain text, "Prof. Dr. João Lucas Dias Viana · Laboratório METAPsi" (T7); then one chip, "o
@@ -40,22 +40,22 @@ On screen: Bia's strip of versions, v1 to v6, with "6 rodadas, da v1 à v6" (A3)
 mesmo pincel da Bia" (S1) over a still frame of the first video's screens; then "a música também é código" (P2).
 
 ## 4. The human eye
-**Narration:** "Mas tem coisa que só o olho humano vê: a Bia não tinha cotovelos, e o Mikael notou."
+**Narration:** "Mas tem coisa que só o olho humano vê: a Bia não tinha cotovelos, e o autor notou."
 
-On screen: Bia's arm before and after the repaint, with the handwritten note "Mikael notou que os cotovelos não
+On screen: Bia's arm before and after the repaint, with the handwritten note "O autor notou que os cotovelos não
 existiam" (A11), no quotation marks.
 
 ## 5. The check, and its limit
-**Narration:** "Um teste confere se cada texto dá pra ler. O Mikael confere o resto."
+**Narration:** "Um teste confere se cada texto dá pra ler. O autor confere o resto."
 
 On screen: a counter "166 problemas → 0, depois de endurecer o teste" (Q2); then, over a still frame of the
-hard-to-read box on the chalkboard, the card "o teste aprovou a caixa; o olho do Mikael viu que era difícil de ler" (Q6).
+hard-to-read box on the chalkboard, the card "o teste aprovou a caixa; o olho do autor viu que era difícil de ler" (Q6).
 
 ## 6. Who decides
 **Narration:** "A IA pinta, monta e confere. Mas há 5 paradas em que alguém decide. Até esta voz sintética foi escolhida de ouvido."
 
-On screen: three chips for the AI, "pinta · monta · confere"; then "5 paradas para o Mikael decidir" (X2); then one
-card, "Mikael escolheu a voz Thalita · escolhida de ouvido" (V4, V5). Bia's mood turns bright here.
+On screen: three chips for the AI, "pinta · monta · confere"; then "5 paradas para o autor decidir" (X2); then one
+card, "O autor escolheu a voz Thalita · escolhida de ouvido" (V4, V5). Bia's mood turns bright here.
 
 ## 7. Close (closes the hook)
 **Narration:** "Cada pixel é código. E quem decide é a pessoa. Manda pra alguém que quer criar com IA."
