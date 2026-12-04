@@ -1,7 +1,7 @@
 ---
 stage: 7
 id: colour
-status: blocked
+status: in-progress
 blocked_by: [6]
 gate: screens-colour
 round: 0

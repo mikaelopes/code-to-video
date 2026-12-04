@@ -1,7 +1,7 @@
 ---
 stage: 8
 id: sound
-status: blocked
+status: ready
 blocked_by: [6]
 gate: none
 round: 0
